@@ -1,0 +1,2173 @@
+{
+  "schema": "flowdesk-asset-manifest/1",
+  "phase": "9.7 closure + 9.8 + 9.9 baseline",
+  "status": "approved (9.7 D9-14; 9.8 D9-15); baseline frozen in 9.9",
+  "date": "2026-12-09",
+  "figmaFile": "AvdezKqGvnT7unG3PWPDfO",
+  "specification": "ASSET_SPECIFICATION.md",
+  "statusVocabulary": {
+    "exported": "file exists and was verified against Figma",
+    "specified": "decision only; built in HTML/CSS or CSS, no file by design",
+    "reference": "comparison PNG, never shipped",
+    "decision-needed": "awaiting approval",
+    "missing-dependency": "required input not in repository",
+    "not-exported": "deliberately excluded",
+    "omitted": "approved omission"
+  },
+  "strategy": {
+    "productVisuals": "Option C: HTML/CSS + inline SVG (AS-01)",
+    "icons": "inline SVG, currentColor",
+    "brand": "SVG files",
+    "decorative": "CSS; hero thread inline SVG",
+    "raster": "none visible on the page; metadata rasters (favicon.ico, apple-touch-icon, og-image) excluded",
+    "fonts": "self-hosted variable WOFF2, Latin subset, opsz pinned (AS-05)"
+  },
+  "exportSettings": {
+    "svg": [
+      "6:5",
+      "6:8",
+      "6:11",
+      "6:14",
+      "6:17",
+      "6:21",
+      "6:25",
+      "6:29",
+      "6:32",
+      "6:36",
+      "6:40",
+      "6:44",
+      "6:47",
+      "6:53",
+      "6:57",
+      "6:60",
+      "6:64",
+      "6:68",
+      "6:73",
+      "6:76",
+      "6:83",
+      "6:87",
+      "6:90",
+      "7:96",
+      "82:5",
+      "43:7",
+      "157:2482"
+    ],
+    "png1x": [
+      "43:5",
+      "59:2082",
+      "62:3123",
+      "157:2482",
+      "157:2490",
+      "157:2233"
+    ],
+    "png2x": [
+      "43:4",
+      "47:1004",
+      "47:1005",
+      "47:1006",
+      "47:1007",
+      "47:1008",
+      "47:1009",
+      "47:1010",
+      "47:1011",
+      "47:1012",
+      "55:2359",
+      "55:2360",
+      "55:2361",
+      "55:2362",
+      "55:2363",
+      "55:2364",
+      "55:2365",
+      "55:2366",
+      "55:2367",
+      "55:2368"
+    ],
+    "jpg": [
+      "157:2233"
+    ]
+  },
+  "assets": [
+    {
+      "id": "BR-01",
+      "name": "Wordmark, on light",
+      "figmaNode": "7:96",
+      "componentSet": "82:8",
+      "sections": [
+        "S00",
+        "S10"
+      ],
+      "purpose": "Brand / home link",
+      "dimensions": [
+        122,
+        29
+      ],
+      "format": "svg",
+      "implementation": "file (inline or <img alt=\"\"> inside the home link)",
+      "status": "exported",
+      "file": {
+        "path": "assets/brand/flowdesk-wordmark-on-light.svg",
+        "bytes": 6046,
+        "sha256": "3488007aade31a3b3696e53e2772b71b5e145ffcabc19c343e4cd421f0fe90a0"
+      },
+      "tokens": [
+        "color/text/primary #18201C",
+        "color/thread/marker #FF7A33"
+      ],
+      "accessibility": "Decorative inside link 'FlowDesk, back to top'; hit area via link padding (AD-05)",
+      "motion": null,
+      "verification": "Figma export string length+hash match",
+      "class": "brand"
+    },
+    {
+      "id": "BR-02",
+      "name": "Wordmark, on dark",
+      "figmaNode": "82:5",
+      "componentSet": "82:8",
+      "sections": [],
+      "purpose": "Dark-surface use (no placement on this page)",
+      "dimensions": [
+        122,
+        29
+      ],
+      "format": "svg",
+      "implementation": "file",
+      "status": "exported",
+      "file": {
+        "path": "assets/brand/flowdesk-wordmark-on-dark.svg",
+        "bytes": 6044,
+        "sha256": "c2698ac2e4c67987a27a9519a4907084d0788672e27ddfd649979591752c19e0"
+      },
+      "tokens": [
+        "white",
+        "color/thread/marker #FF7A33"
+      ],
+      "accessibility": "As BR-01",
+      "motion": null,
+      "verification": "Figma export string length+hash match",
+      "class": "brand"
+    },
+    {
+      "id": "BR-03",
+      "name": "Favicon (SVG)",
+      "figmaNode": "157:2482",
+      "purpose": "Tab icon",
+      "format": "svg",
+      "status": "exported",
+      "decision": "AS-02 (approved)",
+      "file": {
+        "path": "assets/brand/favicon.svg",
+        "bytes": 151,
+        "sha256": "ea1f861803cd15e454549b9e0dd744039964bafa9b7067874c132d931f600cb7"
+      },
+      "class": "brand",
+      "tokens": [
+        "color/thread/marker #FF7A33"
+      ],
+      "verification": "Figma SVG export length+hash match (151, 3821883961)"
+    },
+    {
+      "id": "BR-03b",
+      "name": "Favicon (ICO 16/32/48)",
+      "class": "brand",
+      "figmaNode": "157:2482",
+      "format": "ico (transparent PNG entries)",
+      "status": "exported",
+      "decision": "AS-02 (approved)",
+      "file": {
+        "path": "assets/brand/favicon.ico",
+        "bytes": 2772,
+        "sha256": "e9c1512ec84f8ce8e1b00f0075405aac1755ced4e52f9ba595cfa0360d9a2393"
+      },
+      "verification": "Rasterised from favicon.svg geometry (16x supersampling); corners alpha 0, centre #FF7A33",
+      "excludedFromVisibleRasterBudget": true
+    },
+    {
+      "id": "BR-03a",
+      "name": "Apple touch icon",
+      "class": "brand",
+      "figmaNode": "157:2490",
+      "format": "png",
+      "dimensions": [
+        180,
+        180
+      ],
+      "status": "exported",
+      "decision": "AS-02 (approved)",
+      "file": {
+        "path": "assets/brand/apple-touch-icon.png",
+        "bytes": 1677,
+        "sha256": "424bd96d777bf44fe6b2f4700489525a06ead84613aa0f3ab5ac00cce5d27568",
+        "pixels": [
+          180,
+          180
+        ]
+      },
+      "verification": "Figma render; opaque, corner #FFFFFF, centre #FF7A33",
+      "excludedFromVisibleRasterBudget": true
+    },
+    {
+      "id": "BR-04",
+      "name": "Social image 1200x630",
+      "figmaNode": "157:2233",
+      "purpose": "og:image",
+      "format": "jpeg q85",
+      "status": "exported",
+      "decision": "AS-03 (approved)",
+      "file": {
+        "path": "assets/brand/og-image-1200x630.jpg",
+        "bytes": 73223,
+        "sha256": "19cab1a2e996f08a7716993f16fe15db0ee3cc7e86351cb9b9821e91992b15c2"
+      },
+      "class": "brand",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "reference": "exports/references/metadata/REF-og-image-figma-1200x630.png",
+      "accessibility": "og:image:alt (ASSET_SPECIFICATION §12)",
+      "excludedFromVisibleRasterBudget": true,
+      "dependency": "absolute URL needs production domain"
+    },
+    {
+      "id": "BR-05",
+      "name": "Theme colour",
+      "value": "#FFFFFF",
+      "token": "color/bg/page",
+      "status": "specified",
+      "decision": "AS-04 (approved)",
+      "file": null,
+      "class": "head"
+    },
+    {
+      "id": "IC-01",
+      "name": "Icon/arrow-right",
+      "figmaNode": "6:5",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 18,
+        "pvInstances": 0
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-arrow-right.svg",
+        "bytes": 230,
+        "sha256": "20847d430ecd90966946b0c5d1773956f23f44484b8d0c6ef443b1314ad7c76b"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-02",
+      "name": "Icon/check",
+      "figmaNode": "6:8",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 51,
+        "pvInstances": 23
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-check.svg",
+        "bytes": 224,
+        "sha256": "470479e402b41528ec4ec81d32e714671e2361138956607c003ee8663dee618f"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-03",
+      "name": "Icon/plus",
+      "figmaNode": "6:11",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 30,
+        "pvInstances": 5
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-plus.svg",
+        "bytes": 221,
+        "sha256": "ef626260d15587ac506ef20b322a5822299e6166a33b655df5baef0bf0611fa1"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-04",
+      "name": "Icon/close",
+      "figmaNode": "6:14",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 5,
+        "pvInstances": 0
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-close.svg",
+        "bytes": 225,
+        "sha256": "8dfe70d34e1310f4d450e716378cd534733d71022474562dbf0461574f65b834"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-05",
+      "name": "Icon/menu",
+      "figmaNode": "6:17",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 2,
+        "pvInstances": 0
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-menu.svg",
+        "bytes": 228,
+        "sha256": "6b249ffc52d58662257d4d0688b692685a09a88d4e598597a72d7bc280af0ca1"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-06",
+      "name": "Icon/alert-circle",
+      "figmaNode": "6:21",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 6,
+        "pvInstances": 4
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-alert-circle.svg",
+        "bytes": 444,
+        "sha256": "8ff5207e7f4e77103da862e21ca961b0343e695582d58757bda5907bbb8f0b02"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-07",
+      "name": "Icon/info",
+      "figmaNode": "6:25",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 6,
+        "pvInstances": 4
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-info.svg",
+        "bytes": 443,
+        "sha256": "dc4ad0f9de3d8cebbd20c14164094b0d4d59cce5c8308875a87eb8bbbd6a0ad8"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-08",
+      "name": "Icon/half-circle",
+      "figmaNode": "6:29",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke+fill",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 5,
+        "pvInstances": 4
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-half-circle.svg",
+        "bytes": 552,
+        "sha256": "a2b5a06760a0befc4b0bd142275e10cd93045c79b705f66c64798eede8a6a0b0"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-09",
+      "name": "Icon/spinner",
+      "figmaNode": "6:32",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 0,
+        "pvInstances": 0
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-spinner.svg",
+        "bytes": 562,
+        "sha256": "e07f93b283dcfaa756793bff646c0a7ef6ab6bc13ebed1dfaf2836aaff2bbe9a"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-10",
+      "name": "Icon/lock",
+      "figmaNode": "6:36",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 12,
+        "pvInstances": 8
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-lock.svg",
+        "bytes": 589,
+        "sha256": "5fe18c3737076cc8605aa66dc783478b5c1a2ad63152f79987d3b3610ff90f6f"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-11",
+      "name": "Icon/search",
+      "figmaNode": "6:40",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 2,
+        "pvInstances": 1
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-search.svg",
+        "bytes": 458,
+        "sha256": "50ecc556eee7bfa6b8ffd7c80837c55d4ba3913177d7b2b9fa8d2db2aba967e0"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-12",
+      "name": "Icon/clock",
+      "figmaNode": "6:44",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 2,
+        "pvInstances": 1
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-clock.svg",
+        "bytes": 436,
+        "sha256": "545b1056267ddf6e9d8f5643ec95afd00a90b018fc4611f4c6842c195a9055d8"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-13",
+      "name": "Icon/stop",
+      "figmaNode": "6:47",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "fill",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 2,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-stop.svg",
+        "bytes": 274,
+        "sha256": "a914eacf6340f65bb28e8682b62ec5a33686625b74fbc64eeb9868c32b358407"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-14",
+      "name": "Icon/dashboard",
+      "figmaNode": "6:53",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 5,
+        "pvInstances": 1
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-dashboard.svg",
+        "bytes": 1075,
+        "sha256": "b0bf148e5e19f2a125880a80c7281b423ae071e6882957984f9f77cf51baa821"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-15",
+      "name": "Icon/user",
+      "figmaNode": "6:57",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 6,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-user.svg",
+        "bytes": 579,
+        "sha256": "fb528053f8cd57c0dbbce86c0201b8bf83172960051016c98f8d55eef51f1ef6"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-16",
+      "name": "Icon/folder",
+      "figmaNode": "6:60",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 3,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-folder.svg",
+        "bytes": 568,
+        "sha256": "0d38413f850a865d923e5877be8d2d3ced1e19987ce7468bc643eb175f03a863"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-17",
+      "name": "Icon/file-text",
+      "figmaNode": "6:64",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 3,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-file-text.svg",
+        "bytes": 367,
+        "sha256": "2bf50c7c7b24a552126ee713f623d305f829b430f3e488bab4babfc31e53a35c"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-18",
+      "name": "Icon/receipt",
+      "figmaNode": "6:68",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 3,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-receipt.svg",
+        "bytes": 371,
+        "sha256": "8bfa9cd3eac4f11d76967a5a1154e77c59de8aa03fbfe42204947c19a86bf034"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-19",
+      "name": "Icon/sliders",
+      "figmaNode": "6:73",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 2,
+        "pvInstances": 1
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-sliders.svg",
+        "bytes": 666,
+        "sha256": "5deb29beb7c9308184dc74e0fd9530295a9e0010c005bab42c0831756a1c0d7a"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-20",
+      "name": "Icon/link",
+      "figmaNode": "6:76",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 5,
+        "pvInstances": 2
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-link.svg",
+        "bytes": 684,
+        "sha256": "5d9eccd1b2e6450e5d21bc5443fab6a50396f38420aea9bba0f1791c04e8a97c"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-21",
+      "name": "Icon/calendar",
+      "figmaNode": "6:83",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 6,
+        "pvInstances": 5
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-calendar.svg",
+        "bytes": 471,
+        "sha256": "087d67f58dfcbf7912521497ecb1c25c80cd8efcd26b7c8d4d76e3de9bf490e1"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-22",
+      "name": "Icon/history",
+      "figmaNode": "6:87",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "stroke",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 1,
+        "pvInstances": 1
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-history.svg",
+        "bytes": 739,
+        "sha256": "4ff82846c8debb0ef42f4e302a05d68e719bf9c9119b5b5329de691f6e3a1bcb"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-23",
+      "name": "Icon/dot",
+      "figmaNode": "6:90",
+      "dimensions": [
+        24,
+        24
+      ],
+      "format": "svg",
+      "paint": "fill",
+      "colour": "currentColor",
+      "implementation": "inline SVG (single site-wide method), aria-hidden, stroke via --fd-icon-stroke with non-scaling-stroke",
+      "usage": {
+        "siteInstances": 8,
+        "pvInstances": 5
+      },
+      "status": "exported",
+      "file": {
+        "path": "assets/icons/icon-dot.svg",
+        "bytes": 249,
+        "sha256": "e8ea3a2d962481ef9cb212fb8f98ec437b3cd26d63727987fcc63d93e9000265"
+      },
+      "verification": "Figma export (after #18201C->currentColor) length+hash match",
+      "class": "icon",
+      "strokeRule": "1.5px at <=16, 1.75px at 24; exceptions E1-E5 only (ASSET_SPECIFICATION §7.3)"
+    },
+    {
+      "id": "IC-X1",
+      "name": "Icon/chevron-down",
+      "figmaNode": "6:79",
+      "status": "not-exported",
+      "reason": "0 instances in production frames or PVs",
+      "class": "icon"
+    },
+    {
+      "id": "DE-01",
+      "name": "Hero thread",
+      "figmaNodes": [
+        "43:7",
+        "44:560"
+      ],
+      "implementation": "inline-svg",
+      "status": "exported",
+      "accessibility": "aria-hidden",
+      "motion": "INT-HERO-05",
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": {
+        "path": "assets/decorative/hero-thread-desktop.svg",
+        "bytes": 190,
+        "sha256": "0ec4fe2198f4591889b7f9b043ad85bbe0cbdb53bc1ff0f7770a677c2928cb62"
+      },
+      "class": "decorative"
+    },
+    {
+      "id": "DE-02",
+      "name": "Hero glow",
+      "figmaNodes": [
+        "43:6",
+        "59:2084"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": "INT-HERO-04 static",
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-03",
+      "name": "S03 glow",
+      "figmaNodes": [
+        "47:1304",
+        "59:2351"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": "static",
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-04",
+      "name": "Preview crop fade",
+      "figmaNodes": [
+        "43:542",
+        "43:540",
+        "59:2346",
+        "64:1697"
+      ],
+      "implementation": "css mask-image",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": null,
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-05",
+      "name": "S05 rail and step dots",
+      "figmaNodes": [
+        "49:987",
+        "49:988",
+        "49:989",
+        "49:990",
+        "49:991"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": "INT-S05-05/06",
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-06",
+      "name": "Mobile thread segments",
+      "figmaNodes": [
+        "62:3340",
+        "62:3389",
+        "62:3447",
+        "62:3497"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": null,
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-07",
+      "name": "Planned-note connector",
+      "figmaNodes": [
+        "49:610",
+        "60:636"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": null,
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "decision": "AS-06 (approved, applied)",
+      "class": "decorative",
+      "tokens": [
+        "color/border/subtle"
+      ],
+      "note": "DC-05 closed at design level: tablet 60:636 and 14 page-05 clones rebound to border/subtle; mobile has no connector"
+    },
+    {
+      "id": "DE-08",
+      "name": "Closing CTA thread + end dot",
+      "figmaNodes": [
+        "14:253"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": null,
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "DE-09",
+      "name": "Footer hairline",
+      "figmaNodes": [
+        "50:1630",
+        "60:1472",
+        "64:2102"
+      ],
+      "implementation": "css",
+      "status": "specified",
+      "accessibility": "aria-hidden",
+      "motion": null,
+      "recipe": "DESIGN_SYSTEM.md §15.6",
+      "file": null,
+      "class": "decorative"
+    },
+    {
+      "id": "PV-01-D",
+      "name": "PV-01 desktop composition",
+      "figmaNode": "43:4",
+      "section": "S02",
+      "dimensions": [
+        1104,
+        783
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-01-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-01-M",
+      "name": "PV-01 mobile composition",
+      "figmaNode": "55:2359",
+      "section": "S02",
+      "dimensions": [
+        390,
+        467
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-01m-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-03-D",
+      "name": "PV-03 desktop composition",
+      "figmaNode": "47:1004",
+      "section": "S05 step 1",
+      "dimensions": [
+        680,
+        560
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-03-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-03-M",
+      "name": "PV-03 mobile composition",
+      "figmaNode": "55:2360",
+      "section": "S05 step 1",
+      "dimensions": [
+        350,
+        368
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-03-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-04-D",
+      "name": "PV-04 desktop composition",
+      "figmaNode": "47:1005",
+      "section": "S05 step 2",
+      "dimensions": [
+        680,
+        560
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-04-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-04-M",
+      "name": "PV-04 mobile composition",
+      "figmaNode": "55:2361",
+      "section": "S05 step 2",
+      "dimensions": [
+        350,
+        377
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-04-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-05-D",
+      "name": "PV-05 desktop composition",
+      "figmaNode": "47:1006",
+      "section": "S05 step 3",
+      "dimensions": [
+        680,
+        560
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-05-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-05-M",
+      "name": "PV-05 mobile composition",
+      "figmaNode": "55:2362",
+      "section": "S05 step 3",
+      "dimensions": [
+        350,
+        499
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-05-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-06-D",
+      "name": "PV-06 desktop composition",
+      "figmaNode": "47:1007",
+      "section": "S05 step 4",
+      "dimensions": [
+        680,
+        560
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-06-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-06-M",
+      "name": "PV-06 mobile composition",
+      "figmaNode": "55:2363",
+      "section": "S05 step 4",
+      "dimensions": [
+        350,
+        292
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-06-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-07-D",
+      "name": "PV-07 desktop composition",
+      "figmaNode": "47:1008",
+      "section": "S05 step 5",
+      "dimensions": [
+        680,
+        560
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-07-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-07-M",
+      "name": "PV-07 mobile composition",
+      "figmaNode": "55:2364",
+      "section": "S05 step 5",
+      "dimensions": [
+        350,
+        402
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-07-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-08-D",
+      "name": "PV-08 desktop composition",
+      "figmaNode": "47:1009",
+      "section": "S06 card A",
+      "dimensions": [
+        690,
+        380
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-08-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-08-M",
+      "name": "PV-08 mobile composition",
+      "figmaNode": "55:2365",
+      "section": "S06 card A",
+      "dimensions": [
+        350,
+        356
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-08-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-09-D",
+      "name": "PV-09 desktop composition",
+      "figmaNode": "47:1010",
+      "section": "S06 card B",
+      "dimensions": [
+        486,
+        380
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-09-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-09-M",
+      "name": "PV-09 mobile composition",
+      "figmaNode": "55:2366",
+      "section": "S06 card B",
+      "dimensions": [
+        350,
+        455
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-09-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-10-D",
+      "name": "PV-10 desktop composition",
+      "figmaNode": "47:1011",
+      "section": "S06 card C",
+      "dimensions": [
+        486,
+        380
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-10-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-10-M",
+      "name": "PV-10 mobile composition",
+      "figmaNode": "55:2367",
+      "section": "S06 card C",
+      "dimensions": [
+        350,
+        292
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-10-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-11-D",
+      "name": "PV-11 desktop composition",
+      "figmaNode": "47:1012",
+      "section": "S06 card D",
+      "dimensions": [
+        690,
+        380
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-11-desktop.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-11-M",
+      "name": "PV-11 mobile composition",
+      "figmaNode": "55:2368",
+      "section": "S06 card D",
+      "dimensions": [
+        350,
+        513
+      ],
+      "format": "html-css+inline-svg",
+      "option": "C",
+      "implementation": "Non-interactive HTML/CSS, real text in rem, inline SVG icons; wrapper role=img + aria-label (PRODUCT_VISUALS alt), inert subtree",
+      "status": "specified",
+      "decision": "AS-01 (approved)",
+      "file": null,
+      "reference": "exports/references/product-visuals/REF-PV-11-mobile.png",
+      "figmaExportSetting": "PNG @2x (reference only)",
+      "accessibility": "One accessible name per PV; 0 focus stops (AX-04); AX-15 verification open",
+      "class": "product-visual"
+    },
+    {
+      "id": "PV-02",
+      "name": "Fragmented admin collage",
+      "status": "omitted",
+      "reason": "Phase 6B",
+      "class": "product-visual"
+    },
+    {
+      "id": "FO-01",
+      "name": "Bricolage Grotesque",
+      "weights": [
+        500,
+        600
+      ],
+      "licence": "SIL OFL 1.1 (verified; no Reserved Font Name)",
+      "format": "woff2",
+      "destination": "assets/fonts/",
+      "status": "exported",
+      "decision": "AS-05 (approved)",
+      "class": "font",
+      "file": {
+        "path": "assets/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2",
+        "bytes": 33624,
+        "sha256": "d222e7cca94fd70f068ff71813db3dc3557605673cff3028a2d3bf5d2e8ecac5"
+      },
+      "licenceFile": {
+        "path": "assets/fonts/OFL-BricolageGrotesque.txt",
+        "bytes": 4403,
+        "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+      },
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz%2Cwdth%2Cwght%5D.ttf",
+        "googleFontsCommit": "f2b2c93db528b83e98aba39a5d17ca0decd5ca63",
+        "version": "1.001",
+        "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682"
+      },
+      "axes": {
+        "wght": [
+          500,
+          600
+        ],
+        "opsz": "pinned 14",
+        "wdth": "pinned 100"
+      },
+      "fallback": {
+        "family": "Bricolage Fallback",
+        "local": "Arial Bold",
+        "500": {
+          "size-adjust": "99.47%",
+          "ascent-override": "93.49%",
+          "descent-override": "27.14%",
+          "line-gap-override": "0%"
+        },
+        "600": {
+          "size-adjust": "100.86%",
+          "ascent-override": "92.21%",
+          "descent-override": "26.77%",
+          "line-gap-override": "0%"
+        }
+      }
+    },
+    {
+      "id": "FO-02",
+      "name": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "features": [
+        "tnum for financial roles"
+      ],
+      "licence": "SIL OFL 1.1 (verified; no Reserved Font Name)",
+      "format": "woff2",
+      "destination": "assets/fonts/",
+      "status": "exported",
+      "decision": "AS-05 (approved)",
+      "class": "font",
+      "file": {
+        "path": "assets/fonts/inter-latin-wght400-600-opsz14.woff2",
+        "bytes": 28676,
+        "sha256": "3bf610c532881ddad5fbea78270f1e6e5ac98cfa0a94ef1bbc1e5a54cdb13b8b"
+      },
+      "licenceFile": {
+        "path": "assets/fonts/OFL-Inter.txt",
+        "bytes": 4377,
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      "source": {
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+        "googleFontsCommit": "dbfdcd6cf817c18d0ea706577a40d9c490f2d821",
+        "version": "4.001;git-66647c0bb",
+        "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      "axes": {
+        "wght": [
+          400,
+          600
+        ],
+        "opsz": "pinned 14"
+      },
+      "fallback": {
+        "family": "Inter Fallback",
+        "400": {
+          "local": "Arial",
+          "size-adjust": "108.00%",
+          "ascent-override": "89.70%",
+          "descent-override": "22.33%",
+          "line-gap-override": "0%"
+        },
+        "500": {
+          "local": "Arial",
+          "size-adjust": "109.29%",
+          "ascent-override": "88.64%",
+          "descent-override": "22.07%",
+          "line-gap-override": "0%"
+        },
+        "600": {
+          "local": "Arial Bold",
+          "size-adjust": "102.76%",
+          "ascent-override": "94.27%",
+          "descent-override": "23.47%",
+          "line-gap-override": "0%"
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "exports/references/accessibility/P95-final-nav-item-active-ink.png",
+      "bytes": 3396,
+      "sha256": "729b958e51aa04afe701520ece3c6d0a5e16131c558555fc1723d19e3359bccf",
+      "pixels": [
+        800,
+        52
+      ],
+      "figmaNode": "7:88",
+      "viewport": "MC-07",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/accessibility/P96-final-a11y-annotations.png",
+      "bytes": 243819,
+      "sha256": "839a8218da4718930e57445d86495927837e388305a293ced9874c514b30a73f",
+      "pixels": [
+        1200,
+        1325
+      ],
+      "figmaNode": "139:2082",
+      "viewport": "A11Y board after 9.6 closure",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/accessibility/P96-final-menu-panel-current.png",
+      "bytes": 33728,
+      "sha256": "7ed572a8140313aa7e8e669d6afc069cb227765f9f5d796bbe06b2125c012e90",
+      "pixels": [
+        462,
+        396
+      ],
+      "figmaNode": "56:368",
+      "viewport": "AD-01 current row",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/accessibility/P96-workflow-step-active-ring.png",
+      "bytes": 15745,
+      "sha256": "81ea3dbdd8633383da9458ed9fb05b0acb4885e9aa8ca6eefc74ac2a57a7a6a7",
+      "pixels": [
+        486,
+        154
+      ],
+      "figmaNode": "14:210",
+      "viewport": "AX-06",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/components/REF-component-review-board.png",
+      "bytes": 753323,
+      "sha256": "b7851ec7ced4a638c81c52b170c14bddaedc45bfe77e84cd97ad612e3a12ba73",
+      "pixels": [
+        1275,
+        4000
+      ],
+      "figmaNode": "92:439",
+      "viewport": "component review board (downscaled 0.455x)",
+      "scale": "0.455x"
+    },
+    {
+      "path": "exports/references/full/REF-desktop-1440-full.png",
+      "bytes": 1364789,
+      "sha256": "6974776ef93e52bd92d8b2eb9dd12abd840280be82dd5f8419daba5ca52c3192",
+      "pixels": [
+        1440,
+        8936
+      ],
+      "figmaNode": "43:5",
+      "viewport": "desktop 1440 production",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/full/REF-mobile-390-full.png",
+      "bytes": 1035912,
+      "sha256": "cfc9446a87a9e58c12b8a80def840b50c7714c46ddb4b9d7affc24b446178969",
+      "pixels": [
+        390,
+        12623
+      ],
+      "figmaNode": "62:3123",
+      "viewport": "mobile 390 production",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/full/REF-tablet-768-full.png",
+      "bytes": 1225757,
+      "sha256": "97876ba75fd63a96f72ad9147ba9c13be0b8bf884ae7816c8d941512843df23a",
+      "pixels": [
+        768,
+        10716
+      ],
+      "figmaNode": "59:2082",
+      "viewport": "tablet 768 production",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-mobile-390-menu-open.png",
+      "bytes": 47271,
+      "sha256": "19bd780d1e096a7872b3b4beb845dc2c8346ae3f07a1c5ea1b10fee7e76b21bb",
+      "pixels": [
+        390,
+        844
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-tablet-768-full.png",
+      "bytes": 1225706,
+      "sha256": "5650c14b05f9c5342bbeee47fb8591f35c7e262122ee6a46c859c641b287a5f4",
+      "pixels": [
+        768,
+        10716
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-tablet-768-menu-open.png",
+      "bytes": 99794,
+      "sha256": "d1ab79df7c288769fd0f2b6b8312b4168531f1142ce2d6dc83dea5ebd7b1e37d",
+      "pixels": [
+        768,
+        640
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-width-1024-full.png",
+      "bytes": 1378466,
+      "sha256": "a988c96c26ffc7fee4dd3fd52994814d4e6e50dd46f93164456e69f429cde7bf",
+      "pixels": [
+        1024,
+        11058
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-width-1280-full.png",
+      "bytes": 1448391,
+      "sha256": "4e907116814aaf5609a96f9f599a5aa9f7ebf353bf3e51f23daef8115585c4d6",
+      "pixels": [
+        1280,
+        11129
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-width-1366-full.png",
+      "bytes": 1477994,
+      "sha256": "202cf2091aff8f614f03eaf07e0944136d97e63254d11315dbb4f3d9b4380c10",
+      "pixels": [
+        1366,
+        11178
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/history/pre-DC-05-2026-12-09/REF-width-1439-full.png",
+      "bytes": 1507387,
+      "sha256": "ff319897d88cd21bac10c7e4251d2e21bb73301c9eabc9aebdec2a3e0d11fcdb",
+      "pixels": [
+        1439,
+        11248
+      ],
+      "superseded": true,
+      "reason": "pre-DC-05 / pre-TK-07 render (kept as evidence)"
+    },
+    {
+      "path": "exports/references/menus/REF-mobile-390-menu-open.png",
+      "bytes": 50618,
+      "sha256": "61f39cbe9615aaf0b86be0165d1c0aa6cb529415a5a0de994b87935fa26ba272",
+      "pixels": [
+        390,
+        844
+      ],
+      "figmaNode": "65:2060",
+      "viewport": "390x844 menu open",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/menus/REF-tablet-768-menu-open.png",
+      "bytes": 98959,
+      "sha256": "3ac54f733f49f98fc6c6c46a5945b14664836465fcf92e491c083915a247df46",
+      "pixels": [
+        768,
+        640
+      ],
+      "figmaNode": "65:2114",
+      "viewport": "768x640 menu open",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/metadata/REF-favicon-legibility-16-32-light-dark.png",
+      "bytes": 10423,
+      "sha256": "0186feffcd02829ef20631cd83158990414fca94a2cf31e580ffb27ef094db53",
+      "pixels": [
+        1440,
+        420
+      ]
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-figma-1200x630.png",
+      "bytes": 145622,
+      "sha256": "fb8de18ae02642b705336346d10ef5f877fb29c6e23c154b31b70dd5632f2f99",
+      "pixels": [
+        1200,
+        630
+      ],
+      "figmaNode": "157:2233",
+      "viewport": "social image (Figma render)",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-preview-300.png",
+      "bytes": 29457,
+      "sha256": "dc825efac9223040fa2d5ce68991a0cb69222a2f840d3b8de658e71bf5b2a37e",
+      "pixels": [
+        300,
+        158
+      ]
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-preview-600.png",
+      "bytes": 81086,
+      "sha256": "4aeaa0cad2d4f47104946edcc0f636ab981523525646474ea12277d7da7b161f",
+      "pixels": [
+        600,
+        315
+      ]
+    },
+    {
+      "path": "exports/references/privacy/REF-privacy-desktop-1440.png",
+      "bytes": 164705,
+      "sha256": "8a2a88ac5203adb909279ee361fd3e0b513b4b15e361c6753a3539c4ac1ec22c",
+      "pixels": [
+        1440,
+        1646
+      ],
+      "figmaNode": "156:2095",
+      "viewport": "privacy desktop 1440",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/privacy/REF-privacy-mobile-390.png",
+      "bytes": 145086,
+      "sha256": "8e93d64ede260a6042cecd8953c3e4c978409969f8076face28637d3cba13419",
+      "pixels": [
+        390,
+        1922
+      ],
+      "figmaNode": "156:2164",
+      "viewport": "privacy mobile 390",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-01-desktop.png",
+      "bytes": 189355,
+      "sha256": "f61ee9323670eb9cbb51c40ed738ee7477d74eeb2501770f6011a6eb016af1cf",
+      "pixels": [
+        1176,
+        855
+      ],
+      "figmaNode": "43:4",
+      "viewport": "PV-01 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-01m-mobile.png",
+      "bytes": 79924,
+      "sha256": "bd6099f7564826b75fd4d7d92d4d01f71dea640e692dda19b9bb3a5f5abd3ff4",
+      "pixels": [
+        390,
+        467
+      ],
+      "figmaNode": "55:2359",
+      "viewport": "PV-01 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-03-desktop.png",
+      "bytes": 69472,
+      "sha256": "74a72f7e440c8332f3a042075d0968a03dee6913d8a59d2e8d34af6c2dc62667",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1004",
+      "viewport": "PV-03 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-03-mobile.png",
+      "bytes": 38766,
+      "sha256": "b8750956d12b1569cd00661ea2bce7f9eb2bb1e5b5857a350177f4f10b65144d",
+      "pixels": [
+        350,
+        368
+      ],
+      "figmaNode": "55:2360",
+      "viewport": "PV-03 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-04-desktop.png",
+      "bytes": 97919,
+      "sha256": "a74490c1625c24ac01ca78cfafea627c915ec59c39c3421fdb1b1be7004fdfb5",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1005",
+      "viewport": "PV-04 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-04-mobile.png",
+      "bytes": 43135,
+      "sha256": "24765df838169acc5edcfe5230129bd9d2bedeb2eda6f5194b72d8b25825b854",
+      "pixels": [
+        350,
+        377
+      ],
+      "figmaNode": "55:2361",
+      "viewport": "PV-04 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-05-desktop.png",
+      "bytes": 74002,
+      "sha256": "e901452fac7adcfd6560f00becedc64ccfbad0705367e69fb65867b63e4b4660",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1006",
+      "viewport": "PV-05 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-05-mobile.png",
+      "bytes": 43399,
+      "sha256": "cc3297ea2def035563bb3f679c4c791e489d6f87dd5a8e94c22583ff9a194872",
+      "pixels": [
+        350,
+        499
+      ],
+      "figmaNode": "55:2362",
+      "viewport": "PV-05 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-06-desktop.png",
+      "bytes": 80473,
+      "sha256": "6f4de6c860c604e1343fd42afae80a2dadb9f6b78963ac6127a9a22172c1478f",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1007",
+      "viewport": "PV-06 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-06-mobile.png",
+      "bytes": 25344,
+      "sha256": "be16f926f788a911fea70724d0492be8e039fed0ca1dfbfb96247888a81d33ea",
+      "pixels": [
+        350,
+        292
+      ],
+      "figmaNode": "55:2363",
+      "viewport": "PV-06 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-07-desktop.png",
+      "bytes": 88218,
+      "sha256": "c1448cdab1425fd8c39120671d683f2ab9234d826aea26980395ea9a29e943fb",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1008",
+      "viewport": "PV-07 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-07-mobile.png",
+      "bytes": 45979,
+      "sha256": "149076414ff5482791e39dc645db1e2782deff5433519e75e19b26d494dbcfff",
+      "pixels": [
+        350,
+        402
+      ],
+      "figmaNode": "55:2364",
+      "viewport": "PV-07 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-08-desktop.png",
+      "bytes": 75343,
+      "sha256": "0a868f8618454aefcad6b99a2c23b688d7d0335c82c608ab643f51308c555664",
+      "pixels": [
+        690,
+        380
+      ],
+      "figmaNode": "47:1009",
+      "viewport": "PV-08 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-08-mobile.png",
+      "bytes": 46926,
+      "sha256": "1b764691585d6ad2fae6a376a314f10ce31f86488db9b003ef1f4e87ca72311f",
+      "pixels": [
+        350,
+        356
+      ],
+      "figmaNode": "55:2365",
+      "viewport": "PV-08 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-09-desktop.png",
+      "bytes": 43079,
+      "sha256": "ee307b16d5508077bd01c35a963664fc6b07db6f357cea3bd33d58ba843d9970",
+      "pixels": [
+        486,
+        380
+      ],
+      "figmaNode": "47:1010",
+      "viewport": "PV-09 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-09-mobile.png",
+      "bytes": 43217,
+      "sha256": "39a50825fc5d31d111e329ad77105b3f2c02162b37f77e5dcff1be2b2835ae50",
+      "pixels": [
+        350,
+        455
+      ],
+      "figmaNode": "55:2366",
+      "viewport": "PV-09 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-10-desktop.png",
+      "bytes": 49658,
+      "sha256": "c76e7e7d19ba11a0e9647c7edda4612a7f905694f2bf33a4c217d4e5c9785b2d",
+      "pixels": [
+        486,
+        380
+      ],
+      "figmaNode": "47:1011",
+      "viewport": "PV-10 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-10-mobile.png",
+      "bytes": 33508,
+      "sha256": "a5c42c3ab484e4c50bb32514ed18a5b797a1dd4677caad700cc9415ef01b79b5",
+      "pixels": [
+        350,
+        292
+      ],
+      "figmaNode": "55:2367",
+      "viewport": "PV-10 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-11-desktop.png",
+      "bytes": 69576,
+      "sha256": "a152a80de277a8a2587fac2b6dd0a72cf9bee7557de9680853916090e86219f2",
+      "pixels": [
+        690,
+        380
+      ],
+      "figmaNode": "47:1012",
+      "viewport": "PV-11 desktop",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-11-mobile.png",
+      "bytes": 52652,
+      "sha256": "4aae2c762ea96975fbdbd6c4dc059f0793ed1277d94790f9d1bda2e0dcb23074",
+      "pixels": [
+        350,
+        513
+      ],
+      "figmaNode": "55:2368",
+      "viewport": "PV-11 mobile",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-0320-full.png",
+      "bytes": 1011368,
+      "sha256": "f78ce258ed3058a13c2f501ad719d9a33b1a952e0304c404dc9750d73100fdd6",
+      "pixels": [
+        320,
+        14264
+      ],
+      "figmaNode": "107:3185",
+      "viewport": "320",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-0375-full.png",
+      "bytes": 1034468,
+      "sha256": "a79265b78460e308c6dc5ef2b385482c929077197988b0b8d21580f36a10b4e4",
+      "pixels": [
+        375,
+        12848
+      ],
+      "figmaNode": "107:4723",
+      "viewport": "375",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1024-full.png",
+      "bytes": 1378485,
+      "sha256": "00345f9a0c20f51d2dce5c15e180c04e2860751f66ae5ddadbd0c11a621218aa",
+      "pixels": [
+        1024,
+        11058
+      ],
+      "figmaNode": "115:3163",
+      "viewport": "1024",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1280-full.png",
+      "bytes": 1448393,
+      "sha256": "6a3edc8fabcf95a3e92818fc34e442fe5c693e2395b65eecafa317b982ffd41b",
+      "pixels": [
+        1280,
+        11129
+      ],
+      "figmaNode": "115:4244",
+      "viewport": "1280",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1366-full.png",
+      "bytes": 1477998,
+      "sha256": "53c2d2efd29b5e5123ef63ccf7980d3291ef14e327a1a330122bcc71425045ed",
+      "pixels": [
+        1366,
+        11178
+      ],
+      "figmaNode": "115:15526",
+      "viewport": "1366",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1439-full.png",
+      "bytes": 1507381,
+      "sha256": "d4f13ec31e637e6cfa4348d61e44d265d897bbed772c976c0d64b1e06612a531",
+      "pixels": [
+        1439,
+        11248
+      ],
+      "figmaNode": "115:16607",
+      "viewport": "1439",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1920-full.png",
+      "bytes": 1455763,
+      "sha256": "18340b70498eb1eb70141802002de81b49065aeca4035aadd7445ff268d543a4",
+      "pixels": [
+        1920,
+        8936
+      ],
+      "figmaNode": "115:18080",
+      "viewport": "1920",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/not-found/REF-404-desktop-1440.png",
+      "bytes": 195027,
+      "sha256": "0d49689b5d4de03178ac1a230d701b72415555af53ee38cd588283ac446bf674",
+      "pixels": [
+        1440,
+        1176
+      ],
+      "figmaNode": "162:2377",
+      "viewport": "1440",
+      "scale": "1x (native)"
+    },
+    {
+      "path": "exports/references/not-found/REF-404-mobile-390.png",
+      "bytes": 96201,
+      "sha256": "0c6c7ab0b4ef40e11600ca26f6ee29e2761366295a949f1b6bf65a27437d199a",
+      "pixels": [
+        390,
+        1115
+      ],
+      "figmaNode": "162:2455",
+      "viewport": "390",
+      "scale": "1x (native)"
+    }
+  ],
+  "decisionsPending": [],
+  "missingDependencies": [
+    "Production domain and hosting: deferred by decision (D9-15); not a blocker for local development",
+    "Browser verification: runs from D0 (incremental) to D6 (comprehensive)"
+  ],
+  "budgets": {
+    "note": "targets only; nothing measured. Asset figures cover exported files only (not HTML, CSS, JS, repeated inline SVG, metadata assets or runtime cost).",
+    "LCP_s": 2.5,
+    "CLS": 0.1,
+    "INP_ms": 200,
+    "rasterBytes": 0,
+    "svgKBmax": 25,
+    "fontsKBmax": 160,
+    "cssKBmax": 50,
+    "jsKBmax": 30,
+    "thirdPartyRequests": 0,
+    "initialTransferKBmax": 300,
+    "domElementsMax": 2000,
+    "htmlKBmax": 100
+  },
+  "totals": {
+    "inventoried": 63,
+    "exportedAssetItems": 32,
+    "exportedFiles": 34,
+    "exportedBytes": 171838,
+    "referenceFilesCurrent": 45,
+    "referenceFilesSuperseded": 7
+  },
+  "decisionsApproved": [
+    "AS-01",
+    "AS-02",
+    "AS-03",
+    "AS-04",
+    "AS-05",
+    "AS-06",
+    "AS-07",
+    "D9-15: ST-01, HD-01 (conditional), HD-02, HD-03, HD-04, HD-05, HD-06, MD-01, MD-02"
+  ]
+}

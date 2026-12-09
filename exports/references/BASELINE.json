@@ -1,0 +1,426 @@
+{
+  "baseline": "FlowDesk approved design baseline",
+  "frozen": "2026-12-09",
+  "phase": "9.9",
+  "figmaFile": "AvdezKqGvnT7unG3PWPDfO",
+  "productionFrames": {
+    "desktop-1440": "43:5 (1440x8936)",
+    "tablet-768": "59:2082 (768x10716)",
+    "mobile-390": "62:3123 (390x12623)",
+    "privacy-desktop": "156:2095",
+    "privacy-mobile": "156:2164",
+    "404-desktop": "162:2377",
+    "404-mobile": "162:2455",
+    "og-image": "157:2233",
+    "favicon": "157:2482"
+  },
+  "rule": "Implementation is compared against these files. Changing any file or frame after this date needs a logged decision; superseded files move to history/.",
+  "archive": "Page 99 (Phase 8 baseline) is historical, not a reference.",
+  "files": [
+    {
+      "path": "exports/references/accessibility/P95-final-nav-item-active-ink.png",
+      "sha256": "729b958e51aa04afe701520ece3c6d0a5e16131c558555fc1723d19e3359bccf",
+      "pixels": [
+        800,
+        52
+      ],
+      "figmaNode": "7:88"
+    },
+    {
+      "path": "exports/references/accessibility/P96-final-a11y-annotations.png",
+      "sha256": "839a8218da4718930e57445d86495927837e388305a293ced9874c514b30a73f",
+      "pixels": [
+        1200,
+        1325
+      ],
+      "figmaNode": "139:2082"
+    },
+    {
+      "path": "exports/references/accessibility/P96-final-menu-panel-current.png",
+      "sha256": "7ed572a8140313aa7e8e669d6afc069cb227765f9f5d796bbe06b2125c012e90",
+      "pixels": [
+        462,
+        396
+      ],
+      "figmaNode": "56:368"
+    },
+    {
+      "path": "exports/references/accessibility/P96-workflow-step-active-ring.png",
+      "sha256": "81ea3dbdd8633383da9458ed9fb05b0acb4885e9aa8ca6eefc74ac2a57a7a6a7",
+      "pixels": [
+        486,
+        154
+      ],
+      "figmaNode": "14:210"
+    },
+    {
+      "path": "exports/references/components/REF-component-review-board.png",
+      "sha256": "b7851ec7ced4a638c81c52b170c14bddaedc45bfe77e84cd97ad612e3a12ba73",
+      "pixels": [
+        1275,
+        4000
+      ],
+      "figmaNode": "92:439"
+    },
+    {
+      "path": "exports/references/full/REF-desktop-1440-full.png",
+      "sha256": "6974776ef93e52bd92d8b2eb9dd12abd840280be82dd5f8419daba5ca52c3192",
+      "pixels": [
+        1440,
+        8936
+      ],
+      "figmaNode": "43:5"
+    },
+    {
+      "path": "exports/references/full/REF-mobile-390-full.png",
+      "sha256": "cfc9446a87a9e58c12b8a80def840b50c7714c46ddb4b9d7affc24b446178969",
+      "pixels": [
+        390,
+        12623
+      ],
+      "figmaNode": "62:3123"
+    },
+    {
+      "path": "exports/references/full/REF-tablet-768-full.png",
+      "sha256": "97876ba75fd63a96f72ad9147ba9c13be0b8bf884ae7816c8d941512843df23a",
+      "pixels": [
+        768,
+        10716
+      ],
+      "figmaNode": "59:2082"
+    },
+    {
+      "path": "exports/references/menus/REF-mobile-390-menu-open.png",
+      "sha256": "61f39cbe9615aaf0b86be0165d1c0aa6cb529415a5a0de994b87935fa26ba272",
+      "pixels": [
+        390,
+        844
+      ],
+      "figmaNode": "65:2060"
+    },
+    {
+      "path": "exports/references/menus/REF-tablet-768-menu-open.png",
+      "sha256": "3ac54f733f49f98fc6c6c46a5945b14664836465fcf92e491c083915a247df46",
+      "pixels": [
+        768,
+        640
+      ],
+      "figmaNode": "65:2114"
+    },
+    {
+      "path": "exports/references/metadata/REF-favicon-legibility-16-32-light-dark.png",
+      "sha256": "0186feffcd02829ef20631cd83158990414fca94a2cf31e580ffb27ef094db53",
+      "pixels": [
+        1440,
+        420
+      ],
+      "figmaNode": null
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-figma-1200x630.png",
+      "sha256": "fb8de18ae02642b705336346d10ef5f877fb29c6e23c154b31b70dd5632f2f99",
+      "pixels": [
+        1200,
+        630
+      ],
+      "figmaNode": "157:2233"
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-preview-300.png",
+      "sha256": "dc825efac9223040fa2d5ce68991a0cb69222a2f840d3b8de658e71bf5b2a37e",
+      "pixels": [
+        300,
+        158
+      ],
+      "figmaNode": null
+    },
+    {
+      "path": "exports/references/metadata/REF-og-image-preview-600.png",
+      "sha256": "4aeaa0cad2d4f47104946edcc0f636ab981523525646474ea12277d7da7b161f",
+      "pixels": [
+        600,
+        315
+      ],
+      "figmaNode": null
+    },
+    {
+      "path": "exports/references/privacy/REF-privacy-desktop-1440.png",
+      "sha256": "8a2a88ac5203adb909279ee361fd3e0b513b4b15e361c6753a3539c4ac1ec22c",
+      "pixels": [
+        1440,
+        1646
+      ],
+      "figmaNode": "156:2095"
+    },
+    {
+      "path": "exports/references/privacy/REF-privacy-mobile-390.png",
+      "sha256": "8e93d64ede260a6042cecd8953c3e4c978409969f8076face28637d3cba13419",
+      "pixels": [
+        390,
+        1922
+      ],
+      "figmaNode": "156:2164"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-01-desktop.png",
+      "sha256": "f61ee9323670eb9cbb51c40ed738ee7477d74eeb2501770f6011a6eb016af1cf",
+      "pixels": [
+        1176,
+        855
+      ],
+      "figmaNode": "43:4"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-01m-mobile.png",
+      "sha256": "bd6099f7564826b75fd4d7d92d4d01f71dea640e692dda19b9bb3a5f5abd3ff4",
+      "pixels": [
+        390,
+        467
+      ],
+      "figmaNode": "55:2359"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-03-desktop.png",
+      "sha256": "74a72f7e440c8332f3a042075d0968a03dee6913d8a59d2e8d34af6c2dc62667",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1004"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-03-mobile.png",
+      "sha256": "b8750956d12b1569cd00661ea2bce7f9eb2bb1e5b5857a350177f4f10b65144d",
+      "pixels": [
+        350,
+        368
+      ],
+      "figmaNode": "55:2360"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-04-desktop.png",
+      "sha256": "a74490c1625c24ac01ca78cfafea627c915ec59c39c3421fdb1b1be7004fdfb5",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1005"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-04-mobile.png",
+      "sha256": "24765df838169acc5edcfe5230129bd9d2bedeb2eda6f5194b72d8b25825b854",
+      "pixels": [
+        350,
+        377
+      ],
+      "figmaNode": "55:2361"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-05-desktop.png",
+      "sha256": "e901452fac7adcfd6560f00becedc64ccfbad0705367e69fb65867b63e4b4660",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1006"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-05-mobile.png",
+      "sha256": "cc3297ea2def035563bb3f679c4c791e489d6f87dd5a8e94c22583ff9a194872",
+      "pixels": [
+        350,
+        499
+      ],
+      "figmaNode": "55:2362"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-06-desktop.png",
+      "sha256": "6f4de6c860c604e1343fd42afae80a2dadb9f6b78963ac6127a9a22172c1478f",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1007"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-06-mobile.png",
+      "sha256": "be16f926f788a911fea70724d0492be8e039fed0ca1dfbfb96247888a81d33ea",
+      "pixels": [
+        350,
+        292
+      ],
+      "figmaNode": "55:2363"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-07-desktop.png",
+      "sha256": "c1448cdab1425fd8c39120671d683f2ab9234d826aea26980395ea9a29e943fb",
+      "pixels": [
+        680,
+        560
+      ],
+      "figmaNode": "47:1008"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-07-mobile.png",
+      "sha256": "149076414ff5482791e39dc645db1e2782deff5433519e75e19b26d494dbcfff",
+      "pixels": [
+        350,
+        402
+      ],
+      "figmaNode": "55:2364"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-08-desktop.png",
+      "sha256": "0a868f8618454aefcad6b99a2c23b688d7d0335c82c608ab643f51308c555664",
+      "pixels": [
+        690,
+        380
+      ],
+      "figmaNode": "47:1009"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-08-mobile.png",
+      "sha256": "1b764691585d6ad2fae6a376a314f10ce31f86488db9b003ef1f4e87ca72311f",
+      "pixels": [
+        350,
+        356
+      ],
+      "figmaNode": "55:2365"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-09-desktop.png",
+      "sha256": "ee307b16d5508077bd01c35a963664fc6b07db6f357cea3bd33d58ba843d9970",
+      "pixels": [
+        486,
+        380
+      ],
+      "figmaNode": "47:1010"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-09-mobile.png",
+      "sha256": "39a50825fc5d31d111e329ad77105b3f2c02162b37f77e5dcff1be2b2835ae50",
+      "pixels": [
+        350,
+        455
+      ],
+      "figmaNode": "55:2366"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-10-desktop.png",
+      "sha256": "c76e7e7d19ba11a0e9647c7edda4612a7f905694f2bf33a4c217d4e5c9785b2d",
+      "pixels": [
+        486,
+        380
+      ],
+      "figmaNode": "47:1011"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-10-mobile.png",
+      "sha256": "a5c42c3ab484e4c50bb32514ed18a5b797a1dd4677caad700cc9415ef01b79b5",
+      "pixels": [
+        350,
+        292
+      ],
+      "figmaNode": "55:2367"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-11-desktop.png",
+      "sha256": "a152a80de277a8a2587fac2b6dd0a72cf9bee7557de9680853916090e86219f2",
+      "pixels": [
+        690,
+        380
+      ],
+      "figmaNode": "47:1012"
+    },
+    {
+      "path": "exports/references/product-visuals/REF-PV-11-mobile.png",
+      "sha256": "4aae2c762ea96975fbdbd6c4dc059f0793ed1277d94790f9d1bda2e0dcb23074",
+      "pixels": [
+        350,
+        513
+      ],
+      "figmaNode": "55:2368"
+    },
+    {
+      "path": "exports/references/widths/REF-width-0320-full.png",
+      "sha256": "f78ce258ed3058a13c2f501ad719d9a33b1a952e0304c404dc9750d73100fdd6",
+      "pixels": [
+        320,
+        14264
+      ],
+      "figmaNode": "107:3185"
+    },
+    {
+      "path": "exports/references/widths/REF-width-0375-full.png",
+      "sha256": "a79265b78460e308c6dc5ef2b385482c929077197988b0b8d21580f36a10b4e4",
+      "pixels": [
+        375,
+        12848
+      ],
+      "figmaNode": "107:4723"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1024-full.png",
+      "sha256": "00345f9a0c20f51d2dce5c15e180c04e2860751f66ae5ddadbd0c11a621218aa",
+      "pixels": [
+        1024,
+        11058
+      ],
+      "figmaNode": "115:3163"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1280-full.png",
+      "sha256": "6a3edc8fabcf95a3e92818fc34e442fe5c693e2395b65eecafa317b982ffd41b",
+      "pixels": [
+        1280,
+        11129
+      ],
+      "figmaNode": "115:4244"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1366-full.png",
+      "sha256": "53c2d2efd29b5e5123ef63ccf7980d3291ef14e327a1a330122bcc71425045ed",
+      "pixels": [
+        1366,
+        11178
+      ],
+      "figmaNode": "115:15526"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1439-full.png",
+      "sha256": "d4f13ec31e637e6cfa4348d61e44d265d897bbed772c976c0d64b1e06612a531",
+      "pixels": [
+        1439,
+        11248
+      ],
+      "figmaNode": "115:16607"
+    },
+    {
+      "path": "exports/references/widths/REF-width-1920-full.png",
+      "sha256": "18340b70498eb1eb70141802002de81b49065aeca4035aadd7445ff268d543a4",
+      "pixels": [
+        1920,
+        8936
+      ],
+      "figmaNode": "115:18080"
+    },
+    {
+      "path": "exports/references/not-found/REF-404-desktop-1440.png",
+      "sha256": "0d49689b5d4de03178ac1a230d701b72415555af53ee38cd588283ac446bf674",
+      "pixels": [
+        1440,
+        1176
+      ],
+      "figmaNode": "162:2377"
+    },
+    {
+      "path": "exports/references/not-found/REF-404-mobile-390.png",
+      "sha256": "0c6c7ab0b4ef40e11600ca26f6ee29e2761366295a949f1b6bf65a27437d199a",
+      "pixels": [
+        390,
+        1115
+      ],
+      "figmaNode": "162:2455"
+    }
+  ]
+}
