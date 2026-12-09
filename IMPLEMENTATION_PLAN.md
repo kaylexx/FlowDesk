@@ -274,12 +274,68 @@ Nothing in this tree exists yet. Directories are created only when their first r
 | Phase | Status | Date | Evidence / notes |
 |---|---|---|---|
 | 9.9 Pre-development QA | Complete | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
-| D0 Foundation | In progress | 2026-12-09 | §7 |
+| D0 Foundation | **Complete, awaiting approval** | 2026-12-09 | §7; commit after baseline `6dd9212` |
 | D1 – D6 | Not started | — | — |
 | D7 | Deferred | — | Hosting not authorised |
+
+## 7. D0 record (2026-12-09)
+
+**Environment:** Windows 11, Node 22.17.0, npm 11.6.2, git 2.51.0. Local only: no remote, no deployment.
+
+**Dependencies (exact versions, lockfile committed):**
+
+| Package | Version | Type | Purpose |
+|---|---|---|---|
+| astro | 6.4.8 | runtime (build) | Static site generator; ships no client runtime |
+| typescript | 6.0.3 | dev | Type checking |
+| @astrojs/check | 0.9.12 | dev | `.astro` type checking (language server pinned, below) |
+| @types/node | 22.x | dev | Types for tests and config |
+| @playwright/test | 1.65.2 | dev | E2E, visual, network and storage checks (Chromium, Firefox, WebKit installed) |
+| @axe-core/playwright | 4.14.1 | dev | Automated accessibility subset |
+| vitest | 5.1.2 | dev | Unit tests |
+| html-validate | 11.27.0 | dev | Markup validation of `dist/` |
+
+**Deviations and issues (logged; none changes design, scope or the approved architecture):**
+
+| # | Item | Decision |
+|---|---|---|
+| D0-01 | **Astro 7 requires Node ≥ 22.23.4**; this machine has 22.17.0 | Astro **6.4.8** (Node ≥ 22.12) pinned. Same static-output architecture. Upgrade path: update Node, then Astro 7 (routine). |
+| D0-02 | `npm audit`: advisories on astro ≤ 7.4.6, its esbuild (dev server, Windows file read) and sharp | Applicability: SSR, adapter, island, image-endpoint and JSX/MDX advisories do not apply (static, no islands, no MDX, no adapter); sharp avoided (`passthroughImageService`); dev server bound to `localhost` only. **Residual risk: local dev server only.** Fix requires D0-01's Node update. **Recommend updating Node before D2.** |
+| D0-03 | `astro check` crashed (language server 2.17.3 loads an ESM/WASM package that fails on Node 22.17) | `overrides` pins `@astrojs/language-server` 2.16.16; check now reports 0 errors. Remove the override after the Node update. |
+| D0-04 | Astro CLI telemetry is on by default | Disabled (`astro telemetry disable`, user-level Astro setting). |
+| D0-05 | CSS minifier writes `800ms` as `.8s` | Equivalent value; tests compare durations numerically. |
+| D0-06 | **WebKit fetched each font twice** (preload not reused); Chromium and Firefox once | Recorded as a D6 performance item (Playwright annotation). Do not remove the preload without measurement. |
+| D0-07 | html-validate `no-redundant-role` flags `<ul role="list">` | Rule disabled: the role is deliberate (WebKit drops list semantics under `list-style: none`). |
+| D0-08 | CSP meta is production-only | The dev server needs inline styles and a WebSocket; all e2e tests run against the production build. |
+| D0-09 | Headed Windows browsers have a 15 px classic scrollbar, so a 1440 window gives a 1425 px layout | As specified (container/type use `%` and `cqi`). **D2 visual comparisons must size the viewport so the layout width equals the reference width** (or run headless without a scrollbar). |
+| D0-10 | Git identity: none configured globally | Repo-local `user.name` "FlowDesk" with the account email; change with `git config --local` if preferred. |
+
+**Structure created** (no empty directories):
+```
+astro.config.mjs · tsconfig.json · package.json · package-lock.json · vitest.config.ts · playwright.config.ts · .htmlvalidate.json · .gitignore · .gitattributes
+public/   favicon.svg · favicon.ico · apple-touch-icon.png · og-image-1200x630.jpg · robots.txt (Disallow: /) · fonts/ (2 WOFF2 + 2 OFL)
+src/layouts/BaseLayout.astro     head (title, description, robots noindex, theme colour, icons, font preloads, production CSP; OG/canonical only with SITE_URL), skip link, <main id="main">
+src/pages/index.astro            TEMPORARY foundation page (replaced in D2)
+src/styles/  tokens.css (generated, DS §15.8) · motion.css (generated, INT §2.5) · fonts.css (ASSET §19.2) · aliases.css (layout helpers, icon stroke, z-index HD-05) · base.css (reset, type roles, container, focus, skip link)
+tools/tokens.mjs                 regenerates/checks the token files from the specs
+tests/unit/foundation.test.ts    13 tests · tests/e2e/smoke.spec.ts 14 tests × 3 browsers
+```
+
+**Verification (run 2026-12-09 against the production build unless noted):**
+
+| Check | Result |
+|---|---|
+| `npm run build` | Pass: 1 page, no inline `<script>`/`<style>`/`style=""` |
+| `npm run check` (astro check + html-validate) | Pass: 0 errors |
+| `npm test` (Vitest) | 13 / 13 pass: public copies and all 32 manifest hashes match; tokens/motion files equal the specs; #84430A; 800 ms; no network/storage APIs in `src/` |
+| `npm run test:e2e` (Playwright: Chromium, Firefox, WebKit) | 41 pass, 1 skipped (WebKit Tab-to-link needs Option+Tab; manual pass). Covers: head and `noindex`; CSP present; first-party requests only; no console errors; fonts load (5 faces); token values; skip link (AT-05 partial); no overflow at 320 / 390 / 768 / 1024 / 1440 / 2560 (AT-31 partial); container formula; axe 0 violations (foundation page only) |
+| Browser smoke (Playwright MCP, dev server, Chromium) | Pass: page renders with Inter and Bricolage loaded, only `localhost` requests, 0 console warnings; 1440: display 83.1 px (fluid, 1425 layout width), container 1191; 390: display 44 px, section weight 500, container 335, no overflow |
+
+These are foundation checks only; no AT-/A-/B-/V- ID is closed by D0.
 
 ## 8. Change log
 
 | Date | Change |
 |---|---|
 | 2026-12-09 | Created (Phase 9.8). |
+| 2026-12-09 | Approved (D9-15); 9.9 scope and transition applied; D7 deferred; 404 added to D4; progress tracker §6 and D0 record §7. |

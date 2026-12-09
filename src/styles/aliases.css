@@ -1,0 +1,32 @@
+/*
+ * Implementation aliases (DEVELOPER_HANDOFF §9). Not Figma variables; no visual change.
+ * Sources: RESPONSIVE_SPECIFICATION §21-1 (layout helpers), ASSET_SPECIFICATION §7.3 (icon stroke),
+ * HD-05 (z-index scale, approved D9-15).
+ */
+:root {
+  /* Layout helpers (RESPONSIVE §21-1) */
+  --fd-gutter: 16px;
+  --fd-margin: 20px;
+  --fd-cols: 4;
+  --fd-measure-heading: 720px;
+  --fd-measure-answer: 660px;
+  --fd-header: 72px;
+  --fd-anchor: 88px;
+  --fd-sticky-top: 112px;
+  --fd-section-weight: 500;
+
+  /* Icon stroke (ASSET §7.3): 1.5px general rule; 1.75px at 24px and for exceptions E1–E5 */
+  --fd-icon-stroke: 1.5px;
+  --fd-icon-stroke-strong: 1.75px;
+
+  /* z-index scale (HD-05). Sections use `isolation: isolate`, so decorative layers stay local. */
+  --fd-z-decor: -1;   /* glows, thread: behind content inside an isolated section */
+  --fd-z-content: 0;
+  --fd-z-sticky: 1;   /* S05 stage, S08 intro */
+  --fd-z-header: 2;
+  --fd-z-scrim: 3;    /* mobile menu scrim */
+  --fd-z-menu: 4;     /* mobile menu panel */
+  --fd-z-skip: 5;     /* skip link above the header (COMP §B) */
+}
+@media (min-width: 768px) { :root { --fd-gutter: 20px; --fd-margin: 32px; --fd-cols: 8; } }
+@media (min-width: 1024px) { :root { --fd-gutter: 24px; --fd-cols: 12; --fd-section-weight: 600; } }

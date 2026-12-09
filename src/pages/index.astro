@@ -1,0 +1,60 @@
+---
+/**
+ * TEMPORARY D0 foundation page. Replaced by the homepage (S00–S10) in D2.
+ * Shows that the fonts, tokens, type roles, container and focus styles load correctly.
+ * Not a design surface: no approved copy or section is implemented here.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const swatches = [
+  'bg-page', 'bg-surface', 'bg-surface-alt', 'bg-inverse', 'bg-accent-subtle',
+  'text-primary', 'text-secondary', 'text-muted', 'text-accent',
+  'interactive-primary', 'interactive-secondary', 'border-subtle', 'border-field', 'thread-marker',
+];
+---
+<BaseLayout title="FlowDesk · development foundation (D0)">
+  <div class="fd-container d0">
+    <p class="fd-eyebrow">D0 foundation check · temporary page</p>
+    <h1 class="fd-display">Display · Bricolage Grotesque 600</h1>
+    <h2 class="fd-section">Section · Bricolage Grotesque (500 below 1024, 600 above)</h2>
+    <h3 class="fd-feature">Feature heading · Inter 600</h3>
+    <p class="fd-lead">Lead · Inter 400. This page verifies the self-hosted fonts, the generated design tokens and the responsive foundations. It is replaced by the homepage in D2.</p>
+    <p class="fd-body">Body · Inter 400. Tabular figures: <span class="fd-tabular">$1,750.00 · $6,450.00</span></p>
+    <p class="fd-caption">Caption · Inter 400 13px</p>
+    <p><a class="d0-link" href="#tokens">Jump to the token swatches</a></p>
+
+    <section id="tokens" aria-labelledby="tokens-h" class="fd-section-block">
+      <h2 id="tokens-h" class="fd-item fd-item--large">Colour tokens</h2>
+      <ul role="list" class="d0-swatches">
+        {swatches.map((s) => (
+          <li>
+            <span class={`d0-chip d0-chip--${s}`}></span>
+            <code>--fd-color-{s}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .d0 { padding-block: var(--fd-space-64); display: grid; gap: var(--fd-space-24); }
+  .d0-link { color: var(--fd-color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .d0-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--fd-space-12); margin-top: var(--fd-space-16); }
+  .d0-swatches li { display: flex; align-items: center; gap: var(--fd-space-12); font-size: 13px; }
+  .d0-chip { inline-size: 32px; block-size: 32px; border-radius: var(--fd-radius-sm); border: 1px solid var(--fd-color-border-subtle); }
+  .d0-chip--bg-page { background: var(--fd-color-bg-page); }
+  .d0-chip--bg-surface { background: var(--fd-color-bg-surface); }
+  .d0-chip--bg-surface-alt { background: var(--fd-color-bg-surface-alt); }
+  .d0-chip--bg-inverse { background: var(--fd-color-bg-inverse); }
+  .d0-chip--bg-accent-subtle { background: var(--fd-color-bg-accent-subtle); }
+  .d0-chip--text-primary { background: var(--fd-color-text-primary); }
+  .d0-chip--text-secondary { background: var(--fd-color-text-secondary); }
+  .d0-chip--text-muted { background: var(--fd-color-text-muted); }
+  .d0-chip--text-accent { background: var(--fd-color-text-accent); }
+  .d0-chip--interactive-primary { background: var(--fd-color-interactive-primary); }
+  .d0-chip--interactive-secondary { background: var(--fd-color-interactive-secondary); }
+  .d0-chip--border-subtle { background: var(--fd-color-border-subtle); }
+  .d0-chip--border-field { background: var(--fd-color-border-field); }
+  .d0-chip--thread-marker { background: var(--fd-color-thread-marker); }
+</style>

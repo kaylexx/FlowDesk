@@ -1,0 +1,32 @@
+/*
+ * Self-hosted fonts (AS-05; ASSET_SPECIFICATION §19.2). Files: public/fonts/ (hash-tested copies of assets/fonts/).
+ * Both are variable WOFF2 subsets, SIL OFL 1.1 (licence texts shipped alongside).
+ * Fallback faces use metric overrides computed from the shipped files against Arial / Arial Bold.
+ * Starting values: swap CLS is measured in development (D6).
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght400-600-opsz14.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-matched fallbacks (computed 2026-12-09 from the shipped files) */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); font-weight: 400;
+  size-adjust: 108.00%; ascent-override: 89.70%; descent-override: 22.33%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); font-weight: 500;
+  size-adjust: 109.29%; ascent-override: 88.64%; descent-override: 22.07%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial Bold"); font-weight: 600;
+  size-adjust: 102.76%; ascent-override: 94.27%; descent-override: 23.47%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Fallback"; src: local("Arial Bold"); font-weight: 500;
+  size-adjust: 99.47%; ascent-override: 93.49%; descent-override: 27.14%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Fallback"; src: local("Arial Bold"); font-weight: 600;
+  size-adjust: 100.86%; ascent-override: 92.21%; descent-override: 26.77%; line-gap-override: 0%; }
