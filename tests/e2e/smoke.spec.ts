@@ -79,7 +79,13 @@ test.describe('D0 foundation', () => {
         bodyColor: getComputedStyle(document.body).color,
       };
     });
-    expect(v).toMatchObject({ page: '#FFFFFF', ink: '#18201C', orange: '#FF7A33', deep: '#84430A', zSkip: '5' });
+    // The CSS minifier may lowercase or shorten hex values (#FFFFFF -> #fff); compare normalised hex.
+    const hex = (c: string) => {
+      const h = c.trim().toLowerCase().replace('#', '');
+      return '#' + (h.length === 3 ? h.split('').map((x) => x + x).join('') : h);
+    };
+    expect({ page: hex(v.page), ink: hex(v.ink), orange: hex(v.orange), deep: hex(v.deep), zSkip: v.zSkip })
+      .toEqual({ page: '#ffffff', ink: '#18201c', orange: '#ff7a33', deep: '#84430a', zSkip: '5' });
     // The CSS minifier may rewrite 800ms as .8s; compare the duration value.
     const ms = v.delay.endsWith('ms') ? parseFloat(v.delay) : parseFloat(v.delay) * 1000;
     expect(ms).toBe(800);

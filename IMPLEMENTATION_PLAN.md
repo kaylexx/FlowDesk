@@ -299,7 +299,7 @@ Nothing in this tree exists yet. Directories are created only when their first r
 
 | # | Item | Decision |
 |---|---|---|
-| D0-01 | **Astro 7 requires Node ≥ 22.23.4**; this machine has 22.17.0 | Astro **6.4.8** (Node ≥ 22.12) pinned. Same static-output architecture. Upgrade path: update Node, then Astro 7 (routine). |
+| D0-01 | ~~Astro 7 requires Node ≥ 22.23.4; this machine has 22.17.0~~ **Wrong premise, resolved in §7.1** (machine has 22.23.5) | Astro **6.4.8** (Node ≥ 22.12) pinned. Same static-output architecture. Upgrade path: update Node, then Astro 7 (routine). |
 | D0-02 | `npm audit`: advisories on astro ≤ 7.4.6, its esbuild (dev server, Windows file read) and sharp | Applicability: SSR, adapter, island, image-endpoint and JSX/MDX advisories do not apply (static, no islands, no MDX, no adapter); sharp avoided (`passthroughImageService`); dev server bound to `localhost` only. **Residual risk: local dev server only.** Fix requires D0-01's Node update. **Recommend updating Node before D2.** |
 | D0-03 | `astro check` crashed (language server 2.17.3 loads an ESM/WASM package that fails on Node 22.17) | `overrides` pins `@astrojs/language-server` 2.16.16; check now reports 0 errors. Remove the override after the Node update. |
 | D0-04 | Astro CLI telemetry is on by default | Disabled (`astro telemetry disable`, user-level Astro setting). |
@@ -332,6 +332,36 @@ tests/unit/foundation.test.ts    13 tests · tests/e2e/smoke.spec.ts 14 tests ×
 | Browser smoke (Playwright MCP, dev server, Chromium) | Pass: page renders with Inter and Bricolage loaded, only `localhost` requests, 0 console warnings; 1440: display 83.1 px (fluid, 1425 layout width), container 1191; 390: display 44 px, section weight 500, container 335, no overflow |
 
 These are foundation checks only; no AT-/A-/B-/V- ID is closed by D0.
+
+### 7.1 Dependency correction (2026-12-09, after D0 approval)
+
+**Correction to D0-01.** The D0 report said this machine ran Node 22.17.0. That value came from an earlier session note and was not re-checked. The installed machine-wide Node (`C:\Program Files
+odejs`, file dated 2026-11-11) is **v22.23.5**, which already meets Astro 7's requirement (`node >=22.23.4`, from the astro@7.4.14 package metadata). No machine-level change was needed. (A checksum-verified portable Node 22.24.0 was downloaded during the investigation and then deleted, unused.)
+
+| Item | Before | After |
+|---|---|---|
+| astro | 6.4.8 | **7.4.14** (latest stable; Vite 8.4.2) |
+| `@astrojs/language-server` override | 2.16.16 | **Removed** (2.17.3 works on Node 22.23.5) |
+| `engines.node` | >=22.12.0 | **>=22.23.4**, enforced by `.npmrc` `engine-strict=true` |
+| `npm audit` | 3 (1 low, 1 high, 1 critical) | **0 vulnerabilities** (all dependencies, dev included) |
+| Other dependencies | — | Unchanged |
+
+D0-01, D0-02 and D0-03 are **resolved**. New note D0-11: the Vite 8 CSS minifier lowercases and shortens hex values (`#FFFFFF` → `#fff`); the smoke test compares normalised hex.
+
+**Recommended, not required:** update the machine-wide Node to **22.24.0** (security release, 2026-12-07) when convenient (run from an elevated prompt: `winget upgrade OpenJS.NodeJS.LTS`, or install the 22.24.0 x64 MSI from nodejs.org). Node 22 is in maintenance until April 2027; plan a move to Node 24 LTS after the project's current phase.
+
+**Regression after the upgrade:** build pass · astro check 0 errors · html-validate 0 errors · Vitest 13/13 · Playwright 41 pass, 1 skipped (same as D0) · CSP present, no inline code · fonts load in all three engines (WebKit still fetches each font twice: D0-06 open).
+
+### 7.2 Open limitations carried forward (not resolved without evidence)
+
+| Item | Where verified |
+|---|---|
+| AX-15 and all remaining browser-dependent accessibility tests (AT-, A-, B-, V- IDs) | D2–D6 |
+| D0-06 WebKit duplicate font requests (preload not reused) | D6 performance |
+| Manual keyboard navigation (incl. WebKit Option+Tab link focus) | Each phase; full pass D6 |
+| D0-09 Windows classic scrollbar: **visual comparisons must set the viewport so the layout width (`documentElement.clientWidth`) equals the reference width** | Every visual comparison |
+| Real devices (iOS Safari, Android Chrome) and screen readers (NVDA, VoiceOver) | D6 (VoiceOver needs Apple hardware) |
+| Hosting-dependent privacy statements (⚑), CSP as headers, domain, deployment | Deferred (D7) |
 
 ## 8. Change log
 
