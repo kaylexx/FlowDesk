@@ -273,8 +273,8 @@ Nothing in this tree exists yet. Directories are created only when their first r
 
 | Phase | Status | Date | Evidence / notes |
 |---|---|---|---|
-| 9.9 Pre-development QA | Complete | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
-| D0 Foundation | **Complete, awaiting approval** | 2026-12-09 | §7; commit after baseline `6dd9212` |
+| 9.9 Pre-development QA | **Approved** | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
+| D0 Foundation | **Approved** | 2026-12-09 | §7; commit `4d84c50`; dependency correction §7.1, commit `11fc1ac` |
 | D1 – D6 | Not started | — | — |
 | D7 | Deferred | — | Hosting not authorised |
 
@@ -335,8 +335,7 @@ These are foundation checks only; no AT-/A-/B-/V- ID is closed by D0.
 
 ### 7.1 Dependency correction (2026-12-09, after D0 approval)
 
-**Correction to D0-01.** The D0 report said this machine ran Node 22.17.0. That value came from an earlier session note and was not re-checked. The installed machine-wide Node (`C:\Program Files
-odejs`, file dated 2026-11-11) is **v22.23.5**, which already meets Astro 7's requirement (`node >=22.23.4`, from the astro@7.4.14 package metadata). No machine-level change was needed. (A checksum-verified portable Node 22.24.0 was downloaded during the investigation and then deleted, unused.)
+**Correction to D0-01.** The D0 report said this machine ran Node 22.17.0. That value came from an earlier session note and was not re-checked. The installed machine-wide Node (`C:\Program Files\nodejs`, file dated 2026-11-11) is **v22.23.5**, which already meets Astro 7's requirement (`node >=22.23.4`, from the astro@7.4.14 package metadata). No machine-level change was needed. (A checksum-verified portable Node 22.24.0 was downloaded during the investigation and then deleted, unused.)
 
 | Item | Before | After |
 |---|---|---|
@@ -348,7 +347,7 @@ odejs`, file dated 2026-11-11) is **v22.23.5**, which already meets Astro 7's re
 
 D0-01, D0-02 and D0-03 are **resolved**. New note D0-11: the Vite 8 CSS minifier lowercases and shortens hex values (`#FFFFFF` → `#fff`); the smoke test compares normalised hex.
 
-**Recommended, not required:** update the machine-wide Node to **22.24.0** (security release, 2026-12-07) when convenient (run from an elevated prompt: `winget upgrade OpenJS.NodeJS.LTS`, or install the 22.24.0 x64 MSI from nodejs.org). Node 22 is in maintenance until April 2027; plan a move to Node 24 LTS after the project's current phase.
+**Recommended, not required:** update the machine-wide Node to **22.24.0** (security release, 2026-12-07) when convenient (download `https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi`, check it against `SHASUMS256.txt` in the same folder, and run it; the installer asks for administrator approval and upgrades `C:\Program Files\nodejs` in place). Node 22 is in maintenance until April 2027; plan a move to Node 24 LTS after the project's current phase.
 
 **Regression after the upgrade:** build pass · astro check 0 errors · html-validate 0 errors · Vitest 13/13 · Playwright 41 pass, 1 skipped (same as D0) · CSP present, no inline code · fonts load in all three engines (WebKit still fetches each font twice: D0-06 open).
 
