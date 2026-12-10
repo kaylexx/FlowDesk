@@ -1,0 +1,59 @@
+---
+/**
+ * PV-09 Fixed-price or hourly (S06 card B). Desktop `47:1010` (486 × 380), mobile `55:2366`.
+ * Two billing tiles, then Fernhill billable time: billed on INV-0027 or not yet billed.
+ * Narrow rule: the tiles wrap one per row when two don't fit at 136 each (C-48).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvTag from './ui/PvTag.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import Icon from '../Icon.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const TILES = [['Halden & Co.', 'Brand identity', 'Fixed price', '$3,500'], ['Fernhill Bakery', 'Website redesign', 'Hourly', '$80/h']] as const;
+const ENTRIES = [['10 h 00 m', 'Discovery & sitemap', 'Billed · INV-0027', true], ['20 h 00 m', 'Homepage design', 'Billed · INV-0027', true], ['3 h 00 m', 'Revisions after feedback', 'Not yet billed', false]] as const;
+---
+<PvFrame alt={PV_ALT.pv09} stage={variant} class:list={['pv09', `pv09--${variant}`]}>
+  <span class="pv09__tiles">
+    {TILES.map(([client, project, model, amount]) => (
+      <span class="pvx-tile">
+        <span class="fd-p-meta pvx-muted">{client}</span>
+        <span class="fd-p-title">{project}</span>
+        <PvTag>{model}</PvTag>
+        <PvAmount role="medium">{amount}</PvAmount>
+      </span>
+    ))}
+  </span>
+  <span class="pv09__time pvx-card pvx-card--elevated">
+    <span class="pv09__head">
+      <span class="pvx-stack"><span class="fd-p-title">Website redesign · time</span><span class="fd-p-meta pvx-muted">Fernhill Bakery · Hourly · $80/h</span></span>
+      {!m && <PvFauxButton variant="secondary" size="sm">Add 3 h to new invoice</PvFauxButton>}
+    </span>
+    {ENTRIES.map(([dur, desc, state, billed]) => (
+      <span class="pvx-bill">
+        <span class="pvx-bill__dur"><PvAmount role="strong">{dur}</PvAmount></span>
+        {!m && <span class="fd-p-body pv09__desc">{desc}</span>}
+        <PvTag variant={billed ? 'subtle' : 'outline'}>{billed && <Icon name="lock" size={14} stroke="exception" />}{state}</PvTag>
+      </span>
+    ))}
+    {m && <span class="pv09__action"><PvFauxButton variant="secondary" size="md">Add 3 h to new invoice</PvFauxButton></span>}
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv09--desktop { height: 380px; }
+  .pv09__tiles { display: flex; flex-wrap: wrap; gap: var(--fd-space-12); }
+  .pv09__tiles > .pvx-tile { flex: 1 1 136px; }
+  .pv09--desktop .pv09__tiles { position: absolute; top: 20px; inset-inline: 24px; }
+  .pv09--desktop .pv09__time { position: absolute; top: 180px; inset-inline: 24px; padding-bottom: var(--fd-space-8); }
+  .pv09__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-12); padding: var(--fd-space-12) var(--fd-space-16); }
+  .pv09__desc { flex: 1 1 auto; min-width: 0; }
+  .pv09--mobile { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16); }
+  .pv09--mobile .pv09__time { padding-bottom: var(--fd-space-16); }
+  .pv09--mobile .pvx-bill { justify-content: space-between; }
+  .pv09__action { display: flex; padding: var(--fd-space-4) var(--fd-space-16) 0; }
+  .pv09__action .fd-pv-btn { flex: 1 1 auto; }
+</style>

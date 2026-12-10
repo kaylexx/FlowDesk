@@ -1,0 +1,19 @@
+---
+/** Outstanding-invoices table (Figma "Invoice table row" Header / Default / Followed). PV-01, PV-08 desktop. */
+import PvChip from '../ui/PvChip.astro';
+import PvAmount from '../ui/PvAmount.astro';
+import { OUTSTANDING } from '../../../data/pv';
+interface Props { followed?: boolean }
+const { followed = false } = Astro.props;
+---
+<span class="pvx-inv pvx-inv--head fd-p-label"><span>Invoice</span><span>Client</span><span>Due</span><span class="pvx-right">Balance</span><span>Status</span></span>
+{OUTSTANDING.map((r) => (
+  <span class:list={['pvx-inv', { 'pvx-inv--followed': followed && r.followed }]}>
+    <PvAmount>{r.no}</PvAmount>
+    <span class="fd-p-body pvx-truncate">{r.client}</span>
+    <span class="fd-p-body">{r.due}</span>
+    <span class="pvx-right"><PvAmount>{r.balance}</PvAmount></span>
+    <span><PvChip tone={r.tone}>{r.status}</PvChip></span>
+    {followed && r.followed && <span class="pvx-marker"></span>}
+  </span>
+))}

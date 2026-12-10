@@ -30,7 +30,7 @@ const ready = menuReady || menuOpen;
 const waitlist = anchorHref('waitlist', page);
 ---
 <header
-  class="fd-header"
+  class:list={['fd-header', { 'fd-header--overlay': page === 'home' }]}
   data-scrolled={scrolled ? '' : undefined}
   data-menu-ready={ready ? '' : undefined}
   data-menu-open={menuOpen ? '' : undefined}
@@ -51,6 +51,9 @@ const waitlist = anchorHref('waitlist', page);
 
 <style is:global>
   .fd-header { position: sticky; top: 0; z-index: var(--fd-z-header); }
+  /* Homepage: the transparent "Top" bar overlays the hero (hero top padding includes the 72 px bar, Figma 43:5).
+     The no-JS wrapped header below 1024 (109–126 px) overlays by the same 72 px and still clears the hero badge. */
+  .fd-header--overlay { margin-bottom: calc(-1 * var(--fd-layout-header-height)); }
   /* Scrolled (and menu open): bg/page + 1 px border/subtle hairline, drawn inside so the height stays 72 */
   .fd-header[data-scrolled] .fd-header__bar, .fd-header[data-menu-open] .fd-header__bar {
     background-color: var(--fd-color-bg-page);

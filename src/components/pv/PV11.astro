@@ -1,0 +1,51 @@
+---
+/**
+ * PV-11 Client's shared view (S06 card D). Desktop `47:1012` (690 × 380): proposal P-0016 as the client sees
+ * it, with the "Private link" chip. Mobile `55:2368`: private-link bar on top, stacked actions.
+ * Accept / Decline are pictures of controls; contracts (P1) are not implied.
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import Icon from '../Icon.astro';
+import DocHead from './parts/DocHead.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const SCOPE = 'Refresh of the clinic’s booking site: updated service pages, clearer booking information and launch support (36 h × $80).';
+---
+<PvFrame alt={PV_ALT.pv11} stage={variant} class:list={['pv11', `pv11--${variant}`]}>
+  <span class="pv11__doc pvx-card pvx-card--elevated">
+    {m && <span class="pv11__bar"><Icon name="lock" size={14} stroke="exception" /><span class="fd-p-meta pvx-secondary">Private link · Only this proposal is shared</span></span>}
+    <DocHead status="Shared" tone="info" version="v1" number="Proposal P-0016" title="Booking site refresh" fields={[['For', 'Brightwater Physio'], ['Valid until', 'Mar 31']]} />
+    <span class="pvx-block pv11__scope"><span class="fd-p-label">Scope</span><span class="fd-p-body">{SCOPE}</span></span>
+    {m ? (
+      <>
+        <span class="pvx-sum pvx-sum--doc"><span class="fd-f-strong">Total</span><PvAmount role="strong">$2,880.00</PvAmount></span>
+        <span class="pv11__mactions"><PvFauxButton variant="primary" size="md">Accept proposal</PvFauxButton><PvFauxButton variant="secondary" size="md">Decline</PvFauxButton></span>
+      </>
+    ) : (
+      <span class="pv11__actions">
+        <span class="pvx-stack pv11__total"><span class="fd-p-meta pvx-muted">Total</span><PvAmount role="medium">$2,880.00</PvAmount></span>
+        <span class="pvx-row pv11__btns"><PvFauxButton variant="primary" size="md">Accept proposal</PvFauxButton><PvFauxButton variant="secondary" size="md">Decline</PvFauxButton></span>
+      </span>
+    )}
+  </span>
+  {!m && <span class="pv11__chip pvx-elevated"><Icon name="lock" size={14} stroke="exception" /><span class="fd-p-label">Private link · Only this proposal is shared</span></span>}
+</PvFrame>
+
+<style is:global>
+  .pv11--desktop { height: 380px; }
+  .pv11__doc { display: flex; flex-direction: column; }
+  .pv11--desktop .pv11__doc { position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 480px; }
+  .pv11__scope { padding-block: var(--fd-space-12); }
+  .pv11__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-8); padding: var(--fd-space-16) var(--fd-space-24); border-top: 1px solid var(--fd-color-border-subtle); }
+  .pv11__total { gap: var(--fd-space-2); }
+  .pv11__btns { gap: var(--fd-space-8); }
+  .pv11__chip { position: absolute; top: 8px; right: 24px; display: flex; align-items: center; gap: var(--fd-space-6); padding: var(--fd-space-6) var(--fd-space-12);
+    border: 1px solid var(--fd-color-border-subtle); border-radius: var(--fd-radius-full); background-color: var(--fd-color-bg-raised); white-space: nowrap; }
+  .pv11--mobile { padding: var(--fd-space-16); }
+  .pv11__bar { display: flex; align-items: center; gap: var(--fd-space-8); padding: var(--fd-space-8) var(--fd-space-16); background-color: var(--fd-color-bg-surface); color: var(--fd-color-text-secondary); }
+  .pv11__mactions { display: flex; flex-direction: column; gap: var(--fd-space-8); padding: var(--fd-space-12) var(--fd-space-24) var(--fd-space-20); }
+</style>

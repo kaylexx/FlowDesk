@@ -1,0 +1,58 @@
+---
+/**
+ * PV-03 New client lead (S05 step 1). Desktop stage `47:1004` (680 × 560), mobile stage `55:2360` (350, fills).
+ * Narrow rule: the Lead chip wraps under the name (C-41); the third tab may crop under the edge.
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvAvatar from './ui/PvAvatar.astro';
+import PvChip from './ui/PvChip.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+---
+<PvFrame alt={PV_ALT.pv03} stage={variant} class:list={['pv03', `pv03--${variant}`]}>
+  <span class="pv03__card pvx-card pvx-card--elevated">
+    <span class="pv03__client">
+      <PvAvatar initials="FB" size="lg" />
+      <span class="pv03__details">
+        <span class="pv03__name-row"><span class="pv03__name">Fernhill Bakery</span><PvChip tone="info">Lead</PvChip></span>
+        <span class="fd-p-body pvx-secondary">{m ? <>Priya Nair, Owner<span class="pv03__br"></span>priya@fernhill.example</> : 'Priya Nair, Owner · priya@fernhill.example'}</span>
+      </span>
+    </span>
+    <span class="fd-p-meta pvx-muted">Added Feb 24</span>
+    {!m && (
+      <span class="pv03__notes"><span class="fd-p-label pvx-secondary">Notes</span><span class="fd-p-body">Wants a new website before the summer menu launch.</span></span>
+    )}
+    <span class="pv03__linked">
+      <span class="pvx-tabs">
+        <span class="pvx-tab"><span class="fd-p-label">Projects</span><span class="fd-p-meta pvx-muted">0</span></span>
+        <span class="pvx-tab pvx-tab--active"><span class="fd-p-label">Proposals</span><span class="fd-p-meta pvx-muted">0</span></span>
+        <span class="pvx-tab"><span class="fd-p-label">Invoices</span><span class="fd-p-meta pvx-muted">0</span></span>
+      </span>
+      <span class="pv03__empty">
+        <span class="fd-p-title">Nothing linked yet</span>
+        <span class="fd-p-meta pvx-muted">Proposals, projects and invoices for this client will appear here.</span>
+        <PvFauxButton variant="primary" size="sm" icon="plus">Create proposal</PvFauxButton>
+      </span>
+    </span>
+    <span class="pvx-marker"></span>
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv03--desktop { height: 560px; }
+  .pv03--desktop .pv03__card { position: absolute; top: 88px; left: 100px; width: 480px; }
+  .pv03--mobile { padding: var(--fd-space-16); }
+  .pv03__card { display: flex; flex-direction: column; gap: var(--fd-space-20); padding: var(--fd-space-24); }
+  .pv03__client { display: flex; align-items: center; gap: var(--fd-space-16); }
+  .pv03__details { display: flex; flex-direction: column; gap: var(--fd-space-4); min-width: 0; }
+  .pv03__name-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--fd-space-12); row-gap: var(--fd-space-4); }
+  .pv03__name { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+  .pv03__br { display: block; }
+  .pv03__notes { display: flex; flex-direction: column; gap: var(--fd-space-4); padding: var(--fd-space-12); border-radius: var(--fd-radius-sm); background-color: var(--fd-color-bg-surface); }
+  .pv03__linked { display: flex; flex-direction: column; }
+  .pv03__linked .pvx-tabs { overflow: clip; }
+  .pv03__empty { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-12); padding: var(--fd-space-20) 0 var(--fd-space-4); text-align: center; }
+</style>

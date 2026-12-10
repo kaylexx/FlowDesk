@@ -1,0 +1,114 @@
+---
+/**
+ * PV-01 Dashboard overview (Figma component `43:4`, 1104 × 783; PRODUCT_VISUALS PV-01).
+ * Fixed 1:1 composition; S02 crops it (RESPONSIVE §21-5). Sidebar (R14), header, metric row,
+ * outstanding invoices (INV-0027 followed by the thread marker), active projects, deadlines, activity.
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvSidebarItem from './ui/PvSidebarItem.astro';
+import PvInput from './ui/PvInput.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import PvAvatar from './ui/PvAvatar.astro';
+import PvTag from './ui/PvTag.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvTimelineEvent from './ui/PvTimelineEvent.astro';
+import Icon from '../Icon.astro';
+import PanelHead from './parts/PanelHead.astro';
+import InvoiceTable from './parts/InvoiceTable.astro';
+import { PV_ALT, OUTSTANDING_TOTAL, PROJECTS, DEADLINES, ACTIVITY } from '../../data/pv';
+import type { IconName } from '../icon-names';
+
+const NAV: [IconName, string][] = [['user', 'Clients'], ['folder', 'Projects'], ['file-text', 'Proposals'], ['clock', 'Time'], ['receipt', 'Invoices'], ['sliders', 'Settings']];
+---
+<PvFrame alt={PV_ALT.pv01} class="pv01">
+  <span class="pv01__frame pvx-card pvx-card--elevated">
+    <span class="pv01__side">
+      <span class="pv01__ws"><span class="pv01__ws-mark fd-p-label">AD</span><span class="fd-p-title">Arden Design</span></span>
+      <PvSidebarItem icon="dashboard" active stroke="exception">Dashboard</PvSidebarItem>
+      {NAV.map(([icon, label]) => <PvSidebarItem icon={icon}>{label}</PvSidebarItem>)}
+    </span>
+    <span class="pv01__main">
+      <span class="pv01__head">
+        <span class="fd-p-heading">Dashboard</span>
+        <span class="pv01__actions">
+          <PvInput placeholder="Search clients" />
+          <PvFauxButton variant="primary" size="md" icon="plus">New</PvFauxButton>
+          <PvAvatar initials="JA" />
+        </span>
+      </span>
+      <span class="pv01__content">
+        <span class="pv01__metrics">
+          <span class="pvx-metric"><span class="fd-p-label pvx-secondary">Active projects</span><PvAmount role="large">3</PvAmount><span class="fd-p-meta pvx-muted">Across 3 clients</span></span>
+          <span class="pvx-metric"><span class="fd-p-label pvx-secondary">Outstanding</span><PvAmount role="large">$6,450</PvAmount><span class="pvx-nowrap fd-p-meta"><span class="fd-p-meta pvx-muted">4 invoices · </span><span class="fd-p-label pvx-error">1 overdue</span></span></span>
+          <span class="pvx-metric"><span class="fd-p-label pvx-secondary">Payments recorded</span><PvAmount role="large">$4,300</PvAmount><span class="fd-p-meta pvx-muted">In March · 2 payments</span></span>
+          <span class="pvx-metric"><span class="fd-p-label pvx-secondary">Next deadline</span><PvAmount role="large">Mar 20</PvAmount><span class="fd-p-meta pvx-muted">Homepage design review</span></span>
+        </span>
+        <span class="pv01__cols">
+          <span class="pv01__col pv01__col--main">
+            <span class="pvx-panel">
+              <PanelHead title="Outstanding invoices" meta="4 invoices · by due date" />
+              <InvoiceTable followed />
+              <span class="pvx-sum"><span class="fd-f-strong">Total outstanding</span><PvAmount role="strong">{OUTSTANDING_TOTAL}</PvAmount></span>
+            </span>
+            <span class="pvx-panel">
+              <PanelHead title="Active projects" meta="3 active" />
+              {PROJECTS.map((p) => (
+                <span class="pvx-line">
+                  <span class="pvx-line__text"><span class="fd-p-title">{p.name}</span><span class="fd-p-meta pvx-muted">{p.client}</span></span>
+                  <PvTag>{p.billing}</PvTag>
+                  <span class="fd-p-label pvx-secondary pv01__due">{p.due}</span>
+                </span>
+              ))}
+            </span>
+          </span>
+          <span class="pv01__col pv01__col--side">
+            <span class="pvx-panel">
+              <PanelHead title="Upcoming deadlines" meta="3 tasks" />
+              {DEADLINES.map((d) => (
+                <span class="pvx-line">
+                  <span class="pvx-line__text">
+                    <span class="pvx-line__top"><span class="fd-p-title">{d.task}</span><span class="fd-p-label pvx-secondary pvx-nowrap">{d.due}</span></span>
+                    <span class="fd-p-meta pvx-muted">{d.context}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
+            <span class="pvx-panel">
+              <PanelHead title="Recent activity" meta="Newest first" />
+              <span class="pv01__events">
+                {ACTIVITY.map((e, i) => (
+                  <PvTimelineEvent tone={e.tone} title={e.title} meta={e.meta} connector={i < ACTIVITY.length - 1}>
+                    {e.tone === 'success' && <Icon slot="icon" name="check" size={14} />}
+                  </PvTimelineEvent>
+                ))}
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </span>
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv01 { width: 1104px; }
+  .pv01__frame { display: flex; width: 1104px; }
+  .pv01__side { display: flex; flex-direction: column; gap: var(--fd-space-4); flex: none; width: 220px; padding: var(--fd-space-16) var(--fd-space-12);
+    border-right: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+  .pv01__ws { display: flex; align-items: center; gap: var(--fd-space-12); padding: 0 0 var(--fd-space-12) var(--fd-space-8); }
+  .pv01__ws-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--fd-radius-sm);
+    background-color: var(--fd-color-bg-inverse); color: var(--fd-color-text-inverse); }
+  .pv01__main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; background-color: var(--fd-color-bg-surface); }
+  .pv01__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-16); height: 56px; padding: 0 var(--fd-space-24);
+    border-bottom: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+  .pv01__actions { display: flex; align-items: center; gap: var(--fd-space-12); }
+  .pv01__actions .fd-pv-input { width: 220px; }
+  .pv01__content { display: flex; flex-direction: column; gap: var(--fd-space-16); padding: var(--fd-space-24); }
+  .pv01__metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fd-space-16); }
+  .pv01__cols { display: flex; gap: var(--fd-space-16); align-items: flex-start; }
+  .pv01__col { display: flex; flex-direction: column; gap: var(--fd-space-16); }
+  .pv01__col--main { flex: 0 0 540px; }
+  .pv01__col--side { flex: 0 0 280px; }
+  .pv01__due { flex: none; width: 72px; text-align: right; }
+  .pv01__events { display: flex; flex-direction: column; padding: var(--fd-space-8) var(--fd-space-16) 0; }
+</style>

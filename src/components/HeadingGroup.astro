@@ -40,9 +40,18 @@ const H = `h${level}` as 'h2' | 'h3';
 </div>
 
 <style is:global>
-  .fd-heading-group { display: flex; flex-direction: column; gap: var(--fd-space-16); max-width: var(--fd-measure-heading); }
+  /* Gaps and description size per breakpoint (Figma heading-group instances: mobile/tablet 12 + 16,
+     description Lead/Mobile 17 · Lead 19; desktop 16 + 20, Body/Default 17). */
+  .fd-heading-group { display: flex; flex-direction: column; gap: var(--fd-space-12); max-width: var(--fd-measure-heading); }
   .fd-heading-group--center { align-items: center; margin-inline: auto; text-align: center; }
-  .fd-heading-group__text { display: flex; flex-direction: column; gap: var(--fd-space-20); }
+  .fd-heading-group__text { display: flex; flex-direction: column; gap: var(--fd-space-16); }
+  .fd-heading-group .fd-heading-group__description { font-size: 17px; }
+  @media (min-width: 768px) { .fd-heading-group .fd-heading-group__description { font-size: 19px; } }
+  @media (min-width: 1024px) {
+    .fd-heading-group { gap: var(--fd-space-16); }
+    .fd-heading-group__text { gap: var(--fd-space-20); }
+    .fd-heading-group .fd-heading-group__description { font-size: 17px; }
+  }
   .fd-heading-group--light .fd-heading-group__text > :first-child { color: var(--fd-color-text-primary); }
   .fd-heading-group--dark .fd-heading-group__text > :first-child { color: var(--fd-color-text-inverse); }
   .fd-heading-group__description { color: var(--fd-color-text-secondary); }

@@ -22,8 +22,8 @@ describe('public/ copies equal the approved masters (assets/ + ASSET_MANIFEST.js
     ['public/favicon.ico', 'assets/brand/favicon.ico'],
     ['public/apple-touch-icon.png', 'assets/brand/apple-touch-icon.png'],
     ['public/og-image-1200x630.jpg', 'assets/brand/og-image-1200x630.jpg'],
-    ['public/fonts/inter-latin-wght400-600-opsz14.woff2', 'assets/fonts/inter-latin-wght400-600-opsz14.woff2'],
-    ['public/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2', 'assets/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2'],
+    ['public/fonts/inter-latin-wght400-600-opszauto.woff2', 'assets/fonts/inter-latin-wght400-600-opszauto.woff2'],
+    ['public/fonts/bricolage-grotesque-latin-wght500-600-opszauto.woff2', 'assets/fonts/bricolage-grotesque-latin-wght500-600-opszauto.woff2'],
   ];
   it.each(copies)('%s matches %s', (copy, src) => {
     const m = master(src);

@@ -423,7 +423,7 @@ These reuse the existing variants (COMPONENT_SPECIFICATION §5) and add **no new
 | Privacy notice link | Underline kept; colour → primary / inverse | Ring | — | — | Inline target exemption (AX-09) |
 | Nav link | Indicator → `border/subtle`, 160 ms | Ring | — | — | Active = INT-NAV-07 |
 | Footer link | Colour stronger, 160 ms | Ring | — | — | 47 px targets on touch |
-| Email input | Border → `border/strong`, 160 ms | Focus/Ring, instant | — | — | Error / readonly per INT-FORM |
+| Email input | None (D1-04, 2026-12-10: no hover state; default, focus, populated, disabled and error only) | Focus/Ring, instant | — | — | Error / readonly per INT-FORM |
 | FAQ question | `bg/surface-alt`, 160 ms | Ring radius 14 | — | — | INT-FAQ |
 | Menu trigger / close | Hover background, 160 ms; icon crossfade ☰ ↔ × 160 ms | Ring | — | — | INT-NAV-04/05 |
 | Skip link | — (only visible on focus) | Visible + ring, instant | — | — | INT-NAV-09 |

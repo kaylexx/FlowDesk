@@ -1,0 +1,57 @@
+---
+/**
+ * PV-01m Dashboard card stack (Figma `55:2359`, 390 × 467; PRODUCT_VISUALS PV-01m). Mobile only.
+ * Three overlapping cards: Outstanding on top, Upcoming deadlines, Recent activity peeking (faded by S02).
+ * Width min(100 %, 390); below 390 the cards stretch with insets 20 / 28 / 36 (C-44).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvChip from './ui/PvChip.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvTimelineEvent from './ui/PvTimelineEvent.astro';
+import Icon from '../Icon.astro';
+import PanelHead from './parts/PanelHead.astro';
+import { PV_ALT, DEADLINES } from '../../data/pv';
+---
+<PvFrame alt={PV_ALT.pv01} class="pv01m">
+  <span class="pv01m__stack">
+    <span class="pv01m__card pv01m__card--3 pvx-card pvx-card--elevated">
+      <PanelHead title="Recent activity" meta="Newest first" />
+      <span class="pv01m__events">
+        <PvTimelineEvent tone="success" title="Payment of $1,200 recorded" meta="INV-0027 · Fernhill Bakery · Today" connector={false}>
+          <Icon slot="icon" name="check" size={14} />
+        </PvTimelineEvent>
+      </span>
+    </span>
+    <span class="pv01m__card pv01m__card--2 pvx-card pvx-card--elevated">
+      <PanelHead title="Upcoming deadlines" meta="Next up" />
+      {DEADLINES.slice(0, 2).map((d) => (
+        <span class="pvx-line">
+          <span class="pvx-line__text">
+            <span class="pvx-line__top"><span class="fd-p-title">{d.task}</span><span class="fd-p-label pvx-secondary pvx-nowrap">{d.due}</span></span>
+            <span class="fd-p-meta pvx-muted">{d.context}</span>
+          </span>
+        </span>
+      ))}
+    </span>
+    <span class="pv01m__card pv01m__card--1 pvx-card pvx-card--elevated">
+      <PanelHead title="Outstanding" meta="Today, Mar 18" />
+      <span class="pv01m__value"><PvAmount role="large">$6,450</PvAmount><span class="fd-p-meta pvx-muted">4 invoices · 1 overdue</span></span>
+      <span class="pvx-line">
+        <span class="pvx-line__text"><span class="fd-p-title">INV-0024</span><span class="fd-p-meta pvx-muted">Mosswood Books · due Mar 2</span></span>
+        <span class="pv01m__amt"><PvAmount role="strong">$960.00</PvAmount><PvChip tone="error">Overdue</PvChip></span>
+      </span>
+    </span>
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv01m { width: min(100%, 390px); margin-inline: auto; }
+  .pv01m__stack { position: relative; display: block; height: 467px; }
+  .pv01m__card { position: absolute; display: flex; flex-direction: column; padding: var(--fd-space-16) 0 var(--fd-space-8); }
+  .pv01m__card--1 { top: 24px; inset-inline: 20px; }
+  .pv01m__card--2 { top: 201px; inset-inline: 28px; padding-top: 28px; }
+  .pv01m__card--3 { top: 381px; inset-inline: 36px; padding-top: 28px; }
+  .pv01m__value { display: flex; flex-direction: column; gap: var(--fd-space-2); padding: 0 var(--fd-space-16) var(--fd-space-12); }
+  .pv01m__amt { display: flex; flex-direction: column; align-items: flex-end; gap: var(--fd-space-4); }
+  .pv01m__events { display: flex; flex-direction: column; padding: var(--fd-space-8) var(--fd-space-16) 0; }
+</style>

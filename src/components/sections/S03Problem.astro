@@ -1,0 +1,56 @@
+---
+/**
+ * S03 Problem (WEBSITE_COPY S03; Figma desktop `47:1303`, tablet `59:2350`, mobile `62:3237`; RESPONSIVE §8 S03).
+ * Mist band. The statement is set one sentence per line (Figma line separators); each sentence is a block
+ * span, so no <br> is used (RESPONSIVE §7). Mobile: fragments text/secondary, payoff text/primary (static, Figma `62:3237`); from 768 all lines show the filled end state (text/primary)
+ * (WEBSITE_DESIGN §11-1: the static, filled state; the scroll fill is D5 and never changes this end state).
+ */
+import SectionLabel from '../SectionLabel.astro';
+---
+<section class="fd-s03 fd-section-block" aria-labelledby="problem-h">
+  <div class="fd-s03__decor" aria-hidden="true"><span class="fd-s03__glow"></span></div>
+  <div class="fd-container fd-s03__inner">
+    <SectionLabel>The problem</SectionLabel>
+    <h2 class="fd-statement fd-s03__statement" id="problem-h">
+      <span class="fd-s03__line fd-s03__fragment">A proposal in one doc.</span>
+      <span class="fd-s03__line fd-s03__fragment">Hours in a spreadsheet.</span>
+      <span class="fd-s03__line fd-s03__fragment">Invoices in another app.</span>
+      <span class="fd-s03__line fd-s03__payoff">And the only thing connecting them is you.</span>
+    </h2>
+    <p class="fd-s03__support">Each tool does its own job. None of them know about the others, so client details get copied from place to place and the full picture lives in your head.</p>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s03 { overflow: clip; background-color: var(--fd-color-bg-surface); padding-block: var(--fd-layout-section-padding); text-align: center; }
+  .fd-s03__inner { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-20); }
+  /* Statement role (RESPONSIVE §7): 26 · 500 mobile; 44 · 600 tablet (approved exception); section size ≥ 1024. */
+  .fd-statement { font-family: var(--fd-font-display); font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -0.005em; }
+  @media (min-width: 768px) { .fd-statement { font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; } }
+  @media (min-width: 1024px) { .fd-statement { font-size: clamp(44px, 44px + (100cqi - 1024px) * 3 / 104, 56px); } }
+  .fd-s03__line { display: block; text-wrap: balance; }
+  /* Mobile is static in Figma (fragments secondary, payoff primary); from 768 the filled end state (all primary). */
+  .fd-s03__fragment { color: var(--fd-color-text-secondary); }
+  @media (min-width: 768px) { .fd-s03__fragment { color: var(--fd-color-text-primary); } }
+  .fd-s03__payoff { color: var(--fd-color-text-primary); }
+  .fd-s03__support { color: var(--fd-color-text-secondary); font-size: var(--fd-type-body-size); line-height: 1.55; }
+
+  .fd-s03__decor { position: absolute; inset: 0; z-index: var(--fd-z-decor); pointer-events: none; display: none; }
+  .fd-s03__glow { position: absolute; border-radius: 50%; background-color: var(--fd-color-bg-accent-subtle); }
+
+  @media (min-width: 768px) {
+    .fd-s03__inner { gap: var(--fd-space-24); }
+    .fd-s03__support { max-width: 560px; font-size: var(--fd-type-lead-size); }
+    .fd-s03__decor { display: block; }
+    /* Tablet glow: 440 × 360 at x W − 248, y 40, 90 %, blur 140. */
+    .fd-s03__glow { top: 40px; left: calc(100% - 248px); width: 440px; height: 360px; opacity: 0.9; filter: blur(70px); }
+  }
+  @media (min-width: 1024px) {
+    .fd-s03__inner { gap: var(--fd-space-32); }
+    .fd-s03__statement { max-width: 894px; }
+    .fd-s03__support { max-width: 690px; }
+    /* Desktop glow (Figma 720 × 520, 85 %, blur 200): x = W − 460 below 1440, 50 % + 260 from 1440 (RESPONSIVE §6). */
+    .fd-s03__glow { left: min(calc(100% - 460px), calc(50% + 260px)); width: 720px; height: 520px; opacity: 0.85; filter: blur(100px); }
+  }
+  @media (forced-colors: active) { .fd-s03__decor { display: none; } }
+</style>

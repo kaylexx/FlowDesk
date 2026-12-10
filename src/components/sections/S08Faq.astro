@@ -1,0 +1,45 @@
+---
+/**
+ * S08 FAQ (WEBSITE_COPY S08; Figma desktop `50:1484`, tablet `60:1327`, mobile `64:1958`; RESPONSIVE §8 S08).
+ * Stacked below 1024; two columns from 1024 with a sticky intro (CSS only, height ≥ 400).
+ * Items are rendered in the static, expanded mode: every answer is readable without JavaScript
+ * (INT-FAQ-01). The disclosure behaviour (collapse, item 1 open) is added in D5.
+ */
+import HeadingGroup from '../HeadingGroup.astro';
+import Button from '../Button.astro';
+import FaqItem from '../FaqItem.astro';
+import { FAQ } from '../../content/home';
+---
+<section class="fd-s08 fd-section-block" id="faq" aria-labelledby="faq-h">
+  <div class="fd-container fd-s08__inner">
+    <div class="fd-s08__intro">
+      <HeadingGroup heading="Questions, answered." description="Still wondering about something? Here’s what we can say right now." id="faq-h" />
+      <Button variant="secondary" href="#waitlist">Join the waitlist</Button>
+    </div>
+    <div class="fd-s08__list">
+      {FAQ.map(([q, a], i) => (
+        <FaqItem id={`faq-${i + 1}`} question={q}>{a}</FaqItem>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s08 { padding-block: var(--fd-layout-section-padding); }
+  .fd-s08__inner { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-s08__intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-24); }
+  .fd-s08__list { display: flex; flex-direction: column; gap: var(--fd-space-12); }
+  @media (min-width: 768px) {
+    .fd-s08__inner { gap: var(--fd-space-40); }
+    .fd-s08__intro { gap: var(--fd-space-28); }
+  }
+  @media (min-width: 1024px) {
+    .fd-s08__inner { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: var(--fd-layout-grid-gutter); }
+    /* Figma proportions: intro 486, accordion 588 of 1200, pushed apart (space-between). */
+    .fd-s08__intro { flex: 0 1 40.5%; gap: var(--fd-space-32); }
+    .fd-s08__list { flex: 0 1 49%; }
+  }
+  @media (min-width: 1024px) and (min-height: 400px) {
+    .fd-s08__intro { position: sticky; top: var(--fd-sticky-top); z-index: var(--fd-z-sticky); }
+  }
+</style>

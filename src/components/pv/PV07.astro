@@ -1,0 +1,68 @@
+---
+/**
+ * PV-07 Invoice with recorded payment (S05 step 5). Desktop stage `47:1008`: invoice INV-0027 with the
+ * payments panel layered bottom-right. Mobile `55:2364`: payments panel, then the invoice summary.
+ * Payments are recorded, never taken (R5).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvChip from './ui/PvChip.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import Icon from '../Icon.astro';
+import DocHead from './parts/DocHead.astro';
+import { PV_ALT, INV0027_LINES, INV0027_TOTAL, INV0027_PAID, INV0027_BALANCE } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+---
+<PvFrame alt={PV_ALT.pv07} stage={variant} class:list={['pv07', `pv07--${variant}`]}>
+  {!m && (
+    <span class="pv07__inv pvx-card pvx-card--elevated">
+      <DocHead status="Partially paid" tone="warning" number="Invoice INV-0027" title="Website redesign" fields={[['Billed to', 'Fernhill Bakery'], ['Issued', 'Mar 14'], ['Due', 'Mar 28']]} />
+      <span class="pvx-li pvx-li--head fd-p-label"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></span>
+      {INV0027_LINES.map(([d, q, r, a]) => (
+        <span class="pvx-li"><span class="fd-p-body">{d}</span><PvAmount>{q}</PvAmount><PvAmount>{r}</PvAmount><PvAmount>{a}</PvAmount></span>
+      ))}
+      <span class="pvx-sum pvx-sum--doc"><span class="fd-f-strong">Total</span><PvAmount role="strong">{INV0027_TOTAL}</PvAmount></span>
+      <span class="pvx-block pv07__instr"><span class="fd-p-label">Payment instructions</span><span class="fd-p-body">Bank transfer to Arden Design, details on invoice.</span></span>
+      <span class="pvx-marker"></span>
+    </span>
+  )}
+  <span class="pv07__pay pvx-card pvx-card--elevated">
+    <span class="pv07__pay-head">
+      <span class="fd-p-title">Payments</span>
+      {m ? <PvChip tone="warning">Partially paid</PvChip> : <PvFauxButton variant="primary" size="sm">Record payment</PvFauxButton>}
+    </span>
+    <span class="pvx-pay">
+      <span class="pvx-pay__mark"><Icon name="check" size={16} /></span>
+      <span class="pvx-pay__text"><span class="fd-p-title">Payment recorded</span><span class="fd-p-meta pvx-secondary">Mar 18 · Ref: bank transfer</span></span>
+      <span class="pvx-pay__amount"><PvAmount role="strong">{INV0027_PAID}</PvAmount></span>
+    </span>
+    <span class="pvx-sum pvx-sum--balance"><span class="fd-p-title">Balance due</span><PvAmount role="medium">{INV0027_BALANCE}</PvAmount></span>
+    {m && <span class="pv07__pay-actions"><PvFauxButton variant="primary" size="md">Record payment</PvFauxButton></span>}
+  </span>
+  {m && (
+    <span class="pv07__minv pvx-card pvx-card--elevated">
+      <span class="pv07__msum"><span class="fd-p-meta pvx-muted">Invoice INV-0027</span><span class="fd-p-title">Fernhill Bakery · Website redesign</span></span>
+      <span class="pvx-sum pvx-sum--doc"><span class="fd-f-strong">Total</span><PvAmount role="strong">{INV0027_TOTAL}</PvAmount></span>
+      <span class="pvx-marker"></span>
+    </span>
+  )}
+</PvFrame>
+
+<style is:global>
+  .pv07--desktop { height: 560px; }
+  .pv07__inv { position: absolute; top: 16px; left: 24px; width: 560px; display: flex; flex-direction: column; }
+  .pv07__instr { padding-bottom: var(--fd-space-24); }
+  .pv07__pay { display: flex; flex-direction: column; gap: var(--fd-space-4); padding: var(--fd-space-12) 0 var(--fd-space-4); }
+  .pv07--desktop .pv07__pay { position: absolute; top: 371px; left: 304px; width: 360px; }
+  .pv07__pay-head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-12); padding: 0 var(--fd-space-16) var(--fd-space-12); border-bottom: 1px solid var(--fd-color-border-subtle); }
+  .pv07__pay .pvx-sum--balance { margin: 0; }
+  .pv07--mobile { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16); }
+  .pv07--mobile .pv07__pay { padding: var(--fd-space-16) 0 var(--fd-space-8); }
+  .pv07--mobile .pv07__pay-head { min-height: 36px; }
+  .pv07__pay-actions { display: flex; padding: var(--fd-space-4) var(--fd-space-16) var(--fd-space-8); }
+  .pv07__pay-actions .fd-pv-btn { flex: 1 1 auto; }
+  .pv07__minv { display: flex; flex-direction: column; }
+  .pv07__msum { display: flex; flex-direction: column; gap: var(--fd-space-2); padding: var(--fd-space-16) var(--fd-space-24) var(--fd-space-4); }
+</style>

@@ -52,8 +52,8 @@ test.describe('D0 foundation', () => {
     });
     for (const [face, ok] of Object.entries(status)) expect(ok, face).toBe(true);
     expect([...new Set(fontRequests)].sort()).toEqual([
-      '/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2',
-      '/fonts/inter-latin-wght400-600-opsz14.woff2',
+      '/fonts/bricolage-grotesque-latin-wght500-600-opszauto.woff2',
+      '/fonts/inter-latin-wght400-600-opszauto.woff2',
     ]);
     // Record (not fail) duplicate font fetches: a preload that is not reused costs bandwidth (D6 performance item).
     if (fontRequests.length > 2) {

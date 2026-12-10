@@ -1,0 +1,63 @@
+---
+/**
+ * S04 Connected approach (WEBSITE_COPY S04; Figma desktop `47:1310`, tablet `59:2356`, mobile `62:3242`).
+ * Centred heading group, then three unboxed principles on a hairline: rows below 1024, 3 columns from 1024.
+ */
+import HeadingGroup from '../HeadingGroup.astro';
+import Icon from '../Icon.astro';
+import type { IconName } from '../icon-names';
+
+const PRINCIPLES: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'user', title: 'One record per client', text: 'Contact details, proposals, projects and invoices sit together, so the latest version is always where you expect it.' },
+  { icon: 'link', title: 'Details carry forward', text: 'An accepted proposal becomes a project with its scope and pricing. Billable hours become invoice lines.' },
+  { icon: 'dashboard', title: 'See what’s due and owed', text: 'Your dashboard shows upcoming deadlines, outstanding invoices and the payments you’ve recorded.' },
+];
+---
+<section class="fd-s04 fd-section-block" aria-labelledby="approach-h">
+  <div class="fd-container fd-s04__inner">
+    <HeadingGroup align="center" label="The connected way" heading="Enter it once. Use it all the way through." description="In FlowDesk, each step starts with what the last one produced." id="approach-h" />
+    <ol class="fd-s04__list" role="list">
+      {PRINCIPLES.map((p, i) => (
+        <li class="fd-s04__item">
+          <div class="fd-s04__mark" aria-hidden="true">
+            <Icon name={p.icon} size={32} stroke="scale" />
+            <span class="fd-eyebrow fd-s04__index">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 class="fd-feature fd-s04__title">{p.title}</h3>
+          <p class="fd-body fd-s04__text">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s04 { padding-block: var(--fd-layout-section-padding) 32px; }
+  .fd-s04__inner { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-s04__list { display: flex; flex-direction: column; }
+  .fd-s04__mark > svg { color: var(--fd-color-text-accent); }
+  /* Mobile row: 32 icon column (index centred under it) | copy (title 18, text 16, gap 6). */
+  .fd-s04__item { display: grid; grid-template-columns: 32px 1fr; grid-template-rows: auto 1fr; column-gap: var(--fd-space-16); row-gap: var(--fd-space-6);
+    align-content: start; padding-block: var(--fd-space-20); border-top: 1px solid var(--fd-color-border-subtle); }
+  .fd-s04__mark { grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-8); color: var(--fd-color-text-primary); }
+  .fd-s04__index { color: var(--fd-color-text-muted); }
+  .fd-s04__title { color: var(--fd-color-text-primary); }
+  .fd-s04__text { color: var(--fd-color-text-secondary); }
+
+  /* Tablet: editorial rows. Mark column 70, title 210, text fills. */
+  @media (min-width: 768px) {
+    .fd-s04 { padding-block-end: var(--fd-space-40); }
+    .fd-s04__inner { gap: var(--fd-space-48); }
+    .fd-s04__item { grid-template-columns: 70px 210px 1fr; grid-template-rows: auto; column-gap: var(--fd-space-20); padding-block: var(--fd-space-24); }
+    .fd-s04__mark { grid-row: auto; align-items: flex-start; }
+  }
+  /* ≥ 1024: three columns (4 + 4 + 4), icon and index on one row, then title and text. */
+  @media (min-width: 1024px) {
+    .fd-s04 { padding-block-end: var(--fd-space-56); }
+    .fd-s04__inner { gap: var(--fd-space-72); }
+    .fd-s04__list { flex-direction: row; gap: var(--fd-layout-grid-gutter); }
+    .fd-s04__item { flex: 1 1 0; display: flex; flex-direction: column; gap: 0; padding: var(--fd-space-32) 0 0; }
+    .fd-s04__mark { flex-direction: row; justify-content: space-between; align-items: center; margin-block-end: var(--fd-space-20); }
+    .fd-s04__title { margin-block-end: var(--fd-space-8); }
+  }
+</style>

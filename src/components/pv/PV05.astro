@@ -1,0 +1,89 @@
+---
+/**
+ * PV-05 Proposal → project (S05 step 3). Desktop stage `47:1006`: project board (780 wide, bleeds off the
+ * stage) with the conversion panel layered bottom-right. Mobile `55:2362`: conversion panel, then the
+ * "In progress" column. Only client, scope and pricing are carried over (AC-06).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvChip from './ui/PvChip.astro';
+import PvTag from './ui/PvTag.astro';
+import PvAvatar from './ui/PvAvatar.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import Icon from '../Icon.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const CARRIED = [['Client', 'Fernhill Bakery'], ['Scope', 'Website redesign'], ['Pricing', 'Hourly, $80/h, est. 60 h']] as const;
+const COLUMNS = [
+  { title: 'To do', tasks: [['Build & launch prep', 'Apr 15'], ['Menu page', 'Apr 10']] },
+  { title: 'In progress', tasks: [['Homepage design', 'Mar 20']] },
+  { title: 'Done', tasks: [['Discovery & sitemap', 'Mar 7']] },
+] as const;
+---
+<PvFrame alt={PV_ALT.pv05} stage={variant} class:list={['pv05', `pv05--${variant}`]}>
+  {!m && (
+    <span class="pv05__board pvx-card pvx-card--elevated">
+      <span class="pv05__head">
+        <span class="pv05__title-block">
+          <span class="fd-p-heading">Website redesign</span>
+          <span class="pv05__meta"><PvChip tone="success">Active</PvChip><PvTag variant="outline">From proposal P-0014</PvTag><span class="fd-p-meta pvx-muted pvx-nowrap">Fernhill Bakery · Hourly · $80/h</span></span>
+        </span>
+        <span class="pvx-seg fd-p-label"><span>List</span><span class="pvx-seg--on">Board</span></span>
+      </span>
+      <span class="pv05__cols">
+        {COLUMNS.map((c) => (
+          <span class="pvx-col">
+            <span class="pvx-col__head"><span class="fd-p-label pvx-secondary">{c.title}</span><span class="fd-p-meta pvx-muted">{c.tasks.length}</span></span>
+            {c.tasks.map(([t, due]) => (
+              <span class="pvx-task">
+                <span class="fd-p-title">{t}</span>
+                <span class="pvx-task__meta"><span class="pvx-task__due"><Icon name="calendar" size={12} /><span class="fd-p-meta">{due}</span></span><PvAvatar initials="JA" size="sm" /></span>
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+      <span class="pvx-marker"></span>
+    </span>
+  )}
+  <span class="pv05__panel pvx-card pvx-card--elevated">
+    <span class="fd-p-heading">Create project from P-0014 (v2)</span>
+    {m && <span class="fd-p-meta pvx-muted">These details come from the accepted proposal.</span>}
+    <span class="pvx-stack">
+      {CARRIED.map(([label, value]) => (
+        <span class="pvx-check">
+          <span class="pvx-tick"><Icon name="check" size={14} stroke="exception" /></span>
+          <span class="pvx-line__text"><span class="fd-p-meta pvx-muted">{label}</span><span class="fd-p-title">{value}</span></span>
+        </span>
+      ))}
+    </span>
+    <span class="pv05__actions"><PvFauxButton variant="primary" size="sm">Create project</PvFauxButton></span>
+    {m && <span class="pvx-marker"></span>}
+  </span>
+  {m && (
+    <span class="pv05__mcol pvx-col">
+      <span class="pvx-col__head"><span class="fd-p-label pvx-secondary">In progress</span><span class="fd-p-meta pvx-muted">1</span></span>
+      <span class="pvx-task">
+        <span class="fd-p-title">Homepage design</span>
+        <span class="pvx-task__meta"><span class="pvx-task__due"><Icon name="calendar" size={12} /><span class="fd-p-meta">Mar 20</span></span><PvAvatar initials="JA" size="sm" /></span>
+      </span>
+    </span>
+  )}
+</PvFrame>
+
+<style is:global>
+  .pv05--desktop { height: 560px; }
+  .pv05__board { position: absolute; top: 40px; left: 40px; width: 780px; height: 600px; display: flex; flex-direction: column; }
+  .pv05__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-16); padding: var(--fd-space-20) var(--fd-space-24); }
+  .pv05__title-block { display: flex; flex-direction: column; gap: var(--fd-space-8); }
+  .pv05__meta { display: flex; align-items: center; gap: var(--fd-space-8); }
+  .pv05__cols { display: flex; gap: var(--fd-space-16); flex: 1 1 auto; padding: 0 var(--fd-space-24) var(--fd-space-24); }
+  .pv05__cols > .pvx-col { flex: 1 1 0; }
+  .pv05__panel { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16) var(--fd-space-20); }
+  .pv05--desktop .pv05__panel { position: absolute; top: 283px; left: 316px; width: 340px; }
+  .pv05__actions { display: flex; padding-top: var(--fd-space-4); }
+  .pv05--mobile { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16); }
+  .pv05--mobile .pv05__panel { padding: var(--fd-space-20); }
+  .pv05__mcol { border: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+</style>

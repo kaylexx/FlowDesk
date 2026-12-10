@@ -1416,9 +1416,9 @@
       "decision": "AS-05 (approved)",
       "class": "font",
       "file": {
-        "path": "assets/fonts/bricolage-grotesque-latin-wght500-600-opsz14.woff2",
-        "bytes": 33624,
-        "sha256": "d222e7cca94fd70f068ff71813db3dc3557605673cff3028a2d3bf5d2e8ecac5"
+        "path": "assets/fonts/bricolage-grotesque-latin-wght500-600-opszauto.woff2",
+        "bytes": 61464,
+        "sha256": "94837fe0c8ac2e92e1f2139e4ad8153cdcc30e40e35ff866163c9c2f92f8854b"
       },
       "licenceFile": {
         "path": "assets/fonts/OFL-BricolageGrotesque.txt",
@@ -1436,22 +1436,22 @@
           500,
           600
         ],
-        "opsz": "pinned 14",
+        "opsz": "variable 12-96, auto optical sizing (matches Figma rendering; D2 correction of the opsz 14 pin)",
         "wdth": "pinned 100"
       },
       "fallback": {
         "family": "Bricolage Fallback",
         "local": "Arial Bold",
         "500": {
-          "size-adjust": "99.47%",
-          "ascent-override": "93.49%",
-          "descent-override": "27.14%",
+          "size-adjust": "89.37%",
+          "ascent-override": "104.06%",
+          "descent-override": "30.21%",
           "line-gap-override": "0%"
         },
         "600": {
-          "size-adjust": "100.86%",
-          "ascent-override": "92.21%",
-          "descent-override": "26.77%",
+          "size-adjust": "90.78%",
+          "ascent-override": "102.45%",
+          "descent-override": "29.74%",
           "line-gap-override": "0%"
         }
       }
@@ -1474,9 +1474,9 @@
       "decision": "AS-05 (approved)",
       "class": "font",
       "file": {
-        "path": "assets/fonts/inter-latin-wght400-600-opsz14.woff2",
-        "bytes": 28676,
-        "sha256": "3bf610c532881ddad5fbea78270f1e6e5ac98cfa0a94ef1bbc1e5a54cdb13b8b"
+        "path": "assets/fonts/inter-latin-wght400-600-opszauto.woff2",
+        "bytes": 43816,
+        "sha256": "54de1cd0f36d53e112dea99e68f19cc3c626411e7bb0cb412644205479fcd731"
       },
       "licenceFile": {
         "path": "assets/fonts/OFL-Inter.txt",
@@ -1494,7 +1494,7 @@
           400,
           600
         ],
-        "opsz": "pinned 14"
+        "opsz": "variable 14-32, auto optical sizing (matches Figma rendering; D2 correction of the opsz 14 pin)"
       },
       "fallback": {
         "family": "Inter Fallback",

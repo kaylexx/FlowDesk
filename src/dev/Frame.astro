@@ -11,6 +11,18 @@ import WaitlistForm, { type FormSimState } from '../components/WaitlistForm.astr
 import CapabilityTile from '../components/CapabilityTile.astro';
 import FaqItem from '../components/FaqItem.astro';
 import { TILES, FAQ_1 } from './copy';
+import PV01 from '../components/pv/PV01.astro';
+import PV01m from '../components/pv/PV01m.astro';
+import PV03 from '../components/pv/PV03.astro';
+import PV04 from '../components/pv/PV04.astro';
+import PV05 from '../components/pv/PV05.astro';
+import PV06 from '../components/pv/PV06.astro';
+import PV07 from '../components/pv/PV07.astro';
+import PV08 from '../components/pv/PV08.astro';
+import PV09 from '../components/pv/PV09.astro';
+import PV10 from '../components/pv/PV10.astro';
+import PV11 from '../components/pv/PV11.astro';
+import S05Walkthrough from '../components/sections/S05Walkthrough.astro';
 import './showcase.css';
 
 export function getStaticPaths() {
@@ -27,6 +39,8 @@ export function getStaticPaths() {
     'form-dark',
     'tiles',
     'faq',
+    'pv',
+    's05-sticky',
   ].map((name) => ({ params: { name } }));
 }
 
@@ -71,6 +85,27 @@ const STATES: FormSimState[] = [
       </div>
     )
   }
+  {
+    name === 'pv' && (
+      <div class="dv-frame-body dv-pv">
+        {[
+          ['01-desktop', 1104, PV01, undefined], ['01m-mobile', 350, PV01m, undefined],
+          ['03-desktop', 680, PV03, 'desktop'], ['03-mobile', 350, PV03, 'mobile'],
+          ['04-desktop', 680, PV04, 'desktop'], ['04-mobile', 350, PV04, 'mobile'],
+          ['05-desktop', 680, PV05, 'desktop'], ['05-mobile', 350, PV05, 'mobile'],
+          ['06-desktop', 680, PV06, 'desktop'], ['06-mobile', 350, PV06, 'mobile'],
+          ['07-desktop', 680, PV07, 'desktop'], ['07-mobile', 350, PV07, 'mobile'],
+          ['08-desktop', 690, PV08, 'desktop'], ['08-mobile', 350, PV08, 'mobile'],
+          ['09-desktop', 486, PV09, 'desktop'], ['09-mobile', 350, PV09, 'mobile'],
+          ['10-desktop', 486, PV10, 'desktop'], ['10-mobile', 350, PV10, 'mobile'],
+          ['11-desktop', 690, PV11, 'desktop'], ['11-mobile', 350, PV11, 'mobile'],
+        ].map(([id, w, C, v]: any) => (
+          <div class="dv-pv__item" data-pv={id} data-w={w}>{v ? <C variant={v} /> : <C />}</div>
+        ))}
+      </div>
+    )
+  }
+  {name === 's05-sticky' && <S05Walkthrough mode="sticky" active={3} />}
   {
     name === 'faq' && (
       <div class="dv-frame-body">

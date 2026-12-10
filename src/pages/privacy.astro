@@ -1,0 +1,65 @@
+---
+/**
+ * Privacy notice (`/privacy`; WEBSITE_COPY §Phase 9.8, HD-01; Figma desktop `156:2095`, mobile `156:2164`).
+ * States only what this demonstration site does (D9-07, D9-08). ⚑ statements depend on hosting and are
+ * re-checked if the site is ever deployed (IMPLEMENTATION_PLAN D7, deferred).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TextLink from '../components/TextLink.astro';
+
+const SECTIONS = [
+  ['The demo waitlist', [
+    'The waitlist form on this site is a demonstration. When you enter an email address and select Join the waitlist, the address is checked in your browser and a confirmation message is shown.',
+    'Your email address is not sent anywhere and is not stored, either on a server or in your browser. No confirmation email is sent, and nothing is added to a mailing list. Reloading the page clears the form.',
+  ]],
+  ['Cookies, analytics and tracking', [
+    'This site does not set cookies or use analytics, advertising or tracking scripts. Its fonts and images are served from this site, not from third parties.',
+  ]],
+  ['Hosting', [
+    'Like any website, this site is delivered by a hosting service. That service may keep standard technical logs of page requests, such as IP address, browser type and time, to operate and protect the site. These logs are not connected to the demo waitlist.',
+  ]],
+  ['If FlowDesk became a real service', [
+    'A real waitlist would collect email addresses and would need a full privacy policy explaining who collects them, why, how long they are kept and what rights you have. This concept collects none, so no such policy applies here.',
+  ]],
+] as const;
+---
+<BaseLayout
+  title="Privacy notice · FlowDesk"
+  description="How the FlowDesk concept site handles information. The demo waitlist doesn’t submit or store email addresses."
+>
+  <Header slot="header" page="other" />
+  <div class="fd-page">
+    <article class="fd-container fd-page__content fd-privacy">
+      <header class="fd-privacy__header">
+        <h1 class="fd-section">Privacy notice</h1>
+        <p class="fd-lead">FlowDesk is a fictional product design concept. This page explains how this demonstration website handles information. It is not the privacy policy of a real service.</p>
+      </header>
+      {SECTIONS.map(([h, paras]) => (
+        <section class="fd-privacy__section">
+          <h2 class="fd-feature">{h}</h2>
+          {paras.map((t) => <p class="fd-body">{t}</p>)}
+        </section>
+      ))}
+      <p class="fd-caption"><TextLink href="/" variant="standalone">Back to the homepage</TextLink></p>
+    </article>
+  </div>
+  <Footer slot="footer" page="other" currentPrivacy />
+</BaseLayout>
+
+<style is:global>
+  .fd-page { padding-block: var(--fd-space-48) var(--fd-space-72); }
+  .fd-privacy { display: flex; flex-direction: column; gap: var(--fd-space-40); max-width: 720px; }
+  .fd-privacy__header { display: flex; flex-direction: column; gap: var(--fd-space-16); }
+  .fd-privacy__header h1, .fd-privacy__section h2 { color: var(--fd-color-text-primary); }
+  .fd-privacy__section { display: flex; flex-direction: column; gap: var(--fd-space-12); }
+  .fd-privacy__section p { color: var(--fd-color-text-secondary); }
+  @media (min-width: 768px) {
+    .fd-page { padding-block: var(--fd-space-96) var(--fd-space-128); }
+  }
+  @media (min-width: 1024px) {
+    .fd-privacy { gap: var(--fd-space-48); }
+    .fd-privacy__header { gap: var(--fd-space-24); }
+  }
+</style>

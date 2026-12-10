@@ -1,0 +1,55 @@
+---
+/**
+ * PV-10 Proposal version history (S06 card C). Desktop `47:1011` (486 × 380, card bleeds off the bottom),
+ * mobile `55:2367`. Versions v1 → v2 → accepted, the issued-invoice lock, and (desktop) the corrected payment
+ * with its original entry kept.
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvTimelineEvent from './ui/PvTimelineEvent.astro';
+import PvAmount from './ui/PvAmount.astro';
+import Icon from '../Icon.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+---
+<PvFrame alt={PV_ALT.pv10} stage={variant} class:list={['pv10', `pv10--${variant}`]}>
+  <span class="pv10__card pvx-card pvx-card--elevated">
+    <span class="fd-p-label pvx-secondary">Proposal P-0014 · Website redesign</span>
+    <span class="pvx-stack">
+      <PvTimelineEvent tone="muted" title="v1 shared" meta="Feb 27" />
+      <PvTimelineEvent tone="default" title="v2 shared · Timeline updated" meta="Mar 1" />
+      <PvTimelineEvent tone="success" title="Accepted (v2)" meta="Mar 3, 10:42 AM · Priya Nair" connector={false}><Icon slot="icon" name="check" size={14} /></PvTimelineEvent>
+    </span>
+    <span class="pv10__lock">
+      <span class="pvx-mark"><Icon name="lock" size={14} stroke="exception" /></span>
+      <span class="pvx-line__text"><span class="fd-p-title">Invoice INV-0027 issued · Mar 14</span><span class="fd-p-meta pvx-muted">Issued: can’t be silently edited</span></span>
+    </span>
+    {!m && (
+      <span class="pv10__fix">
+        <span class="pvx-pay pv10__pay">
+          <span class="pvx-pay__mark"><Icon name="check" size={16} /></span>
+          <span class="pvx-pay__text"><span class="fd-p-title">Payment amount corrected</span><span class="fd-p-meta pvx-secondary">$1,000 → $1,200 · Mar 18</span></span>
+          <span class="pvx-pay__amount"><PvAmount role="strong">$1,200.00</PvAmount></span>
+        </span>
+        <span class="pvx-pay pv10__pay pv10__pay--old">
+          <span class="pvx-pay__mark pvx-pay__mark--muted"><Icon name="history" size={16} /></span>
+          <span class="pvx-pay__text"><span class="fd-p-title pvx-muted">Original entry</span><span class="fd-p-meta pvx-secondary">Corrected to $1,200.00 · Mar 18</span></span>
+          <span class="pvx-pay__amount pvx-muted pv10__struck"><PvAmount>$1,000.00</PvAmount></span>
+        </span>
+      </span>
+    )}
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv10--desktop { height: 380px; }
+  .pv10__card { display: flex; flex-direction: column; gap: var(--fd-space-8); padding: var(--fd-space-16) var(--fd-space-20); }
+  .pv10--desktop .pv10__card { position: absolute; top: 20px; inset-inline: 24px; }
+  .pv10__lock { display: flex; align-items: center; gap: var(--fd-space-12); padding: var(--fd-space-12) 0 var(--fd-space-4); border-top: 1px solid var(--fd-color-border-subtle); }
+  .pv10__fix { display: flex; flex-direction: column; padding-top: var(--fd-space-8); border-top: 1px solid var(--fd-color-border-subtle); }
+  .pv10__pay { padding: var(--fd-space-12) 0 var(--fd-space-4); }
+  .pv10__struck { text-decoration: line-through; }
+  .pv10__pay--old { padding: var(--fd-space-4) 0 var(--fd-space-12); }
+  .pv10--mobile { padding: var(--fd-space-16); }
+</style>

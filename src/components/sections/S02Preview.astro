@@ -1,0 +1,56 @@
+---
+/**
+ * S02 Product preview (Figma desktop `43:33`, tablet `59:2103`, mobile `62:3148`; RESPONSIVE §8 S02, §21-5).
+ * PV-01 at 1:1 in a clipping window (tablet: bleeds right, sidebar trimmed at −220; ≥ 1024: right-anchored
+ * 48 inside the container, cropped from the left when the container is < 1200). PV-01m below 768.
+ * The bottom fade is a decorative gradient to bg/page. Caption (D-05) and the audience line follow.
+ */
+import PV01 from '../pv/PV01.astro';
+import PV01m from '../pv/PV01m.astro';
+---
+<section class="fd-s02 fd-section-block" aria-label="Product preview">
+  <figure class="fd-s02__figure">
+    <div class="fd-s02__window">
+      <div class="fd-s02__desktop"><PV01 /></div>
+      <div class="fd-s02__mobile"><PV01m /></div>
+      <span class="fd-s02__fade" aria-hidden="true"></span>
+      <span class="fd-s02__dot" aria-hidden="true"></span>
+    </div>
+    <figcaption class="fd-container fd-caption fd-s02__note">Illustrative concept. All data shown is fictional.</figcaption>
+  </figure>
+  <p class="fd-container fd-body fd-s02__audience">Made for independent designers, developers, writers and consultants, and the small studios they grow into.</p>
+</section>
+
+<style is:global>
+  .fd-s02 { padding-block-end: var(--fd-layout-section-padding); }
+  .fd-s02__figure { display: flex; flex-direction: column; gap: var(--fd-space-24); }
+  .fd-s02__window { position: relative; overflow: clip; }
+  .fd-s02__desktop { display: none; }
+  .fd-s02__mobile { display: block; }
+  .fd-s02__fade { position: absolute; inset: auto 0 0; height: 120px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--fd-color-bg-page)); }
+  .fd-s02__dot { display: none; }
+  .fd-s02__note { color: var(--fd-color-text-muted); text-align: center; }
+  .fd-s02__audience { margin-block-start: var(--fd-space-24); color: var(--fd-color-text-secondary); text-align: center; }
+
+  /* Tablet: window from the left margin to the viewport's right edge; PV-01 1:1 at −220 (sidebar trimmed). */
+  @media (min-width: 768px) {
+    .fd-s02__window { height: 600px; margin-inline-start: var(--fd-margin); }
+    .fd-s02__desktop { display: block; width: 1104px; margin-inline-start: -220px; }
+    .fd-s02__mobile { display: none; }
+    .fd-s02__fade { height: 240px; }
+    .fd-s02__audience { margin-block-start: var(--fd-space-32); max-width: 560px; }
+  }
+  /* ≥ 1024: right-anchored 48 inside the container, 40 from the window top; 760 window, 300 fade. */
+  @media (min-width: 1024px) {
+    .fd-s02__window { height: 760px; width: min(1200px, calc(100% - 2 * (40px + (100% - 1024px) * 5 / 26)));
+      margin-inline: auto; display: flex; justify-content: flex-end; padding: 40px 48px 0 0; }
+    .fd-s02__desktop { flex: none; margin-inline-start: 0; }
+    .fd-s02__fade { height: 300px; }
+    .fd-s02__audience { margin-block-start: var(--fd-space-40); max-width: none; }
+    /* Thread connection dot (Figma `44:560`): on the dashboard's top edge, under the hero thread. */
+    .fd-s02__dot { display: block; position: absolute; top: 17px; left: calc(50% + 292px); width: 8px; height: 8px;
+      border-radius: 50%; background-color: var(--fd-color-thread-marker); }
+  }
+  @media (forced-colors: active) { .fd-s02__fade, .fd-s02__dot { display: none; } }
+</style>

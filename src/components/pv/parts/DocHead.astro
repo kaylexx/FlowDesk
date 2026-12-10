@@ -1,0 +1,26 @@
+---
+/** Document header (Figma "Document header" Proposal / Invoice): business, status, number, title, fields. */
+import PvChip from '../ui/PvChip.astro';
+import PvTag from '../ui/PvTag.astro';
+import type { Tone } from '../../../data/pv';
+interface Props {
+  status: string;
+  tone: Tone;
+  version?: string;
+  number: string;
+  title: string;
+  fields: ReadonlyArray<readonly [string, string]>;
+}
+const { status, tone, version, number, title, fields } = Astro.props;
+---
+<span class="pvx-doc-head">
+  <span class="pvx-doc-head__top">
+    <span class="fd-p-title pvx-primary">Arden Design</span>
+    <span class="pvx-doc-head__status"><PvChip tone={tone}>{status}</PvChip>{version && <PvTag variant="outline">{version}</PvTag>}</span>
+  </span>
+  <span class="fd-p-label pvx-muted">{number}</span>
+  <span class="pvx-doc-head__title">{title}</span>
+  <span class="pvx-doc-head__meta">
+    {fields.map(([label, value]) => <span class="pvx-field"><span class="fd-p-label">{label}</span><span class="fd-p-body pvx-primary pvx-nowrap">{value}</span></span>)}
+  </span>
+</span>

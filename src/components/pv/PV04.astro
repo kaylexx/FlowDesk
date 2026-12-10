@@ -1,0 +1,53 @@
+---
+/**
+ * PV-04 Proposal accepted (S05 step 2). Desktop stage `47:1005`, mobile `55:2361`.
+ * Proposal P-0014 (owner view) with the acceptance event card layered on top (top-right on desktop,
+ * over the sheet foot on mobile). No signature or contract wording (FR-06 is P1).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvChip from './ui/PvChip.astro';
+import PvAmount from './ui/PvAmount.astro';
+import Icon from '../Icon.astro';
+import DocHead from './parts/DocHead.astro';
+import { PV_ALT, P0014_LINES, P0014_TOTAL } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const fields: [string, string][] = m
+  ? [['Client', 'Fernhill Bakery'], ['Valid until', 'Mar 14']]
+  : [['Client', 'Fernhill Bakery'], ['Valid until', 'Mar 14'], ['Timeline', 'Mar 3 – Apr 15']];
+---
+<PvFrame alt={PV_ALT.pv04} stage={variant} class:list={['pv04', `pv04--${variant}`]}>
+  <span class="pv04__doc pvx-card pvx-card--elevated">
+    <DocHead status="Accepted" tone="success" version="v2" number="Proposal P-0014" title="Website redesign" fields={fields} />
+    {!m && (
+      <>
+        <span class="pv04__share"><Icon name="link" size={14} stroke="exception" /><span class="fd-p-meta pvx-secondary">Shared via private link · v2 shared Mar 1</span></span>
+        <span class="pvx-block"><span class="fd-p-label">Scope</span><span class="fd-p-body">Discovery and sitemap, design for the homepage and five inner pages, then build and launch support ahead of the summer menu launch.</span></span>
+        <span class="pvx-li pvx-li--head fd-p-label"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></span>
+        {P0014_LINES.map(([d, q, r, a]) => (
+          <span class="pvx-li"><span class="fd-p-body pvx-truncate">{d}</span><PvAmount>{q}</PvAmount><PvAmount>{r}</PvAmount><PvAmount>{a}</PvAmount></span>
+        ))}
+      </>
+    )}
+    <span class="pvx-sum pvx-sum--doc"><span class="fd-f-strong">Total</span><PvAmount role="strong">{P0014_TOTAL}</PvAmount></span>
+    <span class="pvx-marker"></span>
+  </span>
+  <span class="pv04__event pvx-event-card">
+    <PvChip tone="success">Accepted</PvChip>
+    <span class="fd-p-title">Accepted by Priya Nair</span>
+    <span class="fd-p-meta pvx-secondary">Mar 3, 10:42 AM · Version 2</span>
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv04--desktop { height: 560px; }
+  .pv04--desktop .pv04__doc { position: absolute; top: 40px; left: 40px; width: 560px; }
+  .pv04--desktop .pv04__event { position: absolute; top: 20px; left: 384px; }
+  .pv04__doc { display: flex; flex-direction: column; }
+  .pv04__share { display: flex; align-items: center; gap: var(--fd-space-6); padding: var(--fd-space-12) var(--fd-space-24); color: var(--fd-color-text-secondary); }
+  /* Mobile (377 tall): sheet 16 inset with 48 foot padding; event card pinned right over the foot (C-42). */
+  .pv04--mobile { height: 377px; }
+  .pv04--mobile .pv04__doc { position: absolute; top: 16px; inset-inline: 16px; padding-bottom: 48px; }
+  .pv04--mobile .pv04__event { position: absolute; top: 253px; right: 16px; max-width: calc(100% - 32px); }
+</style>

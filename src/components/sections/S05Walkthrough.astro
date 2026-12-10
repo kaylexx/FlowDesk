@@ -1,0 +1,152 @@
+---
+/**
+ * S05 How it works (WEBSITE_COPY S05; Figma desktop `49:574`, tablet `60:540`, mobile `62:3278`;
+ * RESPONSIVE §8 S05, §14; INTERACTION §7 INT-S05). One DOM for both presentations.
+ *
+ * - Sequential (default, and always without JavaScript, INT-S05-14): each step is followed by its 350 px
+ *   mobile visual and fragment caption. Mobile: stacked blocks joined by thread segments. Tablet and
+ *   1024–1439: step text left, visual right, in a centred 960 block (RS-06 C).
+ * - Sticky (≥ 1440 and height ≥ 760, RS-08 A): step list left, stacked desktop stage right. It is switched
+ *   on by `data-mode="sticky"` on the section. D5 sets that attribute after the walkthrough script
+ *   initialises; `mode="sticky"` renders the static Figma state (step `active`) for review.
+ */
+import HeadingGroup from '../HeadingGroup.astro';
+import Button from '../Button.astro';
+import TextLink from '../TextLink.astro';
+import WorkflowStep from '../WorkflowStep.astro';
+import PV03 from '../pv/PV03.astro';
+import PV04 from '../pv/PV04.astro';
+import PV05 from '../pv/PV05.astro';
+import PV06 from '../pv/PV06.astro';
+import PV07 from '../pv/PV07.astro';
+import { STEPS, PLANNED_NOTE } from '../../content/home';
+
+interface Props {
+  mode?: 'auto' | 'sticky';
+  active?: 1 | 2 | 3 | 4 | 5;
+}
+const { mode = 'auto', active = 1 } = Astro.props;
+const sticky = mode === 'sticky';
+const VISUALS = [PV03, PV04, PV05, PV06, PV07];
+const pos = (i: number) => {
+  const d = i + 1 - active;
+  return d === 0 ? 'active' : d === -1 ? 'back-1' : d === -2 ? 'back-2' : d < 0 ? 'past' : 'next';
+};
+---
+<section class="fd-s05 fd-section-block" id="how-it-works" aria-labelledby="how-h" data-mode={sticky ? 'sticky' : undefined} data-active={active}>
+  <div class="fd-container fd-s05__inner">
+    <div class="fd-s05__col">
+      <div class="fd-s05__intro">
+        <HeadingGroup label="How it works" heading="One thread, from enquiry to paid." description="Follow one client through FlowDesk. Each step picks up where the last one finished." id="how-h" />
+        <div class="fd-s05__actions">
+          <Button variant="secondary" href="#waitlist">Join the waitlist</Button>
+          <TextLink href="#features" variant="standalone" class="fd-s05__skip fd-caption">Skip the walkthrough</TextLink>
+        </div>
+      </div>
+      <ol class="fd-s05__steps" role="list">
+        {STEPS.map((s, i) => {
+          const V = VISUALS[i];
+          return (
+            <WorkflowStep step={i + 1} title={s.title} description={s.text} connector={i < STEPS.length - 1}
+              state={sticky ? (i + 1 === active ? 'active' : 'inactive') : 'sequential'}>
+              {i === 1 && <p slot="note" class="fd-caption fd-s05__note">{PLANNED_NOTE}</p>}
+              <div class="fd-s05__visual">
+                <V variant="mobile" />
+                <p class="fd-caption fd-s05__caption">{s.caption}</p>
+              </div>
+            </WorkflowStep>
+          );
+        })}
+      </ol>
+    </div>
+    <div class="fd-s05__stage">
+      <div class="fd-s05__cards">
+        {VISUALS.map((V, i) => <div class="fd-s05__card" data-pos={pos(i)}><V variant="desktop" /></div>)}
+      </div>
+      <div class="fd-s05__stage-caption" aria-hidden="true">
+        <span class="fd-s05__dots">{STEPS.map((_, i) => <span class="fd-s05__dot" data-pos={i + 1 < active ? 'done' : i + 1 === active ? 'active' : 'next'}></span>)}</span>
+        <span class="fd-caption fd-s05__counter">Step {active} of {STEPS.length}</span>
+        <span class="fd-caption fd-s05__fragment">{STEPS[active - 1].caption}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s05 { padding-block: var(--fd-layout-section-padding) 32px; }
+  .fd-s05__col { display: flex; flex-direction: column; gap: var(--fd-space-40); }
+  .fd-s05__intro { display: flex; flex-direction: column; gap: var(--fd-space-24); }
+  .fd-s05__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-16); }
+  .fd-s05__skip { display: inline-flex; align-items: center; min-height: 44px; }
+  .fd-s05__stage { display: none; }
+  .fd-s05__caption, .fd-s05__note { color: var(--fd-color-text-muted); }
+  .fd-s05__visual { display: flex; flex-direction: column; gap: var(--fd-space-8); }
+
+  /* ---- Sequential: mobile blocks (step, note, visual), thread segments between them ---- */
+  .fd-s05 .fd-step { display: grid; grid-template-columns: 8px minmax(0, 1fr); grid-template-areas: "thread copy" "note note" "aside aside"; row-gap: 0;
+    column-gap: var(--fd-space-16); position: relative; }
+  .fd-s05 .fd-step__thread { grid-area: thread; }
+  .fd-s05 .fd-step__copy { grid-area: copy; }
+  .fd-s05 .fd-step__note { grid-area: note; padding: var(--fd-space-16) 0 0 var(--fd-space-24); }
+  .fd-s05 .fd-step__aside { grid-area: aside; padding-top: var(--fd-space-16); }
+  .fd-s05 .fd-step[data-state="sequential"] .fd-step__connector { display: none; }
+  .fd-s05 .fd-step[data-state="sequential"] .fd-step__description { font-size: 16px; line-height: 1.55; }
+  .fd-s05 .fd-step[data-state="sequential"]:not(:last-child) { padding-bottom: 72px; }
+  .fd-s05 .fd-step[data-state="sequential"]:not(:last-child)::after {
+    content: ""; position: absolute; left: 3px; bottom: 16px; width: 2px; height: 40px; background-color: var(--fd-color-thread-line); }
+
+  /* ---- Sequential rows: tablet and 1024–1439 (and ≥ 1440 whenever sticky is not on) ---- */
+  @media (min-width: 768px) {
+    .fd-s05 { padding-block-end: var(--fd-space-40); }
+    .fd-s05__inner { max-width: 960px; }
+    .fd-s05__col { gap: var(--fd-space-48); }
+    .fd-s05__intro { gap: var(--fd-space-28); }
+    .fd-s05__actions { flex-direction: row; align-items: center; gap: var(--fd-space-24); }
+    .fd-s05 .fd-step { grid-template-columns: 8px minmax(0, 1fr) 366px; grid-template-rows: auto 1fr; /* 16 + 350 visual */
+      grid-template-areas: "thread copy aside" "thread note aside"; column-gap: var(--fd-space-16); }
+    .fd-s05 .fd-step__thread { grid-row: 1 / -1; }
+    .fd-s05 .fd-step__aside { padding: 0 0 var(--fd-space-40) var(--fd-space-16); }
+    /* Planned note: bottom of the step 2 row, beside a neutral thread segment (AS-06), as Figma `60:540`. */
+    .fd-s05 .fd-step__note { position: relative; align-self: end; padding: var(--fd-space-16) 0 var(--fd-space-40); }
+    .fd-s05 .fd-step__note::before { content: ""; position: absolute; left: -21px; top: var(--fd-space-12); bottom: var(--fd-space-40); width: 2px;
+      background-color: var(--fd-color-border-subtle); }
+    .fd-s05 .fd-step[data-state="sequential"] .fd-step__connector { display: block; }
+    .fd-s05 .fd-step[data-state="sequential"] .fd-step__description { font-size: 15px; line-height: 1.5; }
+    .fd-s05 .fd-step[data-state="sequential"]:not(:last-child) { padding-bottom: 0; }
+    .fd-s05 .fd-step[data-state="sequential"]::after { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .fd-s05 { padding-block-end: var(--fd-space-64); }
+  }
+
+  /* ---- Sticky composition (≥ 1440 and ≥ 760 tall, enabled by data-mode="sticky") ---- */
+  @media (min-width: 1440px) and (min-height: 760px) {
+    .fd-s05[data-mode="sticky"] .fd-s05__inner { max-width: none; display: flex; align-items: center; gap: var(--fd-layout-grid-gutter); }
+    .fd-s05[data-mode="sticky"] .fd-s05__col { flex: 0 0 486px; gap: var(--fd-space-40); }
+    .fd-s05[data-mode="sticky"] .fd-s05__intro { gap: var(--fd-space-32); }
+    .fd-s05[data-mode="sticky"] .fd-step { display: flex; }
+    .fd-s05[data-mode="sticky"] .fd-step__aside { display: none; }
+    .fd-s05[data-mode="sticky"] .fd-step__note { display: contents; }
+    .fd-s05[data-mode="sticky"] .fd-step__note::before { content: none; }
+    /* Planned note sits between steps 2 and 3, on its own connector (x 23, text at 44). */
+    .fd-s05[data-mode="sticky"] .fd-s05__note { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--fd-space-20) var(--fd-space-16) 44px; }
+    .fd-s05[data-mode="sticky"] .fd-s05__note::before { content: ""; position: absolute; left: 23px; top: 0; width: 2px; height: 38px; background-color: var(--fd-color-border-subtle); }
+    .fd-s05[data-mode="sticky"] .fd-step:has(.fd-s05__note) { margin-bottom: 54px; }
+    .fd-s05[data-mode="sticky"] .fd-s05__stage { display: flex; flex-direction: column; gap: var(--fd-space-20); flex: 0 0 690px; }
+  }
+  .fd-s05__cards { position: relative; height: 608px; }
+  .fd-s05__card { position: absolute; top: 48px; left: 5px; width: 680px; border-radius: var(--fd-radius-2xl); overflow: clip; opacity: 0; }
+  .fd-s05__card .fd-pv { height: 560px; }
+  .fd-s05__card[data-pos="active"] { opacity: 1; z-index: 3; box-shadow: var(--fd-elevation-raised); }
+  .fd-s05__card[data-pos="back-1"], .fd-s05__card[data-pos="back-2"] { opacity: 1; box-shadow: inset 0 0 0 1px var(--fd-color-border-subtle); }
+  .fd-s05__card[data-pos="back-1"] { top: 22px; left: 22px; width: 646px; z-index: 2; }
+  .fd-s05__card[data-pos="back-2"] { top: 0; left: 39px; width: 612px; z-index: 1; }
+  .fd-s05__card[data-pos="back-1"] .fd-pv, .fd-s05__card[data-pos="back-2"] .fd-pv { box-shadow: inset 0 0 0 1px var(--fd-color-border-subtle); }
+  .fd-s05__stage-caption { display: flex; align-items: center; gap: var(--fd-space-16); padding: 0 5px; }
+  .fd-s05__dots { display: flex; align-items: center; gap: var(--fd-space-6); }
+  .fd-s05__dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--fd-color-border-subtle); }
+  .fd-s05__dot[data-pos="done"] { background-color: var(--fd-color-text-muted); }
+  .fd-s05__dot[data-pos="active"] { width: 8px; height: 8px; background-color: var(--fd-color-thread-marker); }
+  .fd-s05__counter { color: var(--fd-color-text-primary); }
+  .fd-s05__fragment { color: var(--fd-color-text-muted); }
+</style>

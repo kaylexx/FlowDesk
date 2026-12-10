@@ -1,0 +1,69 @@
+---
+/**
+ * S01 Hero (WEBSITE_COPY S01; Figma desktop `43:8`, tablet `59:2083`, mobile `62:3124`; RESPONSIVE §8 S01).
+ * Badge → h1 → sub-copy → waitlist form (Inline ≥ 768, Stacked < 768). Apricot glow behind (decorative).
+ * The hero thread starts at the form pill's right edge (≥ 1024) and runs down behind the dashboard;
+ * it is a static CSS line here; D5 replaces it with the drawn version (INT-HERO-05).
+ */
+import Badge from '../Badge.astro';
+import WaitlistForm from '../WaitlistForm.astro';
+---
+<section class="fd-s01 fd-section-block" id="top" aria-labelledby="top-h">
+  <div class="fd-s01__decor" aria-hidden="true"><span class="fd-s01__glow"></span></div>
+  <div class="fd-container fd-s01__inner">
+    <Badge>Early access · Built for independent freelancers</Badge>
+    <div class="fd-s01__headline">
+      <h1 class="fd-display fd-s01__h1" id="top-h">From first enquiry to final invoice.</h1>
+      <p class="fd-lead fd-s01__sub">FlowDesk keeps your clients, proposals, projects, time and invoices in one connected workspace. Enter details once, and always know what’s due and who owes you.</p>
+    </div>
+    <div class="fd-s01__form">
+      <WaitlistForm idPrefix="hero" surface="light" successLevel={2} />
+      <span class="fd-s01__thread" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s01 { padding-block: var(--fd-layout-hero-padding-top) 48px; text-align: center; }
+  .fd-s01__inner { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-24); }
+  .fd-s01__headline { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-16); }
+  /* Two lines ("From first enquiry / to final invoice.") come from the measure, not a <br> (RESPONSIVE §7). */
+  .fd-s01__h1 { max-width: 8em; color: var(--fd-color-text-primary); }
+  .fd-s01__sub { max-width: 604px; }
+  .fd-s01__form { position: relative; width: 100%; display: flex; justify-content: center; text-align: start; }
+  .fd-s01__form > .fd-form { width: 100%; }
+
+  /* Glow (Figma `43:6` desktop 980 × 500 at y 300, 60 %, blur 240; tablet 600 × 380, blur 160; none on mobile).
+     Clipped horizontally only, so it can fade into S02 without widening the page. */
+  .fd-s01__decor { position: absolute; inset: 0 0 auto; height: 1000px; overflow-x: clip; z-index: var(--fd-z-decor); pointer-events: none; display: none; }
+  .fd-s01__glow { position: absolute; top: 300px; left: 50%; translate: -50% 0; width: 600px; height: 380px; border-radius: 50%;
+    background-color: var(--fd-color-bg-accent-subtle); opacity: 0.6; filter: blur(80px); }
+  .fd-s01__thread { display: none; }
+
+  @media (min-width: 768px) {
+    .fd-s01 { padding-block-end: var(--fd-space-56); }
+    .fd-s01__inner { gap: var(--fd-space-28); }
+    .fd-s01__headline { gap: var(--fd-space-20); }
+    .fd-s01__h1 { max-width: 11em; }
+    .fd-s01__sub { max-width: 540px; }
+    .fd-s01__form > .fd-form { width: 480px; }
+    .fd-s01__decor { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .fd-s01 { padding-block-end: 48px; }
+    .fd-s01__inner { gap: var(--fd-space-32); }
+    .fd-s01__headline { gap: var(--fd-space-24); padding-block-end: var(--fd-space-8); }
+    .fd-s01__sub { max-width: 604px; }
+    .fd-s01__glow { width: 980px; height: 500px; filter: blur(120px); }
+    /* Hero thread (Figma `43:7`): 2 px thread/line from the pill's right edge, 40 across, a 16 px turn,
+       then straight down into S02, where the dashboard (painted above) hides it. */
+    .fd-s01__thread {
+      display: block; position: absolute; z-index: var(--fd-z-decor);
+      left: calc(50% + 240px); top: var(--_thread-top, 57px);
+      width: 57px; height: calc(100% - var(--_thread-top, 57px) + 48px + 56px);
+      border-top: 2px solid var(--fd-color-thread-line); border-right: 2px solid var(--fd-color-thread-line);
+      border-top-right-radius: 17px;
+    }
+  }
+  @media (forced-colors: active) { .fd-s01__decor, .fd-s01__thread { display: none; } }
+</style>

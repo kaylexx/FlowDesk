@@ -1,0 +1,54 @@
+---
+/**
+ * S09 Early-access waitlist (WEBSITE_COPY S09; Closing CTA `14:317`; Figma desktop `50:1563`, tablet `60:1405`,
+ * mobile `64:2034`; RESPONSIVE §8 S09). The only dark surface. The thread enters at the top centre and ends
+ * as the orange dot beside the inline form (decorative, static).
+ */
+import SectionLabel from '../SectionLabel.astro';
+import WaitlistForm from '../WaitlistForm.astro';
+---
+<section class="fd-s09 fd-section-block" id="waitlist" aria-labelledby="waitlist-h">
+  <div class="fd-container">
+    <div class="fd-s09__block fd-on-dark">
+      <span class="fd-s09__thread" aria-hidden="true"></span>
+      <div class="fd-s09__content">
+        <SectionLabel tone="dark">Early access</SectionLabel>
+        <h2 class="fd-display fd-s09__h" id="waitlist-h" tabindex="-1">Bring the business side of your work together.</h2>
+        <p class="fd-lead fd-s09__support">FlowDesk is in development. All it takes to join the waitlist is your email.</p>
+        <div class="fd-s09__form-row">
+          <span class="fd-s09__dot" aria-hidden="true"></span>
+          <WaitlistForm idPrefix="waitlist" surface="dark" successLevel={3} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s09__block { position: relative; isolation: isolate; padding: var(--fd-space-48) var(--fd-space-20); border-radius: var(--fd-radius-2xl);
+    background-color: var(--fd-color-bg-inverse); color: var(--fd-color-text-inverse); text-align: center; }
+  .fd-s09__thread { position: absolute; top: 0; left: calc(50% - 1px); width: 2px; height: 24px; border-radius: 1px; background-color: var(--fd-color-thread-line); }
+  .fd-s09__content { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-24); margin-inline: auto; }
+  .fd-s09__h { color: var(--fd-color-text-inverse); }
+  .fd-s09__support { color: var(--fd-color-text-inverse-muted); }
+  .fd-s09__form-row { display: flex; align-items: center; justify-content: center; gap: var(--fd-space-12); width: 100%; text-align: start; }
+  .fd-s09__form-row > .fd-form { flex: 1 1 auto; min-width: 0; }
+  .fd-s09__dot { display: none; flex: none; width: 8px; height: 8px; border-radius: 50%; background-color: var(--fd-color-thread-marker); }
+
+  @media (min-width: 768px) {
+    .fd-s09__block { padding: var(--fd-space-96) var(--fd-space-48); border-radius: var(--fd-radius-3xl); }
+    .fd-s09__thread { height: 72px; }
+    .fd-s09__support { max-width: 720px; }
+    .fd-s09__dot { display: block; }
+    .fd-s09__form-row > .fd-form { max-width: none; }
+  }
+  @media (min-width: 1024px) {
+    .fd-s09__block { padding: var(--fd-space-112) var(--fd-space-64); }
+    .fd-s09__thread { height: 88px; }
+    /* Content max 792 (Figma Closing CTA · Desktop), centred. */
+    .fd-s09__content { max-width: 792px; }
+    .fd-s09__form-row { width: auto; }
+    .fd-s09__form-row > .fd-form { flex: none; width: 480px; }
+  }
+  @media (forced-colors: active) { .fd-s09__thread, .fd-s09__dot { display: none; } }
+</style>

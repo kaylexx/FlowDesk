@@ -1,0 +1,72 @@
+---
+/**
+ * PV-06 Timer and entries (S05 step 4). Desktop stage `47:1007`: time entries (bleeding right/bottom) with the
+ * dark timer pill floating over the header. Mobile `55:2363`: timer pill, then two entries.
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvToggle from './ui/PvToggle.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import Icon from '../Icon.astro';
+import { PV_ALT } from '../../data/pv';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const ENTRIES = [
+  { date: 'Mar 18', desc: 'Timer running', task: 'Homepage design', dur: '1:24:10', on: true, running: true },
+  { date: 'Mar 17', desc: 'Revisions after feedback', task: 'Homepage design', dur: '3 h 00 m', on: true },
+  { date: 'Mar 14', desc: 'Discovery call notes tidy-up', task: 'No task', dur: '0 h 45 m', on: false },
+  { date: 'Mar 13', desc: 'Homepage and menu page designs', task: 'Homepage design · Mar 8–13', dur: '20 h 00 m', on: true },
+  { date: 'Mar 4–7', desc: 'Workshop, sitemap draft', task: 'Discovery & sitemap', dur: '10 h 00 m', on: true },
+] as const;
+---
+<PvFrame alt={PV_ALT.pv06} stage={variant} class:list={['pv06', `pv06--${variant}`]}>
+  <span class="pv06__timer pvx-timer">
+    {!m && <span class="pvx-timer__state"><span class="pvx-timer__dot"></span><span class="fd-p-label">Running</span></span>}
+    {m && <span class="pvx-timer__dot"></span>}
+    <span class="fd-p-body pv06__task">{m ? 'Homepage design' : 'Homepage design · Fernhill Bakery'}</span>
+    <PvAmount role="strong">1:24:10</PvAmount>
+    <span class="pvx-timer__stop"><Icon name="stop" size={16} /></span>
+  </span>
+  <span class="pv06__list pvx-card">
+    {m ? (
+      <span class="pv06__mhead"><span class="fd-p-title">Time entries</span><span class="fd-p-meta pvx-muted">Fernhill Bakery · Website redesign</span></span>
+    ) : (
+      <>
+        <span class="pv06__head">
+          <span class="pv06__title"><span class="fd-p-heading">Time entries</span><span class="fd-p-meta pvx-muted">Fernhill Bakery · Website redesign</span></span>
+          <PvFauxButton variant="secondary" size="sm" icon="plus">Add entry</PvFauxButton>
+        </span>
+        <span class="pv06__unbilled"><span class="fd-p-label pvx-secondary">Unbilled billable time</span><PvAmount role="strong">3 h 00 m + running</PvAmount></span>
+      </>
+    )}
+    {(m ? ENTRIES.slice(1, 3) : ENTRIES).map((e) => (
+      <span class="pvx-time">
+        {!m && <span class="fd-p-body pvx-time__date">{e.date}</span>}
+        <span class="pvx-time__text">
+          <span class:list={['fd-p-body', { 'pvx-success': 'running' in e }]}>{e.desc}</span>
+          <span class="fd-p-meta pvx-muted">{m ? e.date : e.task}</span>
+        </span>
+        <span class="pvx-time__dur"><PvAmount>{e.dur}</PvAmount></span>
+        <span class="pvx-billable"><PvToggle on={e.on} />{!m && <span class="fd-p-meta">{e.on ? 'Billable' : 'Not billable'}</span>}</span>
+      </span>
+    ))}
+    <span class="pvx-marker"></span>
+  </span>
+</PvFrame>
+
+<style is:global>
+  .pv06--desktop { height: 560px; }
+  .pv06--desktop .pv06__list { position: absolute; top: 130px; left: 40px; width: 660px; }
+  .pv06--desktop .pv06__list { box-shadow: var(--fd-elevation-raised); }
+  .pv06--desktop .pv06__timer { position: absolute; top: 106px; left: 64px; z-index: 1; }
+  .pv06__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-16); padding: 56px var(--fd-space-24) var(--fd-space-16); }
+  .pv06__title { display: flex; flex-direction: column; gap: var(--fd-space-2); }
+  .pv06__unbilled { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-12); padding: var(--fd-space-12) var(--fd-space-24); background-color: var(--fd-color-bg-surface); }
+  .pv06__task { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pv06--mobile { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16); }
+  .pv06--mobile .pv06__timer { width: 100%; }
+  .pv06--mobile .pvx-time__dur { width: auto; }
+  .pv06--mobile .pvx-time:last-of-type { border-bottom: 0; }
+  .pv06__mhead { display: flex; flex-direction: column; gap: var(--fd-space-2); padding: var(--fd-space-16) var(--fd-space-16) var(--fd-space-12); }
+</style>

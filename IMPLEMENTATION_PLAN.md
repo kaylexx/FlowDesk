@@ -275,8 +275,9 @@ Nothing in this tree exists yet. Directories are created only when their first r
 |---|---|---|---|
 | 9.9 Pre-development QA | **Approved** | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
 | D0 Foundation | **Approved** | 2026-12-09 | §7; commit `4d84c50`; dependency correction §7.1, commit `11fc1ac` |
-| D1 Shared components | **Complete, awaiting approval** | 2026-12-10 | §8; dev-only review at `/_dev/components`; evidence `exports/d1/` |
-| D2 – D6 | Not started | — | — |
+| D1 Shared components | **Approved** | 2026-12-10 | §8; dev-only review at `/_dev/components`; evidence `exports/d1/` |
+| D2 Homepage · D3 Product visuals · D4 Privacy, 404, metadata | **Complete, awaiting approval** | 2026-12-10 | §8A; evidence `exports/d2/` |
+| D5 – D6 | Not started | — | — |
 | D7 | Deferred | — | Hosting not authorised |
 
 ## 7. D0 record (2026-12-09)
@@ -364,7 +365,7 @@ D0-01, D0-02 and D0-03 are **resolved**. New note D0-11: the Vite 8 CSS minifier
 | Hosting-dependent privacy statements (⚑), CSP as headers, domain, deployment | Deferred (D7) |
 | npm audit 2026-12-10: 4 moderate (`css-what` ≤ 8.0.0 via `css-select` → `svgo` → `astro` 7.4.14; GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). Build-time SVG optimisation only; the site inlines SVGs with `?raw`, so svgo never processes them, and nothing ships to the browser. The only offered fix is `npm audit fix --force` → astro 5.15.9 (breaking, not applied per instruction). Re-check for an upstream astro/svgo release before D6 | D6 / next dependency review |
 | D1-03 error-border rendering (1 px border + 0.5 px inset instead of a 1.5 px border) | D6 visual pass; real devices |
-| D1-04 Email-input hover token `border/strong` does not exist | Decision needed (§8.3) |
+| D1-04 Email-input hover token `border/strong` does not exist | **Resolved** 2026-12-10: no hover state; INT-CMP corrected |
 | D1-12 Firefox launch/context timeouts under parallel load (tests pass serially) | D6 test infrastructure |
 
 ## 8. D1 record (2026-12-10)
@@ -408,7 +409,7 @@ Shared data: `nav-items.ts` (labels and anchors), `icon-names.ts`. Type roles ad
 | D1-01 | Implementation | Showcase via injected routes (above). `.showcase/` is a separate output directory. |
 | D1-02 | Implementation | The `[data-sim]` hook selectors (one generic focus rule plus per-component hover / pressed rules) ship in production CSS, inert (< 1 KB); no production element carries the attribute (tested). |
 | D1-03 | Rendering difference | A 1.5 px border is snapped to 1 px by Chromium and Firefox at DPR 1 and 2, and by WebKit at DPR 1 (measured). The error emphasis is drawn as a 1 px `status/error/fg` border + 0.5 px inset shadow (1.5 px visual); the inline error pill is 62 high (Figma 63). Icon + text + border cue unchanged. |
-| D1-04 | **Gap, decision needed** | INT-CMP gives the email input a hover border `border/strong`; no such token exists and Figma `8:61` has no Hover variant. No hover was implemented. |
+| D1-04 | **Resolved** 2026-12-10 (D1 approval): no email-input hover; INTERACTION_SPECIFICATION INT-CMP corrected. | INT-CMP gives the email input a hover border `border/strong`; no such token exists and Figma `8:61` has no Hover variant. No hover was implemented. |
 | D1-05 | Interpretation | No-JS header < 1024 (handoff §10 "wrapped row"): the links wrap in a row below the bar, the trigger is hidden, and the header is not sticky in that mode so anchors stay clear. |
 | D1-06 | Per spec | FAQ served HTML is a heading + answer (INT-FAQ-01, no dead button); the enhanced markup is provided for D5. `role="region"` only on open enhanced items (§3.E.4 ≤ 6 rule). html-validate's `prefer-native-element` flags the spec's `div role="region"`; it appears only in enhanced specimens, never in served HTML. |
 | D1-07 | Figma inconsistency | Dark Submission-error pill (`90:411`) has a `border/field` stroke that dark Default lacks; the spec ("border unchanged") was followed. Light and dark field error borders use `status/error/fg` (Figma `8:174`, `8:306`); error text on dark uses `fg-inverse`. |
@@ -430,6 +431,20 @@ Shared data: `nav-items.ts` (labels and anchors), `icon-names.ts`. Type roles ad
 - **Responsive:** no overflow at 320 for all frames; layout switches at 768 / 1024 asserted.
 - **axe** (WCAG 2.0–2.2 A/AA rule sets) on the review page and 5 frames: 0 violations in all three engines (the review page in Firefox on the serial re-run). Not a conformance claim.
 - **Results:** Vitest 34 / 34. Playwright full run 223 passed, 3 skipped (WebKit keyboard), 8 Firefox infrastructure failures that pass serially (D1-12). astro check 0 errors; html-validate on `dist/` 0 errors.
+
+## 8A. D2 – D4 record (2026-12-10)
+
+Built together as authorised at D1 approval. Static, no JavaScript shipped; waitlist stays demo-only and inert (D5 adds behaviour).
+
+- **D2:** `src/components/sections/S01Hero` … `S09Waitlist`, assembled in `src/pages/index.astro` with Header/Footer; copy in `src/content/home.ts`. Section heights match Figma within ~15 px at 1440 / 768 / 390 except the JS-gated items below.
+- **D3:** PV-01, PV-01m, PV-03 – PV-11 (desktop + mobile) in `src/components/pv/`, shared patterns in `src/styles/pv.css`, data in `src/data/pv.ts` (reconciliation test `tests/unit/pv-data.test.ts`). Compared 1:1 against `exports/references/product-visuals/`; dev gallery `/_dev/frame/pv`.
+- **D4:** `/privacy`, `/404` (noindex), per-page title/description, robots noindex, no OG/canonical without `SITE_URL`.
+- **Material corrections during build:**
+  - **Fonts (AS-05):** Figma renders Bricolage and Inter with automatic optical sizing (measured: 84 px heading 624 px wide = opsz 84; 56 px = opsz 56). The opsz-14 pin made every heading ~10 % too wide. Fonts rebuilt with the opsz axis variable (`*-opszauto.woff2`, 105 KB total, budget ≤ 160 KB); fallback metrics recomputed; ASSET_MANIFEST updated.
+  - D1-04 resolved: no email-input hover; INTERACTION_SPECIFICATION INT-CMP corrected.
+  - PvFrame inner wrapper now inherits the root flex layout; WorkflowStep renders note/aside slots only when non-empty; PvTimelineEvent spacing 16 → 8 (matches PV-01/PV-10 references).
+- **Spec-driven differences from Figma (until D5):** S05 is stacked at ≥ 1440 (sticky needs `data-mode="sticky"` from JS; static sticky state verified in `/_dev/frame/s05-sticky`); FAQ fully expanded; header below 1024 shows the wrapped no-JS nav (menu trigger is D5); hero thread is static CSS.
+- **Verification:** `npm test` 52/52 (incl. 4 new); `astro check` 0/0/0; html-validate clean; Playwright 303 tests across Chromium/Firefox/WebKit: 292 passed, 4 skipped, 7 Firefox timeouts under load, all 7 passed on rerun. New `tests/e2e/site.spec.ts` covers D2–D4 acceptance (structure, no-JS content, PV inert/≥ 12 px/no scale, privacy/404, overflow 320–2560, axe on all pages at 390/1440). Not a conformance claim; full browser/AT verification is D6.
 
 ## 9. Change log
 

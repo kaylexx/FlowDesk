@@ -1,0 +1,132 @@
+/*
+ * Product-visual patterns (Figma product-UI section `22:779`; DESIGN_SYSTEM §12–14).
+ * Shared row, panel and card layouts used by PV-01 … PV-11. Illustration only: everything here sits inside
+ * a PvFrame (role="img", inner aria-hidden + inert). Fixed px geometry at every width (never scaled);
+ * product text ≥ 12 px. Amounts and IDs never wrap (RESPONSIVE §13).
+ */
+
+.pvx-raised { background-color: var(--fd-color-bg-raised); }
+.pvx-card { position: relative; border: 1px solid var(--fd-color-border-subtle); border-radius: var(--fd-radius-lg); background-color: var(--fd-color-bg-raised); overflow: clip; }
+.pvx-card--elevated { box-shadow: var(--fd-elevation-raised); }
+.pvx-elevated { box-shadow: var(--fd-elevation-raised); }
+/* Thread marker: the Fernhill story's orange edge (2 px, full height). */
+.pvx-marker { position: absolute; inset: 0 auto 0 0; width: 2px; background-color: var(--fd-color-thread-marker); }
+
+.pvx-primary { color: var(--fd-color-text-primary); }
+.pvx-secondary { color: var(--fd-color-text-secondary); }
+.pvx-muted { color: var(--fd-color-text-muted); }
+.pvx-error { color: var(--fd-color-status-error-fg); }
+.pvx-success { color: var(--fd-color-status-success-fg); }
+.pvx-nowrap { white-space: nowrap; }
+.pvx-right { text-align: right; }
+.pvx-stack { display: flex; flex-direction: column; }
+.pvx-row { display: flex; align-items: center; }
+.pvx-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* Panel (PV-01 inner panels: raised on Mist, radius 12, no border) */
+.pvx-panel { display: flex; flex-direction: column; padding: var(--fd-space-16) 0 var(--fd-space-8); border-radius: var(--fd-radius-md); background-color: var(--fd-color-bg-raised); }
+.pvx-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: var(--fd-space-12); row-gap: var(--fd-space-2);
+  padding: 0 var(--fd-space-16) var(--fd-space-8); }
+.pvx-panel-head__title { color: var(--fd-color-text-primary); }
+.pvx-panel-head__meta { color: var(--fd-color-text-muted); }
+
+/* Invoice table (Invoice table row: 80 | fill | 56 | 96 | 112, gap 12, 16 inset) */
+.pvx-inv { display: grid; grid-template-columns: 80px minmax(0, 1fr) 56px 96px 112px; column-gap: var(--fd-space-12); align-items: center;
+  height: 40px; padding: 0 var(--fd-space-16); border-bottom: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); position: relative; }
+.pvx-inv--head { height: 32px; }
+.pvx-inv--head > * { color: var(--fd-color-text-muted); }
+.pvx-inv--followed { background-color: var(--fd-color-bg-accent-subtle); }
+.pvx-inv > :nth-child(3) { color: var(--fd-color-text-secondary); }
+.pvx-inv--head > :nth-child(3) { color: var(--fd-color-text-muted); }
+
+/* Summary rows (Total: hairline top, 10/16; Balance: Mist, radius 8, 14/16) */
+.pvx-sum { display: flex; align-items: center; gap: var(--fd-space-16); padding: 10px var(--fd-space-16); border-top: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+.pvx-sum > :first-child { flex: 1 1 auto; }
+.pvx-sum--doc { padding-inline: var(--fd-space-24); }
+.pvx-sum--balance { padding: 14px var(--fd-space-16); border-top: 0; border-radius: var(--fd-radius-sm); background-color: var(--fd-color-bg-surface); }
+
+/* Deadline row and project row (hairline top, 12/16) */
+.pvx-line { display: flex; align-items: center; gap: var(--fd-space-16); padding: var(--fd-space-12) var(--fd-space-16); border-top: 1px solid var(--fd-color-border-subtle); }
+.pvx-line__text { display: flex; flex-direction: column; gap: var(--fd-space-2); flex: 1 1 auto; min-width: 0; }
+.pvx-line__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--fd-space-12); }
+
+/* Metric card (PV-01 summary row) */
+.pvx-metric { display: flex; flex-direction: column; gap: var(--fd-space-6); padding: var(--fd-space-16); border-radius: var(--fd-radius-md); background-color: var(--fd-color-bg-raised); }
+
+/* Document header (Proposal / Invoice) */
+.pvx-doc-head { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-24); border-bottom: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+.pvx-doc-head__top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--fd-space-8); }
+.pvx-doc-head__status { display: flex; align-items: center; gap: var(--fd-space-6); }
+.pvx-doc-head__title { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; color: var(--fd-color-text-primary); }
+.pvx-doc-head__meta { display: flex; gap: var(--fd-space-32); }
+.pvx-field { display: flex; flex-direction: column; gap: var(--fd-space-2); }
+.pvx-field > :first-child { color: var(--fd-color-text-muted); }
+
+/* Line items (240 | 56 | 72 | 96, gap 16, 24 inset) */
+.pvx-li { display: grid; grid-template-columns: minmax(0, 1fr) 56px 72px 96px; column-gap: var(--fd-space-16); align-items: center;
+  height: 40px; padding: 0 var(--fd-space-24); border-bottom: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+.pvx-li--head { height: 32px; }
+.pvx-li--head > * { color: var(--fd-color-text-muted); }
+.pvx-li > :nth-child(n+2) { text-align: right; }
+.pvx-li:not(.pvx-li--head) > :nth-child(2), .pvx-li:not(.pvx-li--head) > :nth-child(3) { color: var(--fd-color-text-secondary); }
+
+/* Section block inside a document (Scope, Payment instructions) */
+.pvx-block { display: flex; flex-direction: column; gap: var(--fd-space-4); padding: var(--fd-space-16) var(--fd-space-24); border-top: 1px solid var(--fd-color-border-subtle); }
+.pvx-block > :first-child { color: var(--fd-color-text-secondary); }
+
+/* Time entry row (date 56 | text | duration 72 | billable) */
+.pvx-time { display: flex; align-items: center; gap: var(--fd-space-16); padding: 10px var(--fd-space-16); border-bottom: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+.pvx-time__date { flex: none; width: 56px; color: var(--fd-color-text-secondary); }
+.pvx-time__text { display: flex; flex-direction: column; gap: var(--fd-space-2); flex: 1 1 auto; min-width: 0; }
+.pvx-time__dur { flex: none; width: 72px; text-align: right; }
+.pvx-billable { display: flex; align-items: center; gap: var(--fd-space-6); flex: none; color: var(--fd-color-text-secondary); }
+
+/* Checklist row (carried over) */
+.pvx-check { display: flex; align-items: center; gap: var(--fd-space-12); padding: var(--fd-space-8) 0; }
+.pvx-tick { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background-color: var(--fd-color-status-success-bg); color: var(--fd-color-status-success-fg); }
+
+/* Kanban */
+.pvx-col { display: flex; flex-direction: column; gap: var(--fd-space-8); padding: var(--fd-space-12); border-radius: var(--fd-radius-md); background-color: var(--fd-color-bg-surface); }
+.pvx-col__head { display: flex; align-items: center; gap: var(--fd-space-6); padding: 0 var(--fd-space-4) var(--fd-space-4); }
+.pvx-task { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-12); border: 1px solid var(--fd-color-border-subtle); border-radius: var(--fd-radius-sm); background-color: var(--fd-color-bg-raised); }
+.pvx-task__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--fd-space-8); }
+.pvx-task__due { display: flex; align-items: center; gap: var(--fd-space-4); color: var(--fd-color-text-secondary); }
+
+/* Payment record */
+.pvx-pay { display: flex; align-items: center; gap: var(--fd-space-12); padding: var(--fd-space-12) var(--fd-space-16); }
+.pvx-pay__mark { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background-color: var(--fd-color-status-success-bg); color: var(--fd-color-status-success-fg); }
+.pvx-pay__mark--muted { background-color: var(--fd-color-bg-surface-alt); color: var(--fd-color-text-secondary); }
+.pvx-pay__text { display: flex; flex-direction: column; gap: var(--fd-space-2); flex: 1 1 auto; min-width: 0; }
+.pvx-pay__amount { flex: none; width: 96px; text-align: right; }
+
+/* Event card (acceptance) */
+.pvx-event-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-8); width: 280px; padding: var(--fd-space-16);
+  border-radius: var(--fd-radius-md); background-color: var(--fd-color-bg-raised); box-shadow: var(--fd-elevation-raised); }
+
+/* Timer pill */
+.pvx-timer { display: flex; align-items: center; gap: var(--fd-space-12); height: 44px; padding: 6px 6px 6px var(--fd-space-16); border-radius: var(--fd-radius-full);
+  background-color: var(--fd-color-bg-inverse); color: var(--fd-color-text-inverse); box-shadow: var(--fd-elevation-raised); }
+.pvx-timer__state { display: flex; align-items: center; gap: var(--fd-space-6); color: var(--fd-color-text-inverse-muted); }
+.pvx-timer__dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--fd-color-status-success-bg); flex: none; }
+.pvx-timer__stop { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background-color: var(--fd-color-bg-raised); color: var(--fd-color-text-primary); }
+
+/* Tabs */
+.pvx-tabs { display: flex; gap: var(--fd-space-20); border-bottom: 1px solid var(--fd-color-border-subtle); }
+.pvx-tab { display: flex; align-items: center; gap: var(--fd-space-6); padding-bottom: var(--fd-space-8); margin-top: 2px; color: var(--fd-color-text-secondary); }
+.pvx-tab--active { margin-top: 0; color: var(--fd-color-text-primary); box-shadow: inset 0 -2px 0 var(--fd-color-text-primary); padding-bottom: 10px; margin-bottom: -1px; }
+
+/* Billing tile and billing entry (PV-09) */
+.pvx-tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-8); padding: var(--fd-space-16);
+  border: 1px solid var(--fd-color-border-subtle); border-radius: var(--fd-radius-md); background-color: var(--fd-color-bg-raised); }
+.pvx-bill { display: flex; align-items: center; gap: var(--fd-space-12); padding: 10px var(--fd-space-16); border-top: 1px solid var(--fd-color-border-subtle); }
+.pvx-bill__dur { flex: none; width: 72px; }
+
+/* Round marks (lock, history) */
+.pvx-mark { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background-color: var(--fd-color-bg-surface); color: var(--fd-color-text-primary); }
+
+/* Segmented toggle (List / Board) */
+.pvx-seg { display: inline-flex; gap: var(--fd-space-2); padding: var(--fd-space-2); border-radius: var(--fd-radius-sm); background-color: var(--fd-color-bg-surface); }
+.pvx-seg > span { padding: var(--fd-space-4) var(--fd-space-12); border-radius: var(--fd-radius-xs); color: var(--fd-color-text-secondary); }
+.pvx-seg > .pvx-seg--on { background-color: var(--fd-color-bg-raised); color: var(--fd-color-text-primary); }

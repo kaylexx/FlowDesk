@@ -1,0 +1,6 @@
+---
+/** Panel header (Figma "Panel header"): title (Product/Title) and meta (Product/Meta); wraps when narrow (C-49). */
+interface Props { title: string; meta: string }
+const { title, meta } = Astro.props;
+---
+<span class="pvx-panel-head"><span class="fd-p-title pvx-panel-head__title">{title}</span><span class="fd-p-meta pvx-panel-head__meta">{meta}</span></span>

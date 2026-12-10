@@ -1,0 +1,40 @@
+---
+/**
+ * Not found (`/404` → 404.html; WEBSITE_COPY §Phase 9.8, HD-02; Figma desktop `162:2377`, mobile `162:2455`).
+ * Decorative numeral (aria-hidden); one h1; primary button link home; apricot glow. Always noindex.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+---
+<BaseLayout title="Page not found · FlowDesk" robots="noindex, nofollow">
+  <Header slot="header" page="other" />
+  <div class="fd-notfound fd-section-block">
+    <span class="fd-notfound__glow" aria-hidden="true"></span>
+    <div class="fd-container fd-notfound__content">
+      <p class="fd-display fd-notfound__numeral" aria-hidden="true">404</p>
+      <h1 class="fd-section">Page not found</h1>
+      <p class="fd-lead">This page doesn’t exist. FlowDesk is a fictional product design concept with a single homepage.</p>
+      <Button variant="primary" href="/" class="fd-notfound__cta">Go to the homepage</Button>
+    </div>
+  </div>
+  <Footer slot="footer" page="other" />
+</BaseLayout>
+
+<style is:global>
+  .fd-notfound { overflow-x: clip; padding-block: var(--fd-space-96) var(--fd-space-128); text-align: center; }
+  .fd-notfound__glow { position: absolute; z-index: var(--fd-z-decor); top: 40px; left: 50%; translate: -50% 0; width: 420px; height: 300px; border-radius: 50%;
+    background-color: var(--fd-color-bg-accent-subtle); filter: blur(40px); pointer-events: none; }
+  .fd-notfound__content { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-20); max-width: 720px; }
+  .fd-notfound__numeral { color: var(--fd-color-text-accent); }
+  .fd-notfound__content h1 { color: var(--fd-color-text-primary); }
+  .fd-notfound__cta { margin-block-start: var(--fd-space-24); }
+  @media (min-width: 1024px) {
+    .fd-notfound { padding-block: 160px 200px; }
+    .fd-notfound__glow { top: 80px; width: 900px; height: 420px; filter: blur(60px); }
+    .fd-notfound__content { gap: var(--fd-space-24); }
+    .fd-notfound__cta { margin-block-start: var(--fd-space-32); }
+  }
+  @media (forced-colors: active) { .fd-notfound__glow { display: none; } }
+</style>

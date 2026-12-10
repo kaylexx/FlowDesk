@@ -1,0 +1,61 @@
+---
+/**
+ * PV-08 What needs attention (S06 card A). Desktop stage `47:1009` (690 × 380): outstanding invoices and
+ * deadlines, with the "New" menu open (client · project · proposal · invoice). Mobile `55:2365`.
+ * Narrow rule: the panel header wraps (C-49).
+ */
+import PvFrame from './ui/PvFrame.astro';
+import PvChip from './ui/PvChip.astro';
+import PvAmount from './ui/PvAmount.astro';
+import PvFauxButton from './ui/PvFauxButton.astro';
+import PvSidebarItem from './ui/PvSidebarItem.astro';
+import PanelHead from './parts/PanelHead.astro';
+import InvoiceTable from './parts/InvoiceTable.astro';
+import { PV_ALT, DEADLINES, OUTSTANDING } from '../../data/pv';
+import type { IconName } from '../icon-names';
+interface Props { variant: 'desktop' | 'mobile' }
+const { variant } = Astro.props;
+const m = variant === 'mobile';
+const MENU: [IconName, string][] = [['user', 'Client'], ['folder', 'Project'], ['file-text', 'Proposal'], ['receipt', 'Invoice']];
+---
+<PvFrame alt={PV_ALT.pv08} stage={variant} class:list={['pv08', `pv08--${variant}`]}>
+  <span class="pv08__inv pvx-card pvx-card--elevated pvx-panel">
+    {m ? <PanelHead title="Outstanding invoices" meta="$6,450.00 total" /> : <PanelHead title="Outstanding invoices" meta="4 invoices · by due date" />}
+    {m ? OUTSTANDING.slice(0, 2).map((r) => (
+      <span class="pvx-line">
+        <span class="pvx-line__text"><span class="fd-p-title">{r.no}</span><span class="fd-p-meta pvx-muted">{r.client} · due {r.due}</span></span>
+        <span class="pv08__amt"><PvAmount role="strong">{r.balance}</PvAmount><PvChip tone={r.tone}>{r.status}</PvChip></span>
+      </span>
+    )) : <InvoiceTable />}
+  </span>
+  <span class="pv08__due pvx-card pvx-card--elevated pvx-panel">
+    <PanelHead title="Upcoming deadlines" meta={m ? 'Next: Mar 20' : '3 tasks'} />
+    {(m ? DEADLINES.slice(0, 1) : DEADLINES).map((d) => (
+      <span class="pvx-line">
+        <span class="pvx-line__text">
+          <span class="pvx-line__top"><span class="fd-p-title">{d.task}</span><span class="fd-p-label pvx-secondary pvx-nowrap">{d.due}</span></span>
+          <span class="fd-p-meta pvx-muted">{d.context}</span>
+        </span>
+      </span>
+    ))}
+  </span>
+  {!m && (
+    <>
+      <span class="pv08__new"><PvFauxButton variant="primary" size="sm" icon="plus">New</PvFauxButton></span>
+      <span class="pv08__menu pvx-card pvx-card--elevated">
+        {MENU.map(([icon, label]) => <PvSidebarItem icon={icon}>{label}</PvSidebarItem>)}
+      </span>
+    </>
+  )}
+</PvFrame>
+
+<style is:global>
+  .pv08--desktop { height: 380px; }
+  .pv08 .pvx-panel { border-radius: var(--fd-radius-lg); }
+  .pv08--desktop .pv08__inv { position: absolute; top: 24px; left: 24px; width: 540px; }
+  .pv08--desktop .pv08__due { position: absolute; top: 284px; left: 24px; width: 540px; }
+  .pv08__new { position: absolute; top: 24px; left: 580px; }
+  .pv08__menu { position: absolute; top: 64px; left: 580px; width: 180px; display: flex; flex-direction: column; gap: var(--fd-space-2); padding: var(--fd-space-6); border-radius: var(--fd-radius-md); }
+  .pv08--mobile { display: flex; flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-16); }
+  .pv08__amt { display: flex; flex-direction: column; align-items: flex-end; gap: var(--fd-space-4); flex: none; }
+</style>

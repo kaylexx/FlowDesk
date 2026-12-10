@@ -47,3 +47,9 @@
 .dv-steps { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; max-width: 486px; }
 .dv-spec .fd-skip-link { position: static; }
 .dv-spec__fixed { flex: none; max-width: none; }
+.dv-pv { display: flex; flex-direction: column; gap: 48px; padding: 40px; } .dv-pv__item { flex: none; }
+.dv-pv__item[data-w="1104"] { width: 1104px; }
+.dv-pv__item[data-w="680"] { width: 680px; }
+.dv-pv__item[data-w="690"] { width: 690px; }
+.dv-pv__item[data-w="486"] { width: 486px; }
+.dv-pv__item[data-w="350"] { width: 350px; }

@@ -1,0 +1,61 @@
+---
+/**
+ * S07 What’s included (WEBSITE_COPY S07; Figma desktop `50:1416`, tablet `60:1257`, mobile `64:1885`).
+ * Mist band, eight White capability tiles (Row < 768, 2 × 4 tablet, 4 × 2 ≥ 1024), then Planned and
+ * Not included (RF-04). Planned items are planned only [PRD §14 P1]; Not included matches PRD §5.
+ */
+import HeadingGroup from '../HeadingGroup.astro';
+import CapabilityTile from '../CapabilityTile.astro';
+import { TILES } from '../../content/home';
+---
+<section class="fd-s07 fd-section-block" id="scope" aria-labelledby="scope-h">
+  <div class="fd-container fd-s07__inner">
+    <HeadingGroup align="center" label="What’s included" heading="Everything from enquiry to invoice, in the first release." description="The tools a freelancer needs to run client work, connected from day one." id="scope-h" />
+    <div class="fd-s07__scope">
+      <ul class="fd-s07__tiles" role="list">
+        {TILES.map(([name, benefit]) => <CapabilityTile name={name} benefit={benefit} surface="white" />)}
+      </ul>
+      <div class="fd-s07__limits">
+        <div class="fd-s07__limit fd-s07__limit--planned">
+          <h3 class="fd-label-form fd-s07__limit-h">Planned</h3>
+          <p class="fd-supporting fd-s07__limit-items">Contracts from accepted proposals · Expanded reporting · Team collaboration for small studios</p>
+          <p class="fd-caption fd-s07__limit-note">Planned features aren’t scheduled yet.</p>
+        </div>
+        <div class="fd-s07__limit">
+          <h3 class="fd-label-form fd-s07__limit-h">Not included</h3>
+          <p class="fd-supporting fd-s07__limit-items">Payment processing · Accounting, tax or payroll · Native mobile apps</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s07 { background-color: var(--fd-color-bg-surface); padding-block: var(--fd-layout-section-padding); }
+  .fd-s07__inner { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-s07__scope { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-s07__tiles { display: grid; gap: var(--fd-space-8); align-items: stretch; }
+  .fd-s07__limits { display: flex; flex-direction: column; gap: var(--fd-space-24); }
+  .fd-s07__limit { display: flex; flex-direction: column; gap: var(--fd-space-8); padding-block-start: var(--fd-space-20); border-top: 1px solid var(--fd-color-border-subtle); }
+  .fd-s07__limit-h { color: var(--fd-color-text-primary); }
+  .fd-s07__limit-items { color: var(--fd-color-text-secondary); }
+  .fd-s07__limit-note { color: var(--fd-color-text-muted); }
+
+  @media (min-width: 768px) {
+    .fd-s07__inner { gap: var(--fd-space-48); }
+    .fd-s07__scope { gap: var(--fd-space-40); }
+    .fd-s07__tiles { grid-template-columns: repeat(2, 1fr); gap: var(--fd-space-20); }
+    .fd-s07__limits { flex-direction: row; align-items: flex-start; gap: var(--fd-space-20); }
+    .fd-s07__limit { flex: 1 1 0; }
+  }
+  @media (min-width: 1024px) {
+    .fd-s07__inner { gap: var(--fd-space-56); }
+    .fd-s07__scope { gap: var(--fd-space-48); }
+    .fd-s07__tiles { grid-template-columns: repeat(4, 1fr); gap: var(--fd-space-24); }
+    .fd-s07__limits { gap: var(--fd-space-24); }
+    .fd-s07__limit { padding-block-start: var(--fd-space-24); }
+    /* Columns 1–7 and 8–12 */
+    .fd-s07__limit--planned { flex: 7 1 0; }
+    .fd-s07__limit:not(.fd-s07__limit--planned) { flex: 5 1 0; }
+  }
+</style>

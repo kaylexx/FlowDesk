@@ -1,0 +1,104 @@
+---
+/**
+ * S06 Built for the details (WEBSITE_COPY S06; Figma desktop `49:994`, tablet `60:945`, mobile `64:1698`;
+ * RESPONSIVE §8 S06). Four cards with PV-08 – PV-11.
+ * - Mobile: single column; visual-top / copy-top alternate (A visual, B copy, C visual, D copy).
+ * - 768–1439: four full-width rows, copy beside a 350 visual, sides alternating, in a centred 960 block (RS-06 C).
+ * - ≥ 1440: 7 + 5 / 5 + 7 bento with the desktop stages at 1:1; split title. Rows stretch to equal height.
+ * Each card keeps h3 → text → visual in the DOM; the visual position is set with CSS order.
+ */
+import SectionLabel from '../SectionLabel.astro';
+import PV08 from '../pv/PV08.astro';
+import PV09 from '../pv/PV09.astro';
+import PV10 from '../pv/PV10.astro';
+import PV11 from '../pv/PV11.astro';
+import { CARDS } from '../../content/home';
+
+const VISUALS = [PV08, PV09, PV10, PV11];
+const KEYS = ['a', 'b', 'c', 'd'];
+---
+<section class="fd-s06 fd-section-block" id="features" aria-labelledby="features-h">
+  <div class="fd-container fd-s06__inner">
+    <div class="fd-s06__title">
+      <div class="fd-s06__heading">
+        <SectionLabel>Built for the details</SectionLabel>
+        <h2 class="fd-section" id="features-h" tabindex="-1">The details that keep the business side honest.</h2>
+      </div>
+      <p class="fd-lead fd-s06__description">Clear numbers, a full proposal history, and a professional face for your clients.</p>
+    </div>
+    <ul class="fd-s06__cards" role="list">
+      {CARDS.map((c, i) => {
+        const V = VISUALS[i];
+        return (
+          <li class={`fd-s06__card fd-s06__card--${KEYS[i]}`}>
+            <div class="fd-s06__copy">
+              <h3 class="fd-feature fd-s06__card-title">{c.title}</h3>
+              <p class="fd-body fd-s06__card-text">{c.text}</p>
+            </div>
+            <div class="fd-s06__visual fd-s06__visual--mobile"><V variant="mobile" /></div>
+            <div class="fd-s06__visual fd-s06__visual--desktop"><V variant="desktop" /></div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .fd-s06 { padding-block: var(--fd-layout-section-padding); }
+  .fd-s06__inner { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-s06__title { display: flex; flex-direction: column; gap: var(--fd-space-16); max-width: var(--fd-measure-heading); }
+  .fd-s06__heading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-12); }
+  .fd-s06__heading h2 { color: var(--fd-color-text-primary); }
+  .fd-s06__cards { display: flex; flex-direction: column; gap: var(--fd-space-16); }
+  .fd-s06__card { display: flex; flex-direction: column; border-radius: var(--fd-radius-2xl); background-color: var(--fd-color-bg-surface); overflow: clip; }
+  .fd-s06__card--d { background-color: var(--fd-color-bg-accent-subtle); }
+  .fd-s06__copy { display: flex; flex-direction: column; gap: var(--fd-space-8); }
+  .fd-s06__card-title { color: var(--fd-color-text-primary); }
+  .fd-s06__card-text { color: var(--fd-color-text-secondary); }
+  .fd-s06__visual--desktop { display: none; }
+  .fd-s06__visual .fd-pv { background-color: transparent; } /* the card surface is the stage */
+
+  /* Mobile: A and C visual first (copy 8/20/24), B and D copy first (copy 24/20/8). */
+  .fd-s06__card--a .fd-s06__visual, .fd-s06__card--c .fd-s06__visual { order: -1; }
+  .fd-s06__card--a .fd-s06__copy, .fd-s06__card--c .fd-s06__copy { padding: var(--fd-space-8) var(--fd-space-20) var(--fd-space-24); }
+  .fd-s06__card--b .fd-s06__copy, .fd-s06__card--d .fd-s06__copy { padding: var(--fd-space-24) var(--fd-space-20) var(--fd-space-8); }
+
+  /* 768–1439: rows. A and C copy left, B and D visual left; copy centred vertically. */
+  @media (min-width: 768px) {
+    .fd-s06__inner { max-width: 960px; gap: var(--fd-space-48); }
+    .fd-s06__heading { gap: var(--fd-space-12); }
+    .fd-s06__cards { gap: var(--fd-space-20); }
+    .fd-s06__card { flex-direction: row; align-items: center; }
+    .fd-s06__card .fd-s06__copy { flex: 1 1 0; padding: var(--fd-space-32); }
+    .fd-s06__visual--mobile { flex: 0 0 350px; }
+    .fd-s06__card--a .fd-s06__visual, .fd-s06__card--c .fd-s06__visual { order: 0; }
+    .fd-s06__card--b .fd-s06__visual, .fd-s06__card--d .fd-s06__visual { order: -1; }
+  }
+  @media (min-width: 1024px) {
+    .fd-s06__title { gap: var(--fd-space-20); }
+  }
+
+  /* ≥ 1440: split title (heading 7 columns, description 4, bottom-aligned) and the 7 + 5 / 5 + 7 bento. */
+  @media (min-width: 1440px) {
+    .fd-s06__inner { max-width: none; gap: var(--fd-space-56); }
+    .fd-s06__title { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: var(--fd-layout-grid-gutter); max-width: none; }
+    .fd-s06__heading { flex: 0 0 690px; gap: var(--fd-space-16); }
+    .fd-s06__description { flex: 0 0 384px; }
+    .fd-s06__cards { display: grid; grid-template-columns: 486fr 180fr 486fr; /* A = 1–2, B = 3; C = 1, D = 2–3 → 690 + 486 / 486 + 690 */ gap: var(--fd-space-24); align-items: stretch; }
+    .fd-s06__card { flex-direction: column; align-items: stretch; justify-content: space-between; }
+    .fd-s06__card--a { grid-column: 1 / 3; }
+    .fd-s06__card--b { grid-column: 3; }
+    .fd-s06__card--c { grid-column: 1; }
+    .fd-s06__card--d { grid-column: 2 / 4; }
+    .fd-s06__visual--mobile { display: none; }
+    .fd-s06__visual--desktop { display: block; flex: none; }
+    .fd-s06__card .fd-s06__copy { flex: 0 0 auto; }
+    .fd-s06__card--a .fd-s06__copy { max-width: 560px; padding: var(--fd-space-24) var(--fd-space-32) var(--fd-space-32); }
+    .fd-s06__card--b .fd-s06__copy { padding: var(--fd-space-32) var(--fd-space-32) var(--fd-space-24); }
+    .fd-s06__card--c .fd-s06__copy { padding: var(--fd-space-24) var(--fd-space-32) var(--fd-space-32); }
+    .fd-s06__card--d .fd-s06__copy { max-width: 560px; padding: var(--fd-space-32) var(--fd-space-32) var(--fd-space-24); }
+    .fd-s06__card--a .fd-s06__visual, .fd-s06__card--c .fd-s06__visual { order: -1; }
+    .fd-s06__card--b .fd-s06__visual, .fd-s06__card--d .fd-s06__visual { order: 1; }
+  }
+</style>
