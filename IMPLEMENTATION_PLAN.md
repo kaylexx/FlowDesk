@@ -362,6 +362,7 @@ D0-01, D0-02 and D0-03 are **resolved**. New note D0-11: the Vite 8 CSS minifier
 | D0-09 Windows classic scrollbar: **visual comparisons must set the viewport so the layout width (`documentElement.clientWidth`) equals the reference width** | Every visual comparison |
 | Real devices (iOS Safari, Android Chrome) and screen readers (NVDA, VoiceOver) | D6 (VoiceOver needs Apple hardware) |
 | Hosting-dependent privacy statements (⚑), CSP as headers, domain, deployment | Deferred (D7) |
+| npm audit 2026-12-10: 4 moderate (`css-what` ≤ 8.0.0 via `css-select` → `svgo` → `astro` 7.4.14; GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). Build-time SVG optimisation only; the site inlines SVGs with `?raw`, so svgo never processes them, and nothing ships to the browser. The only offered fix is `npm audit fix --force` → astro 5.15.9 (breaking, not applied per instruction). Re-check for an upstream astro/svgo release before D6 | D6 / next dependency review |
 | D1-03 error-border rendering (1 px border + 0.5 px inset instead of a 1.5 px border) | D6 visual pass; real devices |
 | D1-04 Email-input hover token `border/strong` does not exist | Decision needed (§8.3) |
 | D1-12 Firefox launch/context timeouts under parallel load (tests pass serially) | D6 test infrastructure |
