@@ -1,0 +1,22 @@
+---
+/** Tag (COMPONENT_SPECIFICATION §4.2). Figma `17:247`: Subtle (Mist) / Outline (Raised + hairline). Billing model, metadata. */
+interface Props {
+  variant?: 'subtle' | 'outline';
+}
+const { variant = 'subtle' } = Astro.props;
+---
+<span class:list={['fd-pv-tag', 'fd-p-label', `fd-pv-tag--${variant}`]}><slot /></span>
+
+<style is:global>
+  .fd-pv-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fd-space-4);
+    padding: 3px var(--fd-space-8);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-surface);
+    color: var(--fd-color-text-secondary);
+    white-space: nowrap;
+  }
+  .fd-pv-tag--outline { border: 1px solid var(--fd-color-border-subtle); background-color: var(--fd-color-bg-raised); }
+</style>

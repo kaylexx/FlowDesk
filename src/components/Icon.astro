@@ -1,0 +1,52 @@
+---
+/**
+ * Icon (DEVELOPER_HANDOFF §7; ASSET_SPECIFICATION §7.3–7.4).
+ * Inlines an approved master from assets/icons/ (24-unit viewBox, stroke="currentColor").
+ * Every icon is decorative: meaning is always also in adjacent text (ASSET §7.4).
+ *
+ * Stroke rule (AS-07, TK-06): 1.5 px at ≤ 16 px, 1.75 px above 16 px (24 px masters), via
+ * `vector-effect: non-scaling-stroke`. `stroke="exception"` is the 1.75 px weight for the five
+ * product-chrome contexts E1–E5 only. `stroke="scale"` scales the master (S04 32 px icons: 2.33).
+ */
+import type { IconName } from './icon-names';
+
+interface Props {
+  name: IconName;
+  /** Rendered size in CSS px (square). */
+  size?: number;
+  /** auto = the size rule; exception = E1–E5 (1.75 px at 14–16 px); scale = master scaled (S04). */
+  stroke?: 'auto' | 'exception' | 'scale';
+  class?: string;
+}
+
+const { name, size = 24, stroke = 'auto', class: className } = Astro.props;
+
+const masters = import.meta.glob<string>('../../assets/icons/icon-*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const raw = masters[`../../assets/icons/icon-${name}.svg`];
+if (!raw) throw new Error(`Icon: unknown icon "${name}"`);
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+
+const weight =
+  stroke === 'scale' ? 'scale' : stroke === 'exception' || size > 16 ? 'strong' : 'default';
+---
+<svg
+  class:list={['fd-icon', `fd-icon--${weight}`, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  set:html={inner}
+/>
+
+<style is:global>
+  .fd-icon { flex: none; display: block; }
+  .fd-icon [stroke] { vector-effect: non-scaling-stroke; stroke-width: var(--fd-icon-stroke); }
+  .fd-icon--strong [stroke] { stroke-width: var(--fd-icon-stroke-strong); }
+  .fd-icon--scale [stroke] { vector-effect: none; stroke-width: 1.75; }
+</style>

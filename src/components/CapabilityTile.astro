@@ -1,0 +1,50 @@
+---
+/**
+ * Capability tile, S07 (COMPONENT_SPECIFICATION E.5). Figma `14:248`. An <li> in a <ul>; not interactive.
+ * Stacked ≥ 768, Row < 768 (layout="responsive", the default). Surface White or Mist.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  benefit: string;
+  surface?: 'white' | 'mist';
+}
+const { name, benefit, surface = 'white' } = Astro.props;
+---
+<li class:list={['fd-tile', `fd-tile--${surface}`]}>
+  <span class="fd-tile__check"><Icon name="check" size={16} /></span>
+  <div class="fd-tile__text">
+    <h3 class="fd-tile__name">{name}</h3>
+    <p class="fd-tile__benefit">{benefit}</p>
+  </div>
+</li>
+
+<style is:global>
+  /* Row (< 768): check beside the text, padding 16 × 20, gap 16; text gap 4 */
+  .fd-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fd-space-16);
+    padding: var(--fd-space-16) var(--fd-space-20);
+    border-radius: var(--fd-radius-lg);
+    background-color: var(--fd-color-bg-page);
+  }
+  .fd-tile--mist { background-color: var(--fd-color-bg-surface); }
+  .fd-tile__check {
+    display: inline-flex;
+    flex: none;
+    padding: var(--fd-space-2);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-inverse);
+    color: var(--fd-color-text-inverse);
+  }
+  .fd-tile__text { display: flex; flex-direction: column; gap: var(--fd-space-4); min-width: 0; }
+  .fd-tile__name { color: var(--fd-color-text-primary); font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .fd-tile__benefit { color: var(--fd-color-text-secondary); font-size: 15px; line-height: 1.5; }
+  /* Stacked (≥ 768): column, padding 20, gap 12 */
+  @media (min-width: 768px) {
+    .fd-tile { flex-direction: column; gap: var(--fd-space-12); padding: var(--fd-space-20); }
+    .fd-tile__text { display: contents; }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+/**
+ * Section heading group (COMPONENT_SPECIFICATION E.2, CP-03; DESIGN_SYSTEM §15.3). Figma `8:45`.
+ * Eyebrow → (gap 16) → heading → (gap 20) → description. Heading level is semantic (A11Y §4),
+ * the style is the role: `section` (56/600 → 34/500 → 26/500) or `display` (S09 closing heading).
+ */
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+  label?: string;
+  heading: string;
+  description?: string;
+  level?: 2 | 3;
+  role?: 'section' | 'display';
+  align?: 'left' | 'center';
+  tone?: 'light' | 'dark';
+  /** id for aria-labelledby on the section. */
+  id?: string;
+  class?: string;
+}
+const {
+  label,
+  heading,
+  description,
+  level = 2,
+  role = 'section',
+  align = 'left',
+  tone = 'light',
+  id,
+  class: className,
+} = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<div class:list={['fd-heading-group', `fd-heading-group--${align}`, `fd-heading-group--${tone}`, className]}>
+  {label && <SectionLabel tone={tone === 'dark' ? 'dark' : 'accent'}>{label}</SectionLabel>}
+  <div class="fd-heading-group__text">
+    <H class={role === 'display' ? 'fd-display' : 'fd-section'} id={id} tabindex={id ? '-1' : undefined}>{heading}</H>
+    {description && <p class="fd-body fd-heading-group__description">{description}</p>}
+  </div>
+</div>
+
+<style is:global>
+  .fd-heading-group { display: flex; flex-direction: column; gap: var(--fd-space-16); max-width: var(--fd-measure-heading); }
+  .fd-heading-group--center { align-items: center; margin-inline: auto; text-align: center; }
+  .fd-heading-group__text { display: flex; flex-direction: column; gap: var(--fd-space-20); }
+  .fd-heading-group--light .fd-heading-group__text > :first-child { color: var(--fd-color-text-primary); }
+  .fd-heading-group--dark .fd-heading-group__text > :first-child { color: var(--fd-color-text-inverse); }
+  .fd-heading-group__description { color: var(--fd-color-text-secondary); }
+  .fd-heading-group--dark .fd-heading-group__description { color: var(--fd-color-text-inverse-muted); }
+</style>

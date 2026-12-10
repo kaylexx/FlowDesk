@@ -1,0 +1,50 @@
+---
+/**
+ * Mobile nav trigger / close (COMPONENT_SPECIFICATION B.4; INT-NAV-04/05). Figma `7:105`.
+ * One <button>: closed = menu icon + "Open menu"; open = × + "Close menu". Behaviour is D5.
+ * Hidden until the menu module is ready (header[data-menu-ready]); without JS the list shows instead.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  expanded?: boolean;
+  sim?: 'hover' | 'focus';
+}
+const { expanded = false, sim } = Astro.props;
+---
+<button
+  type="button"
+  class="fd-menu-trigger"
+  aria-controls="site-menu"
+  aria-expanded={expanded ? 'true' : 'false'}
+  aria-label={expanded ? 'Close menu' : 'Open menu'}
+  data-sim={sim}
+>
+  <Icon name="menu" size={24} class="fd-menu-trigger__open" />
+  <Icon name="close" size={24} class="fd-menu-trigger__close" />
+</button>
+
+<style is:global>
+  .fd-menu-trigger {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--fd-size-control-lg);
+    height: var(--fd-size-control-lg);
+    padding: var(--fd-space-12);
+    border: 0;
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-surface);
+    color: var(--fd-color-text-primary);
+    transition: background-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  .fd-menu-trigger > .fd-icon {
+    grid-area: 1 / 1;
+    transition: opacity var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  .fd-menu-trigger[aria-expanded="false"] .fd-menu-trigger__close,
+  .fd-menu-trigger[aria-expanded="true"] .fd-menu-trigger__open { opacity: 0; }
+  @media (hover: hover) { .fd-menu-trigger:hover { background-color: var(--fd-color-bg-surface-alt); } }
+  .fd-menu-trigger[data-sim~="hover"] { background-color: var(--fd-color-bg-surface-alt); }
+  @media (forced-colors: active) { .fd-menu-trigger { border: 1px solid ButtonText; } }
+</style>

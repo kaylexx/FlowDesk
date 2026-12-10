@@ -1,0 +1,22 @@
+---
+/** Development-only specimen wrapper: a stage plus a caption; marks simulated states. */
+interface Props {
+  label: string;
+  sim?: string;
+  surface?: 'none' | 'page' | 'dark' | 'mist';
+  wide?: boolean;
+  width?: string;
+}
+const { label, sim, surface = 'page', wide = false, width } = Astro.props;
+---
+<figure
+  class:list={[
+    'dv-spec',
+    { 'dv-spec--pad': surface === 'page', 'dv-spec--dark': surface === 'dark', 'dv-spec--mist': surface === 'mist', 'dv-spec--wide': wide },
+  ]}
+>
+  <div class:list={['dv-spec__stage', { 'fd-on-dark': surface === 'dark' }]}>
+    {width ? <div class:list={['dv-spec__fixed', width]}><slot /></div> : <slot />}
+  </div>
+  <figcaption class="dv-spec__label">{label}{sim && <span class="dv-sim">Simulated: {sim}</span>}</figcaption>
+</figure>

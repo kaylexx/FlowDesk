@@ -72,6 +72,11 @@ p { text-wrap: pretty; }
 .fd-eyebrow { font-weight: 600; font-size: 14px; line-height: 1.4; letter-spacing: 0.01em; }
 .fd-caption { font-size: 13px; line-height: 1.45; }
 .fd-tabular { font-variant-numeric: tabular-nums; }
+/* Label roles (DESIGN_SYSTEM §15.3; Figma text styles verified 2026-12-09) */
+.fd-label-button { font-weight: 600; font-size: 16px; line-height: 1.5; }
+.fd-label-form { font-weight: 500; font-size: 14px; line-height: 1.4; }
+.fd-label-nav { font-weight: 500; font-size: 15px; line-height: 1.5; }
+.fd-label-badge { font-weight: 500; font-size: 13px; line-height: 1.4; }
 
 /* ---- Layout (RESPONSIVE §21-2): exact fluid margin 1024–1439, 1200 cap from 1440 ---- */
 .fd-container { width: calc(100% - 2 * var(--fd-margin)); margin-inline: auto; }
@@ -92,6 +97,13 @@ p { text-wrap: pretty; }
 @media (forced-colors: active) {
   :focus-visible { outline: 2px solid CanvasText; outline-offset: 2px; box-shadow: none; } /* AT-09 */
 }
+/*
+ * Showcase simulation hook (D1). `data-sim` exists only in the development component review
+ * (/_dev/components) to draw a state statically (focus, hover, pressed). Production markup never
+ * carries it (tests/unit/d1-components.test.ts checks dist/). Component CSS maps hover/pressed.
+ */
+[data-sim~="focus"] { box-shadow: var(--fd-focus-ring); }
+.fd-on-dark [data-sim~="focus"] { box-shadow: var(--fd-focus-ring-on-dark); }
 /* Programmatic focus targets (anchor headings, main) show no ring unless keyboard-visible */
 [tabindex="-1"]:focus:not(:focus-visible) { box-shadow: none; }
 
@@ -105,16 +117,23 @@ p { text-wrap: pretty; }
   white-space: nowrap;
 }
 
-/* Skip link (COMP §B; AX-02): hidden at rest, shown on focus above the header */
+/* Skip link (COMP B.1; AX-02; INT-NAV-09): clip-hidden at rest, a 48 px Ink pill above the header on focus */
 .fd-skip-link {
-  position: absolute;
+  position: fixed;
   top: 12px;
-  left: var(--fd-margin);
+  left: var(--fd-layout-page-margin);
   z-index: var(--fd-z-skip);
-  padding: 12px 16px;
-  border-radius: var(--fd-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--fd-size-control-lg);
+  padding: var(--fd-space-12) var(--fd-space-20);
+  border-radius: var(--fd-radius-full);
   background: var(--fd-color-bg-inverse);
   color: var(--fd-color-text-inverse);
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
+  white-space: nowrap;
 }
+main:focus { outline: none; box-shadow: none; } /* COMP B.1-18: the skip target is not interactive */

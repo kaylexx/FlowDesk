@@ -1,0 +1,28 @@
+---
+/** Product input, illustration only (Figma `17:297`): a <span> with a search icon and placeholder text. */
+import Icon from '../../Icon.astro';
+
+interface Props {
+  placeholder: string;
+  /** Drawn focus look (a picture of a state, not a real focus). */
+  focus?: boolean;
+}
+const { placeholder, focus = false } = Astro.props;
+---
+<span class:list={['fd-pv-input', 'fd-p-body', { 'fd-pv-input--focus': focus }]}><Icon name="search" size={16} />{placeholder}</span>
+
+<style is:global>
+  .fd-pv-input {
+    display: flex;
+    align-items: center;
+    gap: var(--fd-space-8);
+    height: var(--fd-size-control-md);
+    padding: 0 var(--fd-space-12);
+    border: 1px solid var(--fd-color-border-field);
+    border-radius: var(--fd-radius-sm);
+    background-color: var(--fd-color-bg-raised);
+    color: var(--fd-color-text-muted);
+    white-space: nowrap;
+  }
+  .fd-pv-input--focus { border: 1.5px solid var(--fd-color-border-focus); }
+</style>

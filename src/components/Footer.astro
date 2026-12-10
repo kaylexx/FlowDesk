@@ -1,0 +1,93 @@
+---
+/**
+ * Footer, S10 (WEBSITE_COPY S10; DEVELOPER_HANDOFF §7). Figma desktop `50:1601`, tablet/mobile in `59:2082` / `64:2072`.
+ * No contact, social links, legal entity or © line (D-07).
+ * Desktop: brand block (384) + three 180 px columns. Tablet: brand above three columns. Mobile: Product |
+ * (Early access + Legal) in two columns.
+ */
+import Logo from './Logo.astro';
+import FooterLink from './FooterLink.astro';
+import { MAIN_NAV, anchorHref, type PageKind } from './nav-items';
+
+interface Props {
+  page?: PageKind;
+  /** The privacy page marks its own footer link as current. */
+  currentPrivacy?: boolean;
+}
+const { page = 'home', currentPrivacy = false } = Astro.props;
+---
+<footer class="fd-footer">
+  <div class="fd-footer__top">
+    <div class="fd-footer__brand">
+      <Logo href={page === 'home' ? '#top' : '/'} />
+      <p class="fd-footer__line">A connected workspace for freelance client work, from first enquiry to final invoice.</p>
+    </div>
+    <nav class="fd-footer__nav" aria-label="Footer">
+      <div class="fd-footer__col">
+        <h2 class="fd-footer__heading" id="footer-product">Product</h2>
+        <ul class="fd-footer__links" role="list" aria-labelledby="footer-product">
+          {MAIN_NAV.map((item) => <li><FooterLink href={anchorHref(item.id, page)}>{item.label}</FooterLink></li>)}
+        </ul>
+      </div>
+      <div class="fd-footer__group">
+        <div class="fd-footer__col">
+          <h2 class="fd-footer__heading" id="footer-early">Early access</h2>
+          <ul class="fd-footer__links" role="list" aria-labelledby="footer-early">
+            <li><FooterLink href={anchorHref('waitlist', page)}>Join the waitlist</FooterLink></li>
+          </ul>
+        </div>
+        <div class="fd-footer__col">
+          <h2 class="fd-footer__heading" id="footer-legal">Legal</h2>
+          <ul class="fd-footer__links" role="list" aria-labelledby="footer-legal">
+            <li><FooterLink href="/privacy" current={currentPrivacy}>Privacy notice</FooterLink></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="fd-footer__bottom">
+    <p class="fd-footer__disclosure">FlowDesk is a fictional product design concept. Product screens are illustrative and use fictional data.</p>
+  </div>
+</footer>
+
+<style is:global>
+  /* Mobile (< 768): padding 56/20/32, gap 32 */
+  .fd-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fd-space-32);
+    padding: var(--fd-space-56) var(--fd-layout-page-margin) var(--fd-space-32);
+    background-color: var(--fd-color-bg-page);
+  }
+  .fd-footer__top { display: flex; flex-direction: column; gap: var(--fd-space-32); }
+  .fd-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-16); max-width: 384px; }
+  .fd-footer__line { color: var(--fd-color-text-secondary); font-size: 15px; line-height: 1.5; }
+  .fd-footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fd-space-16); }
+  .fd-footer__group { display: flex; flex-direction: column; gap: var(--fd-space-24); }
+  .fd-footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-4); }
+  .fd-footer__heading { padding-inline-start: var(--fd-space-2); color: var(--fd-color-text-primary); font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .fd-footer__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-space-4); margin: 0; padding: 0; list-style: none; }
+  .fd-footer__bottom { display: flex; flex-direction: column; gap: var(--fd-space-20); }
+  .fd-footer__bottom::before { content: ''; height: 1px; background-color: var(--fd-color-border-subtle); }
+  .fd-footer__disclosure { color: var(--fd-color-text-muted); font-size: 13px; line-height: 1.45; }
+
+  /* Tablet (768–1023): padding 72/32/40, gap 40; brand above three 221 px columns (gap 20) */
+  @media (min-width: 768px) {
+    .fd-footer { gap: var(--fd-space-40); padding: var(--fd-space-72) var(--fd-layout-page-margin) var(--fd-space-40); }
+    .fd-footer__top { gap: var(--fd-space-40); }
+    .fd-footer__nav { display: flex; gap: var(--fd-space-20); }
+    .fd-footer__nav > .fd-footer__col { flex: 1 1 0; }
+    .fd-footer__group { display: contents; }
+    .fd-footer__group > .fd-footer__col { flex: 1 1 0; }
+  }
+  /* Desktop (≥ 1024): padding 96/margin/48, gap 48; top row space-between; 3 × 180 columns, gap 24 */
+  @media (min-width: 1024px) {
+    .fd-footer { gap: var(--fd-space-48); padding: var(--fd-space-96) var(--fd-layout-page-margin) var(--fd-space-48); }
+    .fd-footer__top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: var(--fd-space-24); }
+    .fd-footer__brand { flex: 0 1 384px; }
+    /* Explicit Figma width: Firefox and WebKit size a flex item with display:contents children too narrow */
+    .fd-footer__nav { flex: 0 0 588px; gap: var(--fd-space-24); }
+    .fd-footer__nav > .fd-footer__col, .fd-footer__group > .fd-footer__col { flex: 0 0 180px; gap: var(--fd-space-12); }
+    .fd-footer__bottom { gap: var(--fd-space-24); }
+  }
+</style>

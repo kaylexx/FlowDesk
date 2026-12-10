@@ -1,0 +1,36 @@
+---
+/** Billable toggle, illustration only (Figma `17:309`). The row text also states billable / non-billable. */
+import Icon from '../../Icon.astro';
+
+interface Props {
+  on?: boolean;
+}
+const { on = true } = Astro.props;
+---
+<span class:list={['fd-pv-toggle', { 'fd-pv-toggle--on': on }]}>
+  <span class="fd-pv-toggle__knob">{on && <Icon name="check" size={10} />}</span>
+</span>
+
+<style is:global>
+  .fd-pv-toggle {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 32px;
+    height: 18px;
+    padding: var(--fd-space-2);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-interactive-toggle-off);
+    box-shadow: inset 0 0 0 1px var(--fd-color-border-field); /* Figma inside stroke: no layout change */
+  }
+  .fd-pv-toggle--on { justify-content: flex-end; background-color: var(--fd-color-interactive-secondary); box-shadow: none; }
+  .fd-pv-toggle__knob {
+    display: inline-grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-raised);
+    color: var(--fd-color-text-primary);
+  }
+</style>

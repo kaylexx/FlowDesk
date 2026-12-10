@@ -1,0 +1,98 @@
+---
+/**
+ * FAQ item, S08 (COMPONENT_SPECIFICATION §3.E.4; INT-FAQ-01). Figma `14:230`.
+ * mode="static" (served HTML, no JS): <h3> + answer, always expanded; no dead button.
+ * mode="enhanced": the markup the D5 FAQ module produces: <h3><button aria-expanded aria-controls>
+ * + region (role="region" only on open items, ≤ 6 rule, §3.E.4); `expanded` false → answer `hidden`. Icons: plus (closed) / × (open), aria-hidden.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  question: string;
+  mode?: 'static' | 'enhanced';
+  expanded?: boolean;
+  sim?: 'hover' | 'focus';
+}
+const { id, question, mode = 'static', expanded = true, sim } = Astro.props;
+const open = mode === 'static' ? true : expanded;
+const qId = `${id}-q`;
+const aId = `${id}-a`;
+---
+<div class="fd-faq" data-open={open ? '' : undefined} data-sim={sim === 'hover' ? 'hover' : undefined}>
+  <h3 class="fd-faq__heading">
+    {
+      mode === 'enhanced' ? (
+        <button
+          type="button"
+          class="fd-faq__q"
+          id={qId}
+          aria-expanded={open ? 'true' : 'false'}
+          aria-controls={aId}
+          data-sim={sim === 'focus' ? 'focus' : undefined}
+        >
+          <span class="fd-faq__text">{question}</span>
+          <span class="fd-faq__icons">
+            <Icon name="plus" size={24} class="fd-faq__icon fd-faq__icon--plus" />
+            <Icon name="close" size={24} class="fd-faq__icon fd-faq__icon--close" />
+          </span>
+        </button>
+      ) : (
+        <span class="fd-faq__q" id={qId}>
+          <span class="fd-faq__text">{question}</span>
+        </span>
+      )
+    }
+  </h3>
+  <div
+    class="fd-faq__a"
+    id={aId}
+    role={mode === 'enhanced' && open ? 'region' : undefined}
+    aria-labelledby={mode === 'enhanced' && open ? qId : undefined}
+    hidden={!open}
+  >
+    <p><slot /></p>
+  </div>
+</div>
+
+<style is:global>
+  .fd-faq {
+    display: flex;
+    flex-direction: column;
+    padding: var(--fd-space-6);
+    border-radius: var(--fd-radius-xl);
+    background-color: var(--fd-color-bg-surface);
+    transition: background-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  @media (hover: hover) { .fd-faq:has(button.fd-faq__q:hover) { background-color: var(--fd-color-bg-surface-alt); } }
+  .fd-faq[data-sim~="hover"] { background-color: var(--fd-color-bg-surface-alt); }
+  .fd-faq__q {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fd-space-16);
+    width: 100%;
+    padding: var(--fd-space-12) var(--fd-space-16);
+    border: 0;
+    border-radius: var(--fd-radius-lg-inset);
+    background: none;
+    color: var(--fd-color-text-primary);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: start;
+  }
+  .fd-faq__text { flex: 1 1 auto; min-width: 0; }
+  .fd-faq__icons { display: grid; flex: none; }
+  .fd-faq__icon { grid-area: 1 / 1; transition: opacity var(--fd-motion-duration-base) var(--fd-motion-ease-out); }
+  .fd-faq__q[aria-expanded="false"] .fd-faq__icon--close,
+  .fd-faq__q[aria-expanded="true"] .fd-faq__icon--plus { opacity: 0; }
+  .fd-faq__a {
+    padding: var(--fd-space-16);
+    border-radius: var(--fd-radius-lg-inset);
+    background-color: var(--fd-color-bg-page);
+    color: var(--fd-color-text-secondary);
+    font-size: var(--fd-type-body-size);
+    line-height: 1.55;
+  }
+  .fd-faq__a > p { max-width: var(--fd-measure-answer); }
+</style>

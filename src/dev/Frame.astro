@@ -1,0 +1,82 @@
+---
+/**
+ * Development-only frame pages for viewport-dependent components (D1 showcase).
+ * Each is loaded in an iframe of an exact CSS width by ComponentReview.astro, so the components'
+ * media queries respond to the real layout viewport (no forced-layout CSS in the components).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WaitlistForm, { type FormSimState } from '../components/WaitlistForm.astro';
+import CapabilityTile from '../components/CapabilityTile.astro';
+import FaqItem from '../components/FaqItem.astro';
+import { TILES, FAQ_1 } from './copy';
+import './showcase.css';
+
+export function getStaticPaths() {
+  return [
+    'header-top',
+    'header-scrolled',
+    'header-current',
+    'header-menu-ready',
+    'header-menu-open',
+    'header-other',
+    'footer-home',
+    'footer-other',
+    'form-light',
+    'form-dark',
+    'tiles',
+    'faq',
+  ].map((name) => ({ params: { name } }));
+}
+
+const { name } = Astro.params;
+const STATES: FormSimState[] = [
+  'default', 'focus', 'populated', 'error-empty', 'error-invalid', 'submitting', 'success', 'submit-error',
+];
+
+---
+<BaseLayout title={`D1 frame · ${name} (development only)`}>
+  {name?.startsWith('header') && (
+    <Fragment slot="header">
+      <Header
+        page={name === 'header-other' ? 'other' : 'home'}
+        scrolled={name === 'header-scrolled' || name === 'header-current'}
+        menuReady={name === 'header-menu-ready' || name === 'header-current'}
+        menuOpen={name === 'header-menu-open'}
+        current={name === 'header-current' || name === 'header-menu-open' ? 'features' : undefined}
+      />
+    </Fragment>
+  )}
+  {name?.startsWith('header') && <div class="dv-frame-pad"><p class="fd-supporting">Page content below the header (frame: {name}).</p></div>}
+  {name?.startsWith('footer') && <Fragment slot="footer"><Footer page={name === 'footer-other' ? 'other' : 'home'} /></Fragment>}
+  {
+    (name === 'form-light' || name === 'form-dark') && (
+      <div class:list={['dv-frame-body', { 'dv-frame-ink': name === 'form-dark' }]}>
+        {STATES.map((s) => (
+          <div class="dv-spec">
+            <WaitlistForm idPrefix={`f-${s}`} surface={name === 'form-dark' ? 'dark' : 'light'} sim={s} successLevel={name === 'form-dark' ? 3 : 2} />
+            <p class:list={['dv-spec__label', { 'fd-on-dark': name === 'form-dark' }]}><span class="dv-sim">Simulated: {s}</span></p>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    name === 'tiles' && (
+      <div class="dv-frame-body">
+        <ul class="dv-tiles" role="list">
+          {TILES.map(([n, b], i) => <CapabilityTile name={n} benefit={b} surface={i % 2 ? 'mist' : 'white'} />)}
+        </ul>
+      </div>
+    )
+  }
+  {
+    name === 'faq' && (
+      <div class="dv-frame-body">
+        <FaqItem id="ff-1" question={FAQ_1.question}>{FAQ_1.answer}</FaqItem>
+        <FaqItem id="ff-2" question={FAQ_1.question} mode="enhanced" expanded={false}>{FAQ_1.answer}</FaqItem>
+      </div>
+    )
+  }
+</BaseLayout>

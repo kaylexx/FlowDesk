@@ -1,0 +1,12 @@
+---
+/**
+ * Skip link (COMPONENT_SPECIFICATION B.1; ACCESSIBILITY §7; INT-NAV-09). Figma `90:898`.
+ * First focusable element; clip-hidden at rest (not display:none), visible on focus. Styles: base.css.
+ */
+interface Props {
+  /** Showcase only: render the focused presentation statically. */
+  sim?: 'focus';
+}
+const { sim } = Astro.props;
+---
+<a class:list={['fd-skip-link', { 'fd-visually-hidden': !sim }]} href="#main" data-sim={sim}>Skip to content</a>

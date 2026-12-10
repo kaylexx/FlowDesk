@@ -1,0 +1,316 @@
+---
+/**
+ * D1 component review: DEVELOPMENT ONLY (IMPLEMENTATION_PLAN D1 deliverable).
+ * Injected by astro.config.mjs only under `astro dev` or a showcase build (FD_SHOWCASE=1 → .showcase/).
+ * Organised like the Figma review board `92:439` (Phase 9.3). Every specimen is the real component;
+ * states that need a pointer or a script are drawn statically with `data-sim` / `sim` props and are
+ * labelled "Simulated". Viewport-dependent components are shown in iframes of exact CSS widths.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Specimen from './Specimen.astro';
+import DevFrame from './DevFrame.astro';
+import Logo from '../components/Logo.astro';
+import Badge from '../components/Badge.astro';
+import SkipLink from '../components/SkipLink.astro';
+import NavList from '../components/NavList.astro';
+import MenuTrigger from '../components/MenuTrigger.astro';
+import Button from '../components/Button.astro';
+import TextLink from '../components/TextLink.astro';
+import FooterLink from '../components/FooterLink.astro';
+import WaitlistForm, { type FormSimState } from '../components/WaitlistForm.astro';
+import FaqItem from '../components/FaqItem.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import HeadingGroup from '../components/HeadingGroup.astro';
+import WorkflowStep from '../components/WorkflowStep.astro';
+import CapabilityTile from '../components/CapabilityTile.astro';
+import Decor from '../components/Decor.astro';
+import Icon from '../components/Icon.astro';
+import { ICON_NAMES } from '../components/icon-names';
+import PvFrame from '../components/pv/ui/PvFrame.astro';
+import PvPanel from '../components/pv/ui/PvPanel.astro';
+import PvChip from '../components/pv/ui/PvChip.astro';
+import PvTag from '../components/pv/ui/PvTag.astro';
+import PvAvatar from '../components/pv/ui/PvAvatar.astro';
+import PvFauxButton from '../components/pv/ui/PvFauxButton.astro';
+import PvInput from '../components/pv/ui/PvInput.astro';
+import PvToggle from '../components/pv/ui/PvToggle.astro';
+import PvProgress from '../components/pv/ui/PvProgress.astro';
+import PvSidebarItem from '../components/pv/ui/PvSidebarItem.astro';
+import PvTimelineEvent from '../components/pv/ui/PvTimelineEvent.astro';
+import PvAmount from '../components/pv/ui/PvAmount.astro';
+import { TILES, STEP_2, FAQ_1, S05 } from './copy';
+import './showcase.css';
+
+const BTN_STATES = [
+  { label: 'Default' },
+  { label: 'Hover', sim: 'hover' },
+  { label: 'Pressed', sim: 'pressed' },
+  { label: 'Focus', sim: 'focus' },
+] as const;
+const FORM_STATES: FormSimState[] = ['default', 'focus', 'populated', 'error-empty', 'error-invalid', 'submitting', 'success', 'submit-error'];
+const SECTIONS = [
+  ['brand', '1 · Brand'],
+  ['navigation', '2 · Navigation'],
+  ['buttons', '3 · Buttons and links'],
+  ['forms', '4 · Forms and validation'],
+  ['faq', '5 · FAQ accordion'],
+  ['marketing', '6 · Marketing components'],
+  ['footer', '7 · Footer'],
+  ['product', '8 · Product primitives (illustrative)'],
+  ['icons', '9 · Icons'],
+] as const;
+---
+<BaseLayout title="FlowDesk · D1 component review (development only)">
+  <div class="dv">
+    <header class="dv-intro">
+      <span class="dv-banner">Development only · excluded from the production build</span>
+      <h1 class="fd-section">D1 component review</h1>
+      <p class="fd-supporting">
+        Real components in their variants and states, ordered like the Figma review board <code>92:439</code>. Specs:
+        COMPONENT_SPECIFICATION, DESIGN_SYSTEM §15, INTERACTION §12. States a static page cannot produce (hover,
+        pressed, focus, loading, menu open, form outcomes) are drawn with showcase-only attributes and labelled
+        <span class="dv-sim">Simulated</span>. Behaviour (menu, scroll-spy, FAQ toggling, the form state machine) is D5.
+      </p>
+      <nav aria-label="Review sections" class="dv-toc">{SECTIONS.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+    </header>
+
+    <!-- 1 · Brand -->
+    <section class="dv-section" id="brand" aria-labelledby="brand-h">
+      <h2 id="brand-h">1 · Brand</h2>
+      <p class="dv-note">Logo set <code>82:8</code> (outlined SVG, 122 × 29; 44 px hit area as a link, AD-05). Badge <code>14:156</code> hugs its label.</p>
+      <div class="dv-grid">
+        <Specimen label="Logo · On light · link (#top)"><Logo href="#top" /></Specimen>
+        <Specimen label="Logo · On light · link focus" sim="focus"><Logo href="#top" sim="focus" /></Specimen>
+        <Specimen label="Logo · On dark" surface="dark"><Logo tone="dark" /></Specimen>
+        <Specimen label="Badge (hero)"><Badge>Early access · Built for independent freelancers</Badge></Specimen>
+      </div>
+    </section>
+
+    <!-- 2 · Navigation -->
+    <section class="dv-section" id="navigation" aria-labelledby="nav-h">
+      <h2 id="nav-h">2 · Navigation</h2>
+      <p class="dv-note">
+        Nav bar <code>8:421</code>, Nav item <code>7:88</code>, trigger <code>7:105</code>, menu panel <code>56:368</code>, skip link <code>90:898</code>.
+        Header states (Scrolled, menu ready/open, current item) are data attributes set by the D5 nav module; frames marked
+        “Simulated” set them statically. “No JS” frames show the served HTML: below 1024 the trigger is hidden and the links wrap.
+      </p>
+      <h3 class="dv-sub">Nav items</h3>
+      <div class="dv-grid">
+        <Specimen label="Nav items · Default"><nav aria-label="Specimen: default"><NavList /></nav></Specimen>
+        <Specimen label="“Features” Hover · “FAQ” Focus" sim="hover, focus"><nav aria-label="Specimen: hover and focus"><NavList sim={{ features: 'hover', faq: 'focus' }} /></nav></Specimen>
+        <Specimen label="“How it works” Active (aria-current=location)" sim="scroll-spy"><nav aria-label="Specimen: active"><NavList current="how-it-works" /></nav></Specimen>
+      </div>
+      <h3 class="dv-sub">Menu trigger</h3>
+      <!-- Target for the specimens' aria-controls="site-menu" (on real pages it is the Header's panel) -->
+      <div id="site-menu" hidden></div>
+      <div class="dv-grid">
+        <Specimen label="Closed · Default"><MenuTrigger /></Specimen>
+        <Specimen label="Closed · Hover" sim="hover"><MenuTrigger sim="hover" /></Specimen>
+        <Specimen label="Closed · Focus" sim="focus"><MenuTrigger sim="focus" /></Specimen>
+        <Specimen label="Open · Default" sim="open"><MenuTrigger expanded /></Specimen>
+        <Specimen label="Open · Hover" sim="open, hover"><MenuTrigger expanded sim="hover" /></Specimen>
+        <Specimen label="Open · Focus" sim="open, focus"><MenuTrigger expanded sim="focus" /></Specimen>
+      </div>
+      <h3 class="dv-sub">Skip link</h3>
+      <div class="dv-grid">
+        <Specimen label="Skip link · focused presentation (the real one is the first Tab stop on this page)" sim="focus"><SkipLink sim="focus" /></Specimen>
+      </div>
+      <h3 class="dv-sub">Header (responsive frames)</h3>
+      <div class="dv-frames">
+        <DevFrame name="header-top" width={1440} height="dv-h-120" title="Desktop · Top (served HTML)" />
+        <DevFrame name="header-scrolled" width={1440} height="dv-h-120" title="Desktop · Scrolled (simulated)" />
+        <DevFrame name="header-current" width={1440} height="dv-h-120" title="Desktop · Scrolled + current “Features” (simulated)" />
+        <DevFrame name="header-top" width={1024} height="dv-h-120" title="Desktop at 1024 · Top (served HTML)" />
+        <DevFrame name="header-menu-ready" width={768} height="dv-h-120" title="Tablet · Top, menu module ready (simulated)" />
+        <DevFrame name="header-menu-open" width={768} height="dv-h-420" title="Tablet · menu open, current “Features” (simulated)" />
+        <DevFrame name="header-top" width={768} height="dv-h-200" title="Tablet · no JS (served HTML)" />
+        <DevFrame name="header-menu-ready" width={390} height="dv-h-120" title="Mobile · Top, menu module ready (simulated)" />
+        <DevFrame name="header-menu-open" width={390} height="dv-h-460" title="Mobile · menu open, current “Features” (simulated)" />
+        <DevFrame name="header-top" width={390} height="dv-h-200" title="Mobile · no JS (served HTML)" />
+        <DevFrame name="header-other" width={1440} height="dv-h-120" title="Other pages (/privacy, 404): links to /#…" />
+      </div>
+    </section>
+
+    <!-- 3 · Buttons and links -->
+    <section class="dv-section" id="buttons" aria-labelledby="btn-h">
+      <h2 id="btn-h">3 · Buttons and links</h2>
+      <p class="dv-note">Button <code>7:46</code>: Primary (forms only) and Secondary. Pressed = token + 1 px. Loading = “Joining…” + spinner (static under reduced motion). No Disabled, outline or icon-only variant. Text link <code>7:68</code>, footer link <code>14:330</code>.</p>
+      <h3 class="dv-sub">Primary</h3>
+      <div class="dv-grid">
+        {BTN_STATES.map((s) => <Specimen label={`Primary · ${s.label}`} sim={'sim' in s ? s.sim : undefined}><Button sim={'sim' in s ? s.sim : undefined}>Join the waitlist</Button></Specimen>)}
+        <Specimen label="Primary · Loading" sim="loading"><Button sim="loading">Joining…</Button></Specimen>
+      </div>
+      <h3 class="dv-sub">Secondary</h3>
+      <div class="dv-grid">
+        {BTN_STATES.map((s) => <Specimen label={`Secondary · ${s.label}`} sim={'sim' in s ? s.sim : undefined}><Button variant="secondary" href="#waitlist" sim={'sim' in s ? s.sim : undefined}>Join the waitlist</Button></Specimen>)}
+        <Specimen label="Secondary · Focus on dark" sim="focus" surface="dark"><Button variant="secondary" href="#waitlist" sim="focus">Join the waitlist</Button></Specimen>
+        <Specimen label="Secondary · full width (mobile menu)" width="dv-w-350"><Button variant="secondary" href="#waitlist" block>Join the waitlist</Button></Specimen>
+      </div>
+      <h3 class="dv-sub">Text links</h3>
+      <div class="dv-grid">
+        <Specimen label="Inline · On light · Default"><span class="fd-caption"><TextLink href="/privacy">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Inline · On light · Hover" sim="hover"><span class="fd-caption"><TextLink href="/privacy" sim="hover">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Inline · On light · Focus" sim="focus"><span class="fd-caption"><TextLink href="/privacy" sim="focus">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Inline · On dark · Default" surface="dark"><span class="fd-caption"><TextLink href="/privacy" tone="dark">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Inline · On dark · Hover" sim="hover" surface="dark"><span class="fd-caption"><TextLink href="/privacy" tone="dark" sim="hover">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Inline · On dark · Focus" sim="focus" surface="dark"><span class="fd-caption"><TextLink href="/privacy" tone="dark" sim="focus">Privacy notice</TextLink></span></Specimen>
+        <Specimen label="Standalone (S05 “Skip the walkthrough”; size set in D2)"><span class="fd-supporting"><TextLink href="#features" variant="standalone">Skip the walkthrough</TextLink></span></Specimen>
+      </div>
+      <h3 class="dv-sub">Footer links</h3>
+      <div class="dv-grid">
+        <Specimen label="Footer link · Default"><FooterLink href="#how-it-works">How it works</FooterLink></Specimen>
+        <Specimen label="Footer link · Hover" sim="hover"><FooterLink href="#how-it-works" sim="hover">How it works</FooterLink></Specimen>
+        <Specimen label="Footer link · Focus" sim="focus"><FooterLink href="#how-it-works" sim="focus">How it works</FooterLink></Specimen>
+      </div>
+    </section>
+
+    <!-- 4 · Forms -->
+    <section class="dv-section" id="forms" aria-labelledby="form-h">
+      <h2 id="form-h">4 · Forms and validation</h2>
+      <p class="dv-note">
+        Waitlist form <code>8:329</code>: 10 logical states → 8 visuals (Valid = Populated, Retry = Submission error).
+        Served HTML has <strong>no &lt;form&gt;, no <code>name</code>, an <code>aria-disabled</code> button</strong>, three empty live regions and the no-JS notice.
+        Nothing on this page can transmit an address. Inline ≥ 768, Stacked &lt; 768: the specimens below follow this page’s width;
+        the frames show both layouts at exact widths.
+      </p>
+      <div class="dv-grid">
+        <Specimen label="Served HTML (static fail-safe)" width="dv-w-480"><WaitlistForm idPrefix="r-static" /></Specimen>
+        {FORM_STATES.map((s) => <Specimen label={`Light · ${s}`} sim={s} width="dv-w-480"><WaitlistForm idPrefix={`r-l-${s}`} sim={s} /></Specimen>)}
+        {FORM_STATES.map((s) => <Specimen label={`Dark (S09) · ${s}`} sim={s} surface="dark" width="dv-w-480"><WaitlistForm idPrefix={`r-d-${s}`} surface="dark" sim={s} successLevel={3} /></Specimen>)}
+      </div>
+      <h3 class="dv-sub">Layouts at exact viewport widths</h3>
+      <div class="dv-frames">
+        <DevFrame name="form-light" width={390} height="dv-h-2400" title="Stacked · Light" />
+        <DevFrame name="form-dark" width={390} height="dv-h-2400" title="Stacked · Dark" />
+        <DevFrame name="form-light" width={768} height="dv-h-1600" title="Inline · Light" />
+        <DevFrame name="form-dark" width={768} height="dv-h-1600" title="Inline · Dark" />
+      </div>
+    </section>
+
+    <!-- 5 · FAQ -->
+    <section class="dv-section" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">5 · FAQ accordion</h2>
+      <p class="dv-note">FAQ item <code>14:230</code>. Served HTML = heading + answer, always expanded (INT-FAQ-01, no dead buttons). “Enhanced” = the markup the D5 module produces (button + region).</p>
+      <div class="dv-grid">
+        <Specimen label="Served HTML · expanded" width="dv-w-588"><FaqItem id="sv-1" question={FAQ_1.question}>{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Closed · Default" sim="enhanced" width="dv-w-588"><FaqItem id="sv-2" question={FAQ_1.question} mode="enhanced" expanded={false}>{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Closed · Hover" sim="enhanced, hover" width="dv-w-588"><FaqItem id="sv-3" question={FAQ_1.question} mode="enhanced" expanded={false} sim="hover">{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Closed · Focus" sim="enhanced, focus" width="dv-w-588"><FaqItem id="sv-4" question={FAQ_1.question} mode="enhanced" expanded={false} sim="focus">{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Open · Default" sim="enhanced" width="dv-w-588"><FaqItem id="sv-5" question={FAQ_1.question} mode="enhanced">{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Open · Hover" sim="enhanced, hover" width="dv-w-588"><FaqItem id="sv-6" question={FAQ_1.question} mode="enhanced" sim="hover">{FAQ_1.answer}</FaqItem></Specimen>
+        <Specimen label="Open · Focus" sim="enhanced, focus" width="dv-w-588"><FaqItem id="sv-7" question={FAQ_1.question} mode="enhanced" sim="focus">{FAQ_1.answer}</FaqItem></Specimen>
+      </div>
+      <div class="dv-frames">
+        <DevFrame name="faq" width={390} height="dv-h-640" title="FAQ · mobile" />
+      </div>
+    </section>
+
+    <!-- 6 · Marketing -->
+    <section class="dv-section" id="marketing" aria-labelledby="mk-h">
+      <h2 id="mk-h">6 · Marketing components</h2>
+      <p class="dv-note">Section label <code>7:115</code>, heading group <code>8:45</code> (type role switches by breakpoint), workflow step <code>14:210</code>, capability tile <code>14:248</code>, decor (ASSET §8).</p>
+      <div class="dv-grid">
+        <Specimen label="Section label · Accent"><SectionLabel>How it works</SectionLabel></Specimen>
+        <Specimen label="Section label · On dark" surface="dark"><SectionLabel tone="dark">How it works</SectionLabel></Specimen>
+      </div>
+      <div class="dv-grid">
+        <Specimen label="Heading group · Center · Light (h2 role Section)" width="dv-w-720"><HeadingGroup label={S05.label} heading={S05.heading} description={S05.description} align="center" /></Specimen>
+        <Specimen label="Heading group · Center · Dark" surface="dark" width="dv-w-720"><HeadingGroup label={S05.label} heading={S05.heading} description={S05.description} align="center" tone="dark" /></Specimen>
+        <Specimen label="Heading group · Left · Light" width="dv-w-720"><HeadingGroup label={S05.label} heading={S05.heading} description={S05.description} /></Specimen>
+      </div>
+      <h3 class="dv-sub">Workflow step</h3>
+      <div class="dv-grid">
+        <Specimen label="Sequential (served HTML, < 1024 and stacked modes)" width="dv-w-486"><ol class="dv-steps" role="list"><WorkflowStep step={2} title={STEP_2.title} description={STEP_2.description} /></ol></Specimen>
+        <Specimen label="Active (sticky mode, aria-current=step)" sim="sticky mode" width="dv-w-486"><ol class="dv-steps" role="list"><WorkflowStep step={2} title={STEP_2.title} description={STEP_2.description} state="active" /></ol></Specimen>
+        <Specimen label="Inactive (sticky mode)" sim="sticky mode" width="dv-w-486"><ol class="dv-steps" role="list"><WorkflowStep step={2} title={STEP_2.title} description={STEP_2.description} state="inactive" /></ol></Specimen>
+      </div>
+      <h3 class="dv-sub">Capability tiles (Stacked ≥ 768, Row &lt; 768)</h3>
+      <div class="dv-grid">
+        <Specimen label="White · this page’s width" width="dv-w-282"><ul class="dv-list" role="list"><CapabilityTile name={TILES[1][0]} benefit={TILES[1][1]} /></ul></Specimen>
+        <Specimen label="Mist · this page’s width" width="dv-w-282"><ul class="dv-list" role="list"><CapabilityTile name={TILES[1][0]} benefit={TILES[1][1]} surface="mist" /></ul></Specimen>
+      </div>
+      <div class="dv-frames">
+        <DevFrame name="tiles" width={1440} height="dv-h-200" title="Tiles · Stacked" />
+        <DevFrame name="tiles" width={390} height="dv-h-560" title="Tiles · Row" />
+      </div>
+      <h3 class="dv-sub">Decor</h3>
+      <div class="dv-grid">
+        <Specimen label="Glow (size and blur set per section in D2)"><div class="dv-glow-box"><Decor variant="glow" /></div></Specimen>
+        <Specimen label="Thread dot 8 px"><Decor variant="dot" /></Specimen>
+      </div>
+    </section>
+
+    <!-- 7 · Footer -->
+    <section class="dv-section" id="footer" aria-labelledby="ft-h">
+      <h2 id="ft-h">7 · Footer</h2>
+      <p class="dv-note">S10 footer <code>50:1601</code>; touch layouts use 47 px links. No contact, social, legal entity or © line (D-07).</p>
+      <div class="dv-frames">
+        <DevFrame name="footer-home" width={1440} height="dv-h-460" title="Footer · desktop" />
+        <DevFrame name="footer-home" width={768} height="dv-h-640" title="Footer · tablet" />
+        <DevFrame name="footer-home" width={390} height="dv-h-640" title="Footer · mobile" />
+        <DevFrame name="footer-other" width={1440} height="dv-h-460" title="Footer · other pages (/#… links)" />
+      </div>
+    </section>
+
+    <!-- 8 · Product primitives -->
+    <section class="dv-section" id="product" aria-labelledby="pv-h">
+      <h2 id="pv-h">8 · Product primitives (illustrative)</h2>
+      <p class="dv-note">
+        Class F, <code>22:779</code>. Pictures of controls: <code>&lt;span&gt;</code>s inside a <code>role="img"</code> wrapper whose inner tree is
+        <code>aria-hidden</code> and <code>inert</code> (no focus stops, no pointer, no hover). Fixed px type; 12 px minimum; tabular figures.
+        PV assembly is D3. Sample values are the fictional ones on the Figma components.
+      </p>
+      <div class="dv-grid">
+        <Specimen label="Status chips · Success / Warning / Error / Neutral / Info">
+          <PvFrame alt="Illustrative component sample: status chips Paid, Partially paid, Overdue, Draft, Not yet billed."><span class="dv-row"><PvChip tone="success">Paid</PvChip><PvChip tone="warning">Partially paid</PvChip><PvChip tone="error">Overdue</PvChip><PvChip tone="neutral">Draft</PvChip><PvChip tone="info">Not yet billed</PvChip></span></PvFrame>
+        </Specimen>
+        <Specimen label="Tags · Subtle / Outline">
+          <PvFrame alt="Illustrative component sample: version tags."><span class="dv-row"><PvTag>v2</PvTag><PvTag variant="outline">v2</PvTag></span></PvFrame>
+        </Specimen>
+        <Specimen label="Avatars · Sm / Md / Lg">
+          <PvFrame alt="Illustrative component sample: avatars."><span class="dv-row"><PvAvatar initials="JA" size="sm" /><PvAvatar initials="JA" /><PvAvatar initials="JA" size="lg" /></span></PvFrame>
+        </Specimen>
+        <Specimen label="Billable toggle · On / Off">
+          <PvFrame alt="Illustrative component sample: billable toggles, on and off."><span class="dv-row"><PvToggle /><PvToggle on={false} /></span></PvFrame>
+        </Specimen>
+        <Specimen label="Product buttons · Primary / Secondary / Ghost × Sm / Md (+ plus icon, E2)">
+          <PvFrame alt="Illustrative component sample: product buttons."><span class="dv-row"><PvFauxButton>Record payment</PvFauxButton><PvFauxButton size="md">Record payment</PvFauxButton><PvFauxButton variant="secondary">Record payment</PvFauxButton><PvFauxButton variant="secondary" size="md">Record payment</PvFauxButton><PvFauxButton variant="ghost">Record payment</PvFauxButton><PvFauxButton variant="ghost" size="md">Record payment</PvFauxButton><PvFauxButton icon="plus">New</PvFauxButton></span></PvFrame>
+        </Specimen>
+        <Specimen label="Product input · Default / drawn Focus" width="dv-w-240">
+          <PvFrame alt="Illustrative component sample: search fields."><span class="dv-col"><PvInput placeholder="Search clients" /><PvInput placeholder="Search clients" focus /></span></PvFrame>
+        </Specimen>
+        <Specimen label="Progress bar · 25 / 50 / 75 / 100" width="dv-w-240">
+          <PvFrame alt="Illustrative component sample: progress bars."><span class="dv-col"><PvProgress value={25} /><PvProgress value={50} /><PvProgress value={75} /><PvProgress value={100} /></span></PvFrame>
+        </Specimen>
+        <Specimen label="Sidebar item · Default / Active" width="dv-w-196">
+          <PvFrame alt="Illustrative component sample: sidebar items."><span class="dv-col"><PvSidebarItem icon="dashboard">Dashboard</PvSidebarItem><PvSidebarItem icon="dashboard" active>Dashboard</PvSidebarItem></span></PvFrame>
+        </Specimen>
+        <Specimen label="Timeline event · Muted / Default / Success" width="dv-w-360">
+          <PvFrame alt="Illustrative component sample: proposal timeline.">
+            <PvTimelineEvent tone="muted" title="v1 shared" meta="Feb 27" />
+            <PvTimelineEvent title="v2 shared · Timeline updated" meta="Mar 1" />
+            <PvTimelineEvent tone="success" title="Accepted (v2)" meta="Mar 3, 10:42 AM · Priya Nair" connector={false}><Icon slot="icon" name="check" size={14} /></PvTimelineEvent>
+          </PvFrame>
+        </Specimen>
+        <Specimen label="Financial figures · Large / Medium / Strong / Value (tabular)">
+          <PvFrame alt="Illustrative component sample: amounts."><span class="dv-col"><PvAmount role="large">$6,450.00</PvAmount><PvAmount role="medium">$1,200.00</PvAmount><PvAmount role="strong">$3,500.00</PvAmount><PvAmount>$2,880.00</PvAmount></span></PvFrame>
+        </Specimen>
+        <Specimen label="Panel (raised frame) on a Mist stage" surface="mist">
+          <PvFrame alt="Illustrative component sample: a product panel."><PvPanel><span class="dv-col dv-frame-pad"><PvChip tone="error">Overdue</PvChip><PvAmount role="medium">$1,750.00</PvAmount></span></PvPanel></PvFrame>
+        </Specimen>
+      </div>
+    </section>
+
+    <!-- 9 · Icons -->
+    <section class="dv-section" id="icons" aria-labelledby="ic-h">
+      <h2 id="ic-h">9 · Icons</h2>
+      <p class="dv-note">The 23 approved masters (ASSET §3.2), inlined, <code>aria-hidden</code>. 16 px at 1.5 px stroke, 24 px at 1.75 px; E1–E5 use 1.75 px at 14–16 px; S04 32 px scales the master (2.33).</p>
+      <div class="dv-icons">
+        {ICON_NAMES.map((n) => (
+          <div class="dv-icon"><span class="dv-icon__pair"><Icon name={n} size={16} /><Icon name={n} size={24} /></span>{n}</div>
+        ))}
+        <div class="dv-icon"><span class="dv-icon__pair"><Icon name="plus" size={16} stroke="exception" /><Icon name="link" size={32} stroke="scale" /></span>E2 16 · scale 32</div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -275,7 +275,8 @@ Nothing in this tree exists yet. Directories are created only when their first r
 |---|---|---|---|
 | 9.9 Pre-development QA | **Approved** | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
 | D0 Foundation | **Approved** | 2026-12-09 | §7; commit `4d84c50`; dependency correction §7.1, commit `11fc1ac` |
-| D1 – D6 | Not started | — | — |
+| D1 Shared components | **Complete, awaiting approval** | 2026-12-10 | §8; dev-only review at `/_dev/components`; evidence `exports/d1/` |
+| D2 – D6 | Not started | — | — |
 | D7 | Deferred | — | Hosting not authorised |
 
 ## 7. D0 record (2026-12-09)
@@ -361,10 +362,78 @@ D0-01, D0-02 and D0-03 are **resolved**. New note D0-11: the Vite 8 CSS minifier
 | D0-09 Windows classic scrollbar: **visual comparisons must set the viewport so the layout width (`documentElement.clientWidth`) equals the reference width** | Every visual comparison |
 | Real devices (iOS Safari, Android Chrome) and screen readers (NVDA, VoiceOver) | D6 (VoiceOver needs Apple hardware) |
 | Hosting-dependent privacy statements (⚑), CSP as headers, domain, deployment | Deferred (D7) |
+| D1-03 error-border rendering (1 px border + 0.5 px inset instead of a 1.5 px border) | D6 visual pass; real devices |
+| D1-04 Email-input hover token `border/strong` does not exist | Decision needed (§8.3) |
+| D1-12 Firefox launch/context timeouts under parallel load (tests pass serially) | D6 test infrastructure |
 
-## 8. Change log
+## 8. D1 record (2026-12-10)
+
+**Scope delivered:** the reusable components of DEVELOPER_HANDOFF §7 and the shared product-visual primitives, static, with a development-only review page. No homepage section, PV assembly, supporting page or behaviour module (menu, scroll-spy, FAQ toggle, form state machine) was built: those are D2–D5.
+
+### 8.1 Components (`src/components/`)
+
+| Component | Figma | Variants and states (real or static presentation) |
+|---|---|---|
+| `SkipLink` | `90:898` | Clip-hidden at rest; fixed pill 12 × 20, 48 high, above the header on focus (corrected from D0) |
+| `Logo` | `82:8` | On light / On dark; link (`#top` "FlowDesk, back to top" or `/` "FlowDesk home") with 44 px hit area; static mark |
+| `Icon` | `6:*` | 23 masters inlined from `assets/icons/` (`?raw`); `aria-hidden`; stroke 1.5 ≤ 16, 1.75 > 16, `exception` (E1–E5), `scale` (S04) |
+| `Button` | `7:46` | Primary / Secondary × Default, Hover, Pressed, Focus, Loading (`data-loading` + `aria-disabled`); `<a>` or `<button type="button">`; arrow; block |
+| `TextLink` | `7:68` | Inline (underlined, AX-10) / Standalone × On light / On dark × Default, Hover, Focus; `aria-current="page"` |
+| `NavList` (+ nav item) | `7:88` | One list for bar and panel (AD-01); Default, Hover, Active (`aria-current="location"` + Ink bar), Focus |
+| `MenuTrigger` | `7:105` | Closed / Open × Default, Hover, Focus; one button, `aria-expanded`, `aria-controls="site-menu"` |
+| `Header` (bar + menu panel + scrim) | `8:421`, `56:368` | Desktop / Tablet / Mobile × Top / Scrolled; menu ready / open; current item; no-JS fallback; AD-02 non-sticky < 480 h; `page: home | other` |
+| `FooterLink`, `Footer` | `14:330`, `50:1601` | 27 / 47 px links; desktop, tablet, mobile; `page: home | other`; privacy link current |
+| `Badge`, `SectionLabel`, `HeadingGroup` | `14:156`, `7:115`, `8:45` | Accent / On dark; Center / Left × Light / Dark; heading level ≠ style; Section / Display roles |
+| `WaitlistForm` | `8:329`, `8:61` | Fail-safe served HTML; 8 visual states (Default, Focus, Populated, Error empty, Error invalid, Submitting, Success, Submission error) × Light / Dark × Stacked < 768 / Inline ≥ 768 |
+| `FaqItem` | `14:230` | Served (heading + answer, expanded, no button) / enhanced (button + region) × Closed / Open × Default, Hover, Focus |
+| `WorkflowStep` | `14:210` | Sequential (served) / Active (`aria-current="step"`) / Inactive; "Step n of 5" + h3 |
+| `CapabilityTile` | `14:248` | White / Mist × Stacked ≥ 768 / Row < 768 |
+| `Decor` | ASSET §8 | Glow (size and blur per section, D2), thread dot |
+| `pv/ui/*` | `22:779` | `PvFrame` (`role="img"`, inner `aria-hidden` + `inert`), `PvPanel`, `PvChip` (5 tones), `PvTag` (2), `PvAvatar` (3), `PvFauxButton` (3 × 2, `span`), `PvInput` (+ drawn focus), `PvToggle` (on/off), `PvProgress` (25–100), `PvSidebarItem` (default/active, E1 option), `PvTimelineEvent` (3 tones), `PvAmount` (4 financial roles, tabular) |
+
+Shared data: `nav-items.ts` (labels and anchors), `icon-names.ts`. Type roles added to `base.css` (labels) and `styles/product.css` (Product / Financial). No new tokens; no colour, duration or easing literals in component CSS (unit-tested).
+
+### 8.2 Development-only review
+
+- Routes `/_dev/components` and `/_dev/frame/<name>` live in `src/dev/` (not `src/pages/`) and are injected by an integration in `astro.config.mjs` **only** under `astro dev` or `FD_SHOWCASE=1` (built to `.showcase/`, git-ignored).
+- **Local URL:** `npm run dev` → http://localhost:4321/_dev/components. Built variant (production CSS and CSP): `FD_SHOWCASE=1 npx astro build && FD_SHOWCASE=1 npx astro preview --port 4323` → http://127.0.0.1:4323/_dev/components.
+- **Excluded from production:** `npm run build` writes `dist/index.html` only; the smoke test asserts `/_dev/components` and `/_dev/frame/*` return 404 and that no element carries `data-sim` or a showcase class.
+- Simulated states use the showcase-only `data-sim` attribute or static props and are labelled "Simulated". Viewport-dependent components are shown in iframes whose CSS layout width equals the reference width (no border, checked by test).
+
+### 8.3 Deviations, interpretations and rendering differences
+
+| ID | Type | Item |
+|---|---|---|
+| D1-01 | Implementation | Showcase via injected routes (above). `.showcase/` is a separate output directory. |
+| D1-02 | Implementation | The `[data-sim]` hook selectors (one generic focus rule plus per-component hover / pressed rules) ship in production CSS, inert (< 1 KB); no production element carries the attribute (tested). |
+| D1-03 | Rendering difference | A 1.5 px border is snapped to 1 px by Chromium and Firefox at DPR 1 and 2, and by WebKit at DPR 1 (measured). The error emphasis is drawn as a 1 px `status/error/fg` border + 0.5 px inset shadow (1.5 px visual); the inline error pill is 62 high (Figma 63). Icon + text + border cue unchanged. |
+| D1-04 | **Gap, decision needed** | INT-CMP gives the email input a hover border `border/strong`; no such token exists and Figma `8:61` has no Hover variant. No hover was implemented. |
+| D1-05 | Interpretation | No-JS header < 1024 (handoff §10 "wrapped row"): the links wrap in a row below the bar, the trigger is hidden, and the header is not sticky in that mode so anchors stay clear. |
+| D1-06 | Per spec | FAQ served HTML is a heading + answer (INT-FAQ-01, no dead button); the enhanced markup is provided for D5. `role="region"` only on open enhanced items (§3.E.4 ≤ 6 rule). html-validate's `prefer-native-element` flags the spec's `div role="region"`; it appears only in enhanced specimens, never in served HTML. |
+| D1-07 | Figma inconsistency | Dark Submission-error pill (`90:411`) has a `border/field` stroke that dark Default lacks; the spec ("border unchanged") was followed. Light and dark field error borders use `status/error/fg` (Figma `8:174`, `8:306`); error text on dark uses `fg-inverse`. |
+| D1-08 | Rendering | D0's global `p { text-wrap: pretty }` breaks lines differently from Figma. The form microline uses normal wrapping to match its approved 2-line break; elsewhere `pretty` is kept and line breaks are to be reviewed per section in D2. |
+| D1-09 | Copy | "What’s included" uses the typographic apostrophe as in Figma (WEBSITE_COPY shows a straight one). |
+| D1-10 | Engine fix | Footer link columns: explicit 588 px nav width ≥ 1024 (Firefox and WebKit sized the `display: contents` group too narrow and overflowed by 85 px). |
+| D1-11 | Open for D3 | E1: library Sidebar item `17:341` draws 1.5 px; ASSET §7.3 E1 lists 1.75 px for the PV sidebar "Item · Dashboard". `PvSidebarItem stroke="exception"` supports both; D3 applies it per context. Timeline Muted title colour (`text/secondary`) is an interpretation. |
+| D1-12 | Test infrastructure | Playwright workers capped at 4; Firefox still had launch / context-close timeouts under parallel load (8 in the full run); all 8 pass when re-run serially. |
+| D1-13 | Tooling | The Playwright MCP browser stopped responding (30 min); verification used local Playwright scripts and the test suite instead. |
+| D1-14 | Rendering difference | Text widths differ from Figma by up to ~2 px (Button 193.3 vs 195; Loading 144.3 vs 142; skip link 156.2 vs 158) and text-box heights by < 2 px (Figma rounds line boxes). |
+
+### 8.4 Verification (2026-12-10)
+
+- **Geometry vs Figma** (`tests/e2e/components.spec.ts`): 32 component boxes and 13 frame boxes at exact layout widths (1440 / 768 / 390), tolerance 2.5–4 px; all pass in Chromium and WebKit, and in Firefox (3 of them only on the serial re-run, D1-12). Key values: nav bar 72; menu panel 390 × 323 / 768 × 251 (Figma 324 / 252); menu rows 55; inline form 480 × 135 (136), error 162 (164), success 73 (74); stacked 350 × 177 (178); FAQ 588 × 60 / 171 (170); steps 486 × 121 / 175 / 79 (122 / 177 / 79); tile 282 × 174 (175), row 350 × 103 (104); footer 1440 × 389 (388); chips 55 / 104 / 79 × 23.
+- **Pixel comparison** with Figma renders (`exports/d1/D1-compare-*.png`: Figma, code, inverted difference): footer 1.98 % of pixels differ by > 32 levels, nav bar 3.26 %, inline form 5.44 %. Differences are glyph rasterisation and the ±2 px text-advance offsets above; no layout difference. Menu panel compared side by side (Figma render includes shadow bounds).
+- **Semantics:** form fail-safe (no `<form>`, no `name`, `type="button"` + `aria-disabled`, empty live regions, describedby order), header landmarks and names, one nav list, `aria-current`, footer h2 groups and no contact / ©, FAQ served vs enhanced, PV inert images with no focus stops and ≥ 12 px text, icon stroke map.
+- **Focus / keyboard:** token rings on light and dark; Tab order desktop (skip → logo → 4 links → CTA) and tablet (skip → logo → trigger → CTA); skip link 48 high at top 12. WebKit keyboard tests skipped (Option+Tab, D0-05).
+- **Reduced motion:** spinner static (`animation: none`), nudge distance 0; rotating otherwise.
+- **Responsive:** no overflow at 320 for all frames; layout switches at 768 / 1024 asserted.
+- **axe** (WCAG 2.0–2.2 A/AA rule sets) on the review page and 5 frames: 0 violations in all three engines (the review page in Firefox on the serial re-run). Not a conformance claim.
+- **Results:** Vitest 34 / 34. Playwright full run 223 passed, 3 skipped (WebKit keyboard), 8 Firefox infrastructure failures that pass serially (D1-12). astro check 0 errors; html-validate on `dist/` 0 errors.
+
+## 9. Change log
 
 | Date | Change |
 |---|---|
 | 2026-12-09 | Created (Phase 9.8). |
 | 2026-12-09 | Approved (D9-15); 9.9 scope and transition applied; D7 deferred; 404 added to D4; progress tracker §6 and D0 record §7. |
+| 2026-12-10 | 9.9 and D0 approved; D1 record §8 (complete, awaiting approval). |

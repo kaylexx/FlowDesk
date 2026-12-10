@@ -1,0 +1,20 @@
+---
+/** Progress bar, illustration only (Figma `17:321`): optional budget, always paired with a caption. */
+interface Props {
+  /** 0–100 */
+  value: number;
+}
+const { value } = Astro.props;
+const pct = Math.max(0, Math.min(100, Math.round(value)));
+---
+<span class="fd-pv-progress"><span class:list={['fd-pv-progress__fill', `fd-pv-progress__fill--${pct}`]}></span></span>
+
+<style is:global>
+  .fd-pv-progress { display: block; width: 100%; height: 6px; border-radius: 3px; background-color: var(--fd-color-bg-surface-alt); overflow: hidden; }
+  .fd-pv-progress__fill { display: block; height: 100%; border-radius: 3px; background-color: var(--fd-color-interactive-secondary); }
+  /* Figma variants 25 / 50 / 75 / 100. Fixed classes because inline styles are blocked by the CSP. */
+  .fd-pv-progress__fill--25 { width: 25%; }
+  .fd-pv-progress__fill--50 { width: 50%; }
+  .fd-pv-progress__fill--75 { width: 75%; }
+  .fd-pv-progress__fill--100 { width: 100%; }
+</style>

@@ -1,0 +1,123 @@
+---
+/**
+ * Button, marketing CTA (COMPONENT_SPECIFICATION C.1; INT-CMP; INT-FORM-07). Figma `7:46`.
+ * Primary (Orange) submits the waitlist demo; Secondary (Ink) links to #waitlist.
+ * Renders <a> when `href` is set, otherwise <button type="button">. No Disabled variant exists.
+ * Loading: `data-loading="true"` + `aria-disabled="true"` (set by the form module in D5): spinner
+ * replaces the arrow, rotating 800 ms; static three-quarter arc under reduced motion.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  href?: string;
+  /** Show the 16 px arrow (default true). */
+  arrow?: boolean;
+  /** Include the loading spinner (form buttons only). */
+  spinner?: boolean;
+  /** Stretch to the container (Stacked form, mobile menu). */
+  block?: boolean;
+  class?: string;
+  /** Showcase only: draw a state statically. */
+  sim?: 'hover' | 'pressed' | 'focus' | 'loading';
+  [attr: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  href,
+  arrow = true,
+  spinner = false,
+  block = false,
+  class: className,
+  sim,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const loading = sim === 'loading';
+const attrs: Record<string, unknown> = href ? { href } : { type: 'button' };
+if (loading) {
+  attrs['data-loading'] = 'true';
+  attrs['aria-disabled'] = 'true';
+}
+---
+<Tag
+  class:list={['fd-btn', `fd-btn--${variant}`, { 'fd-btn--block': block }, className]}
+  data-sim={sim && sim !== 'loading' ? sim : undefined}
+  {...attrs}
+  {...rest}
+>
+  <span class="fd-btn__label"><slot /></span>
+  {arrow && <Icon name="arrow-right" size={16} class="fd-btn__arrow" />}
+  {(spinner || loading) && <Icon name="spinner" size={16} class="fd-btn__spinner" />}
+</Tag>
+
+<style is:global>
+  .fd-btn {
+    --_bg: var(--fd-color-interactive-primary);
+    --_bg-hover: var(--fd-color-interactive-primary-hover);
+    --_bg-pressed: var(--fd-color-interactive-primary-pressed);
+    --_fg: var(--fd-color-text-on-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fd-space-8);
+    min-height: var(--fd-size-control-lg);
+    padding: var(--fd-space-12) var(--fd-space-24);
+    border: 0;
+    border-radius: var(--fd-radius-full);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--fd-font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out),
+      transform var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  .fd-btn--secondary {
+    --_bg: var(--fd-color-interactive-secondary);
+    --_bg-hover: var(--fd-color-interactive-secondary-hover);
+    --_bg-pressed: var(--fd-color-interactive-secondary-pressed);
+    --_fg: var(--fd-color-text-inverse);
+  }
+  .fd-btn--block { display: flex; width: 100%; }
+  .fd-btn__arrow { transition: transform var(--fd-motion-duration-fast) var(--fd-motion-ease-out); }
+  .fd-btn__spinner { display: none; }
+
+  /* Hover: pointer devices only (INT-CMP); arrow nudges 3 px (0 under reduced motion via the token) */
+  @media (hover: hover) {
+    .fd-btn:hover { background-color: var(--_bg-hover); }
+    .fd-btn:hover .fd-btn__arrow { transform: translateX(var(--fd-motion-distance-nudge)); }
+  }
+  .fd-btn[data-sim~="hover"] { background-color: var(--_bg-hover); }
+  .fd-btn[data-sim~="hover"] .fd-btn__arrow { transform: translateX(var(--fd-motion-distance-nudge)); }
+
+  /* Pressed: instant in, 160 ms out (CP-04) */
+  .fd-btn:active, .fd-btn[data-sim~="pressed"] {
+    background-color: var(--_bg-pressed);
+    transform: translateY(var(--fd-motion-distance-press));
+    transition-duration: var(--fd-motion-duration-instant);
+  }
+
+  /* Loading (INT-FORM-07): primary fill kept, no hover/press feedback, arrow → spinner */
+  .fd-btn[data-loading="true"] { background-color: var(--_bg); transform: none; cursor: default; }
+  .fd-btn[data-loading="true"] .fd-btn__arrow { display: none; }
+  .fd-btn[data-loading="true"] .fd-btn__spinner {
+    display: block;
+    animation: fd-spin var(--fd-motion-duration-draw) linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fd-btn[data-loading="true"] .fd-btn__spinner { animation: none; }
+  }
+  @keyframes fd-spin { to { transform: rotate(1turn); } }
+
+  @media (forced-colors: active) {
+    .fd-btn { border: 1px solid ButtonText; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+/**
+ * Status chip (COMPONENT_SPECIFICATION §4.2). Figma `17:233`. Word + colour + tint, never colour alone.
+ * Words come from PRODUCT_VISUALS (Paid, Partially paid, Overdue, Draft, Not yet billed…).
+ */
+import Icon from '../../Icon.astro';
+import type { IconName } from '../../icon-names';
+
+type Tone = 'success' | 'warning' | 'error' | 'neutral' | 'info';
+interface Props {
+  tone: Tone;
+}
+const { tone } = Astro.props;
+const ICON: Record<Tone, IconName> = {
+  success: 'check',
+  warning: 'half-circle',
+  error: 'alert-circle',
+  neutral: 'dot',
+  info: 'info',
+};
+---
+<span class:list={['fd-pv-chip', 'fd-p-label', `fd-pv-chip--${tone}`]}><Icon name={ICON[tone]} size={12} /><slot /></span>
+
+<style is:global>
+  .fd-pv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fd-space-4);
+    padding: 3px var(--fd-space-8) 3px var(--fd-space-6);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    white-space: nowrap;
+  }
+  .fd-pv-chip--success { --_bg: var(--fd-color-status-success-bg); --_fg: var(--fd-color-status-success-fg); }
+  .fd-pv-chip--warning { --_bg: var(--fd-color-status-warning-bg); --_fg: var(--fd-color-status-warning-fg); }
+  .fd-pv-chip--error { --_bg: var(--fd-color-status-error-bg); --_fg: var(--fd-color-status-error-fg); }
+  .fd-pv-chip--neutral { --_bg: var(--fd-color-status-neutral-bg); --_fg: var(--fd-color-status-neutral-fg); }
+  .fd-pv-chip--info { --_bg: var(--fd-color-status-info-bg); --_fg: var(--fd-color-status-info-fg); }
+</style>

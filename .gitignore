@@ -22,3 +22,6 @@ npm-debug.log*
 # Local environment
 .env
 .env.*
+
+# Development-only component showcase build (D1)
+.showcase/

@@ -1,0 +1,52 @@
+---
+/**
+ * Workflow step, S05 (COMPONENT_SPECIFICATION E.3; ACCESSIBILITY §10; AX-06). Figma `14:210`.
+ * An <li> of the steps <ol>: "Step n of N" <p> before the <h3> title (ACCESSIBILITY §4). Not clickable; no focus stop. The thread is aria-hidden.
+ *   sequential  < 1024 and every stacked/no-JS case: description shown, no card (static default)
+ *   active      sticky mode: Peach card, Orange dot with a 1 px Ink ring, aria-current="step"
+ *   inactive    sticky mode: outline dot, muted number, description hidden
+ * The sticky-mode states are applied by the D5 walkthrough module.
+ */
+interface Props {
+  step: number;
+  total?: number;
+  title: string;
+  description: string;
+  state?: 'sequential' | 'active' | 'inactive';
+  connector?: boolean;
+}
+const { step, total = 5, title, description, state = 'sequential', connector = true } = Astro.props;
+---
+<li class="fd-step" data-state={state} aria-current={state === 'active' ? 'step' : undefined}>
+  <span class="fd-step__thread" aria-hidden="true">
+    <span class="fd-step__dot"></span>
+    {connector && <span class="fd-step__connector"></span>}
+  </span>
+  <div class="fd-step__copy">
+    <p class="fd-step__number">Step {step}<span class="fd-visually-hidden"> of {total}</span></p>
+    <h3 class="fd-step__title">{title}</h3>
+    <p class="fd-step__description">{description}</p>
+  </div>
+</li>
+
+<style is:global>
+  .fd-step { display: flex; gap: var(--fd-space-16); padding: 0; border-radius: var(--fd-radius-lg); }
+  .fd-step__thread { display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-6); padding-top: var(--fd-space-8); flex: none; }
+  .fd-step__dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--fd-color-thread-marker); }
+  .fd-step__connector { flex: 1 1 auto; width: 2px; min-height: var(--fd-space-16); border-radius: 1px; background-color: var(--fd-color-thread-line); }
+  .fd-step__copy { display: flex; flex-direction: column; gap: var(--fd-space-6); min-width: 0; }
+  .fd-step__number { color: var(--fd-color-text-accent); font-size: 12px; font-weight: 500; line-height: 1.4; }
+  .fd-step__title { color: var(--fd-color-text-primary); font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+  .fd-step__description { color: var(--fd-color-text-secondary); font-size: 15px; line-height: 1.5; }
+
+  .fd-step[data-state="active"], .fd-step[data-state="inactive"] { padding: var(--fd-space-16) var(--fd-space-20); }
+  .fd-step[data-state="active"] { background-color: var(--fd-color-bg-accent-subtle); }
+  .fd-step[data-state="active"] .fd-step__dot { box-shadow: 0 0 0 1px var(--fd-color-text-primary); }
+  .fd-step[data-state="inactive"] .fd-step__dot { background-color: transparent; box-shadow: inset 0 0 0 1.5px var(--fd-color-border-field); }
+  .fd-step[data-state="inactive"] .fd-step__connector { background-color: var(--fd-color-border-subtle); }
+  .fd-step[data-state="inactive"] .fd-step__number { color: var(--fd-color-text-muted); }
+  .fd-step[data-state="inactive"] .fd-step__description { display: none; }
+  @media (forced-colors: active) {
+    .fd-step[data-state="active"] { outline: 2px solid CanvasText; }
+  }
+</style>

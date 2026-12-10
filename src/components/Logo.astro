@@ -1,0 +1,42 @@
+---
+/**
+ * Logo (COMPONENT_SPECIFICATION A.1; DESIGN_SYSTEM §15.7). Figma set `82:8` (`7:96` On light, `82:5` On dark).
+ * Outlined wordmark SVG from assets/brand/ (9.7, BR-01/02), inlined so it needs no request.
+ * As a link: 29 px visual, 44 px hit area (AD-05), focus ring radius 4.
+ */
+import onLight from '../../assets/brand/flowdesk-wordmark-on-light.svg?raw';
+import onDark from '../../assets/brand/flowdesk-wordmark-on-dark.svg?raw';
+
+interface Props {
+  tone?: 'light' | 'dark';
+  /** Homepage: '#top' ("FlowDesk, back to top"); other pages: '/' ("FlowDesk home"). Omit for a static mark. */
+  href?: string;
+  label?: string;
+  sim?: 'focus';
+}
+
+const { tone = 'light', href, label, sim } = Astro.props;
+const svg = (tone === 'dark' ? onDark : onLight)
+  .replace(/<svg /, '<svg class="fd-logo__mark" aria-hidden="true" focusable="false" ')
+  .trim();
+const name = label ?? (href === '/' ? 'FlowDesk home' : 'FlowDesk, back to top');
+---
+{
+  href ? (
+    <a class="fd-logo" href={href} aria-label={name} data-sim={sim} set:html={svg} />
+  ) : (
+    <span class="fd-logo" role="img" aria-label="FlowDesk" set:html={svg} />
+  )
+}
+
+<style is:global>
+  .fd-logo {
+    display: inline-flex;
+    flex: none;
+    border-radius: var(--fd-radius-xs);
+    /* AD-05: 29 px mark, 44 px hit area without changing layout */
+    padding-block: 7.5px;
+    margin-block: -7.5px;
+  }
+  .fd-logo__mark { width: 122px; height: 29px; }
+</style>

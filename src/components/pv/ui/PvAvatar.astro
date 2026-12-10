@@ -1,0 +1,24 @@
+---
+/** Avatar (Figma `17:201`): initials on surface-alt. Sm 24 / Md 32 (Product/Label) · Lg 40 (Product/Title). */
+interface Props {
+  initials: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+const { initials, size = 'md' } = Astro.props;
+---
+<span class:list={['fd-pv-avatar', `fd-pv-avatar--${size}`, size === 'lg' ? 'fd-p-title' : 'fd-p-label']}>{initials}</span>
+
+<style is:global>
+  .fd-pv-avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--_s, 32px);
+    height: var(--_s, 32px);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-surface-alt);
+    color: var(--fd-color-text-primary);
+  }
+  .fd-pv-avatar--sm { --_s: 24px; }
+  .fd-pv-avatar--lg { --_s: 40px; }
+</style>

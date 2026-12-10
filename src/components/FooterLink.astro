@@ -1,0 +1,29 @@
+---
+/**
+ * Footer link (COMPONENT_SPECIFICATION B.6; INT-CMP). Figma `14:330`.
+ * 27 px high on desktop (padding 2), 47 px on touch layouts < 1024 (padding 12 × 2).
+ */
+interface Props {
+  href: string;
+  current?: boolean;
+  sim?: 'hover' | 'focus';
+}
+const { href, current = false, sim } = Astro.props;
+---
+<a class="fd-footer-link" href={href} aria-current={current ? 'page' : undefined} data-sim={sim}><slot /></a>
+
+<style is:global>
+  .fd-footer-link {
+    display: inline-flex;
+    padding: var(--fd-space-12) var(--fd-space-2);
+    border-radius: var(--fd-radius-xs);
+    color: var(--fd-color-text-secondary);
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  @media (min-width: 1024px) { .fd-footer-link { padding: var(--fd-space-2); } }
+  @media (hover: hover) { .fd-footer-link:hover { color: var(--fd-color-text-primary); } }
+  .fd-footer-link[data-sim~="hover"], .fd-footer-link:focus-visible, .fd-footer-link[data-sim~="focus"] { color: var(--fd-color-text-primary); }
+</style>

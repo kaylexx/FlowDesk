@@ -1,0 +1,30 @@
+---
+/**
+ * Decorative layers (ASSET_SPECIFICATION §8; DEVELOPER_HANDOFF §7 `Decor`). aria-hidden, no layout impact.
+ *   glow  Apricot ellipse, CSS blur (DE-02/03). Size and position are set by the section (D2) via
+ *         --fd-glow-w / --fd-glow-h / --fd-glow-blur and placement classes.
+ *   dot   8 px Thread connection dot (thread/marker).
+ * The hero thread (DE-01) and S05 rail are section-specific and arrive with D2/D5.
+ */
+interface Props {
+  variant: 'glow' | 'dot';
+  class?: string;
+}
+const { variant, class: className } = Astro.props;
+---
+<span class:list={['fd-decor', `fd-decor--${variant}`, className]} aria-hidden="true"></span>
+
+<style is:global>
+  .fd-decor { display: block; pointer-events: none; }
+  .fd-decor--glow {
+    position: absolute;
+    z-index: var(--fd-z-decor);
+    width: var(--fd-glow-w, 980px);
+    height: var(--fd-glow-h, 500px);
+    border-radius: 50%;
+    background-color: var(--fd-color-bg-accent-subtle);
+    filter: blur(var(--fd-glow-blur, 120px));
+  }
+  .fd-decor--dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--fd-color-thread-marker); }
+  @media (forced-colors: active) { .fd-decor--glow { display: none; } }
+</style>

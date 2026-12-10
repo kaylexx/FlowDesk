@@ -1,0 +1,16 @@
+---
+/**
+ * Section label / eyebrow (COMPONENT_SPECIFICATION E.2, CP-03). Figma `7:115`. Always a <p>.
+ */
+interface Props {
+  tone?: 'accent' | 'dark';
+  class?: string;
+}
+const { tone = 'accent', class: className } = Astro.props;
+---
+<p class:list={['fd-eyebrow', 'fd-section-label', `fd-section-label--${tone}`, className]}><slot /></p>
+
+<style is:global>
+  .fd-section-label--accent { color: var(--fd-color-text-accent); }
+  .fd-section-label--dark { color: var(--fd-color-text-inverse-muted); }
+</style>

@@ -1,0 +1,49 @@
+/* Development-only component review layout (D1). Not shipped: imported only by src/dev/*.astro. */
+.dv { padding: 48px var(--fd-layout-page-margin) 96px; }
+.dv-intro { max-width: 860px; display: grid; gap: 12px; margin-bottom: 48px; }
+.dv-intro code, .dv-note code { font-size: 0.92em; }
+.dv-banner { display: inline-block; justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--fd-color-status-warning-bg); color: var(--fd-color-status-warning-fg); font-size: 13px; font-weight: 600; }
+.dv-toc { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.dv-toc a { color: var(--fd-color-text-accent); }
+.dv-section { padding-block: 40px; border-top: 1px solid var(--fd-color-border-subtle); }
+.dv-section > h2 { font-family: var(--fd-font-display); font-size: 28px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+.dv-section > .dv-note { max-width: 860px; margin-bottom: 24px; color: var(--fd-color-text-secondary); font-size: 14px; line-height: 1.5; }
+.dv-sub { margin: 32px 0 12px; font-size: 16px; font-weight: 600; }
+.dv-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 32px; }
+.dv-col { display: grid; gap: 24px; }
+.dv-spec { display: grid; gap: 10px; justify-items: start; min-width: 0; max-width: 100%; }
+.dv-spec--wide { flex-basis: 100%; justify-items: stretch; }
+.dv-spec__stage { display: flex; align-items: center; justify-content: flex-start; min-width: 0; max-width: 100%; }
+.dv-spec--pad .dv-spec__stage { padding: 16px; border-radius: 12px; background: var(--fd-color-bg-page); outline: 1px dashed var(--fd-color-border-subtle); }
+.dv-spec--dark .dv-spec__stage { padding: 24px; border-radius: 12px; background: var(--fd-color-bg-inverse); outline: none; }
+.dv-spec--mist .dv-spec__stage { padding: 24px; border-radius: 12px; background: var(--fd-color-bg-surface); outline: none; }
+.dv-spec__label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--fd-color-text-secondary); font-size: 12px; line-height: 1.4; }
+.dv-sim { padding: 1px 7px; border-radius: 999px; background: var(--fd-color-status-info-bg); color: var(--fd-color-status-info-fg); font-weight: 600; }
+.dv-frames { display: grid; gap: 24px; }
+.dv-frame { display: grid; gap: 8px; }
+.dv-frame__scroller { overflow-x: auto; max-width: 100%; padding-bottom: 8px; }
+/* No border: the iframe width must equal the CSS layout viewport it simulates (outline does not take space). */
+.dv-frame iframe { display: block; border: 0; outline: 1px solid var(--fd-color-border-subtle); background: var(--fd-color-bg-page); }
+.dv-w-390 { width: 390px; } .dv-w-768 { width: 768px; } .dv-w-1024 { width: 1024px; } .dv-w-1440 { width: 1440px; } .dv-w-320 { width: 320px; }
+.dv-h-120 { height: 120px; } .dv-h-200 { height: 200px; } .dv-h-420 { height: 420px; } .dv-h-460 { height: 460px; } .dv-h-640 { height: 640px; }
+.dv-h-1600 { height: 1600px; } .dv-h-2400 { height: 2400px; } .dv-h-900 { height: 900px; } .dv-h-560 { height: 560px; }
+.dv-w-480 { width: 480px; } .dv-w-588 { width: 588px; } .dv-w-350 { width: 350px; } .dv-w-282 { width: 282px; } .dv-w-360 { width: 360px; } .dv-w-240 { width: 240px; } .dv-w-196 { width: 196px; } .dv-w-720 { width: 720px; } .dv-w-460 { width: 460px; } .dv-w-486 { width: 486px; }
+.dv-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.dv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dv-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; width: 100%; }
+.dv-icon { display: grid; justify-items: center; gap: 8px; padding: 12px 6px; border-radius: 8px; background: var(--fd-color-bg-surface); font-size: 12px; color: var(--fd-color-text-secondary); }
+.dv-icon__pair { display: flex; align-items: center; gap: 12px; color: var(--fd-color-text-primary); }
+.dv-glow-box { position: relative; isolation: isolate; width: 460px; height: 200px; overflow: hidden; border-radius: 12px; outline: 1px dashed var(--fd-color-border-subtle); }
+.dv-glow-box .fd-decor--glow { --fd-glow-w: 360px; --fd-glow-h: 180px; --fd-glow-blur: 60px; left: 50px; top: 10px; }
+.dv-frame-body { padding: 24px var(--fd-layout-page-margin); display: grid; gap: 32px; }
+.dv-frame-body--flush { padding: 0; }
+.dv-frame-pad { padding: 24px var(--fd-layout-page-margin); }
+.dv-frame-ink { background: var(--fd-color-bg-inverse); }
+.dv-frame-grid { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.dv-frame-grid > * { flex: 1 1 340px; max-width: 480px; }
+.dv-tiles { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .dv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .dv-tiles { grid-template-columns: repeat(4, minmax(0, 282px)); gap: 24px; } }
+.dv-steps { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; max-width: 486px; }
+.dv-spec .fd-skip-link { position: static; }
+.dv-spec__fixed { flex: none; max-width: none; }

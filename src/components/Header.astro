@@ -1,0 +1,141 @@
+---
+/**
+ * Header / navigation bar, S00 (COMPONENT_SPECIFICATION B.2–B.5; RESPONSIVE §8; INT-NAV-01–05; AD-01, AD-02).
+ * Figma bar `8:421`, menu panel `56:368`.
+ *
+ * DOM order = focus order: logo → menu trigger (< 1024) → nav list (+ mobile CTA in the panel) → bar CTA.
+ * ≥ 1024: logo · links · Secondary CTA. 768–1023: logo · CTA · trigger. < 768: logo · trigger.
+ * States are data attributes set by the D5 nav module (none are set in production HTML):
+ *   data-scrolled    Top → Scrolled (bg/page + hairline) after 24 px (MC-05)
+ *   data-menu-ready  < 1024 the list moves into the collapsible panel and the trigger appears
+ *   data-menu-open   panel + scrim shown; the bar takes the Scrolled look
+ * Without JS (< 1024) the trigger is hidden and the list shows as a wrapped row (handoff §10).
+ */
+import Logo from './Logo.astro';
+import NavList from './NavList.astro';
+import MenuTrigger from './MenuTrigger.astro';
+import Button from './Button.astro';
+import { anchorHref, type PageKind } from './nav-items';
+
+interface Props {
+  page?: PageKind;
+  /** Showcase only: static presentation of runtime states. */
+  scrolled?: boolean;
+  menuReady?: boolean;
+  menuOpen?: boolean;
+  current?: string;
+}
+const { page = 'home', scrolled = false, menuReady = false, menuOpen = false, current } = Astro.props;
+const ready = menuReady || menuOpen;
+const waitlist = anchorHref('waitlist', page);
+---
+<header
+  class="fd-header"
+  data-scrolled={scrolled ? '' : undefined}
+  data-menu-ready={ready ? '' : undefined}
+  data-menu-open={menuOpen ? '' : undefined}
+>
+  <div class="fd-header__bar">
+    <Logo href={page === 'home' ? '#top' : '/'} />
+    <MenuTrigger expanded={menuOpen} />
+    <nav class="fd-header__nav" aria-label="Main">
+      <div class="fd-menu" id="site-menu">
+        <NavList page={page} current={current} />
+        <Button variant="secondary" href={waitlist} block class="fd-menu__cta">Join the waitlist</Button>
+      </div>
+    </nav>
+    <Button variant="secondary" href={waitlist} class="fd-header__cta">Join the waitlist</Button>
+  </div>
+  <div class="fd-menu-scrim" aria-hidden="true"></div>
+</header>
+
+<style is:global>
+  .fd-header { position: sticky; top: 0; z-index: var(--fd-z-header); }
+  /* Scrolled (and menu open): bg/page + 1 px border/subtle hairline, drawn inside so the height stays 72 */
+  .fd-header[data-scrolled] .fd-header__bar, .fd-header[data-menu-open] .fd-header__bar {
+    background-color: var(--fd-color-bg-page);
+    box-shadow: inset 0 -1px 0 var(--fd-color-border-subtle);
+  }
+  /* AD-02: not sticky below 480 CSS px of viewport height */
+  @media (max-height: 479.98px) { .fd-header { position: relative; } }
+
+  .fd-header__bar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fd-space-12);
+    min-height: var(--fd-layout-header-height);
+    padding-inline: var(--fd-layout-page-margin);
+    background-color: transparent;
+    transition:
+      background-color var(--fd-motion-duration-base) var(--fd-motion-ease-out),
+      box-shadow var(--fd-motion-duration-base) var(--fd-motion-ease-out);
+  }
+  .fd-header__bar > .fd-logo { order: 0; margin-inline-end: auto; }
+  .fd-header__cta { order: 2; display: none; }
+  .fd-header .fd-menu-trigger { order: 3; display: none; }
+  .fd-header__nav { order: 4; }
+  .fd-menu__cta { display: none; }
+  .fd-menu-scrim { display: none; }
+
+  /* ---- No JS, < 1024: wrapped row of links under the bar; header not sticky (keeps anchors clear) ---- */
+  @media (max-width: 1023.98px) {
+    .fd-header:not([data-menu-ready]) { position: relative; }
+    .fd-header:not([data-menu-ready]) .fd-header__nav { flex-basis: 100%; padding-block-end: var(--fd-space-12); }
+    .fd-header:not([data-menu-ready]) .fd-nav-list { flex-wrap: wrap; column-gap: var(--fd-space-24); row-gap: 0; }
+  }
+  @media (min-width: 768px) {
+    .fd-header__cta { display: inline-flex; }
+  }
+
+  /* ---- Menu mode (< 1024, module ready) ---- */
+  @media (max-width: 1023.98px) {
+    .fd-header[data-menu-ready] .fd-header__bar { flex-wrap: nowrap; height: var(--fd-layout-header-height); }
+    .fd-header[data-menu-ready] .fd-menu-trigger { display: inline-grid; }
+    .fd-header[data-menu-ready] .fd-header__nav { position: absolute; top: 100%; left: 0; right: 0; z-index: var(--fd-z-menu); }
+    .fd-header[data-menu-ready]:not([data-menu-open]) .fd-menu { display: none; }
+    .fd-menu {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fd-space-24);
+      max-height: calc(100dvh - var(--fd-layout-header-height));
+      overflow-y: auto;
+      padding: var(--fd-space-8) var(--fd-layout-page-margin) var(--fd-space-24);
+      border-radius: 0 0 var(--fd-radius-2xl) var(--fd-radius-2xl);
+      background-color: var(--fd-color-bg-raised);
+      box-shadow: var(--fd-elevation-raised);
+    }
+    .fd-header:not([data-menu-ready]) .fd-menu {
+      padding: 0; border-radius: 0; background: none; box-shadow: none; max-height: none; overflow: visible;
+    }
+    .fd-header[data-menu-ready] .fd-nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+    .fd-header[data-menu-ready] .fd-nav-list__row { border-bottom: 1px solid var(--fd-color-border-subtle); }
+    .fd-header[data-menu-ready] .fd-nav-item {
+      padding: var(--fd-space-12) var(--fd-space-4) var(--fd-space-12) 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .fd-header[data-menu-ready] .fd-menu__cta { display: flex; }
+    .fd-header[data-menu-open] .fd-menu-scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: var(--fd-z-scrim);
+      background-color: var(--fd-color-bg-inverse);
+      opacity: var(--fd-opacity-scrim);
+    }
+    .fd-header[data-menu-open] .fd-header__bar { z-index: var(--fd-z-menu); }
+  }
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .fd-header[data-menu-ready] .fd-menu__cta { display: none; }
+  }
+
+  /* ---- Desktop bar (≥ 1024): logo · links · CTA, space-between ---- */
+  @media (min-width: 1024px) {
+    .fd-header__bar { flex-wrap: nowrap; justify-content: space-between; gap: var(--fd-space-24); height: var(--fd-layout-header-height); }
+    .fd-header__bar > .fd-logo { margin-inline-end: 0; }
+    .fd-header__nav { order: 1; }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+/** Financial figure (DESIGN_SYSTEM §15.3 Financial/*; TK-04): tabular numerals, never wraps. Text is passed verbatim. */
+interface Props {
+  role?: 'large' | 'medium' | 'strong' | 'value';
+}
+const { role = 'value' } = Astro.props;
+---
+<span class:list={['fd-pv-amount', 'fd-tabular', `fd-f-${role}`]}><slot /></span>
+
+<style is:global>
+  .fd-pv-amount { white-space: nowrap; }
+</style>

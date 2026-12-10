@@ -2,8 +2,9 @@
 /**
  * BaseLayout (DEVELOPER_HANDOFF §6, §7, §12; ACCESSIBILITY §3).
  * Head metadata, CSP, fonts, icons, skip link and the single <main>.
- * Header and footer components are added in D1.
+ * Pages pass <Header slot="header" /> and <Footer slot="footer" /> (D1 components; D2 assembles them).
  */
+import SkipLink from '../components/SkipLink.astro';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/aliases.css';
@@ -85,7 +86,7 @@ const isProd = import.meta.env.PROD;
     }
   </head>
   <body>
-    <a class="fd-skip-link fd-visually-hidden" href="#main">Skip to content</a>
+    <SkipLink />
     <slot name="header" />
     <main id="main" tabindex="-1">
       <slot />

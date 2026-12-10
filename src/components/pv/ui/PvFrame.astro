@@ -1,0 +1,27 @@
+---
+/**
+ * PV wrapper (COMPONENT_SPECIFICATION §4; DEVELOPER_HANDOFF §8; D9-02, AX-04).
+ * The only accessible part of a product visual: role="img" + the PRODUCT_VISUALS text alternative.
+ * The inner tree is aria-hidden AND inert: no focus stops, no pointer events, no hover.
+ * `stage` draws the Mist stage surface used by the S05/S06 compositions (radius 24 desktop / 20 mobile).
+ */
+import '../../../styles/product.css';
+
+interface Props {
+  /** Text alternative from PRODUCT_VISUALS.md (starts with "Illustrative"). */
+  alt: string;
+  stage?: 'none' | 'desktop' | 'mobile';
+  class?: string;
+}
+const { alt, stage = 'none', class: className } = Astro.props;
+---
+<div class:list={['fd-pv', { [`fd-pv--stage-${stage}`]: stage !== 'none' }, className]} role="img" aria-label={alt}>
+  <div class="fd-pv__inner" aria-hidden="true" inert><slot /></div>
+</div>
+
+<style is:global>
+  .fd-pv { position: relative; font-family: var(--fd-font-body); color: var(--fd-color-text-primary); }
+  .fd-pv__inner { pointer-events: none; user-select: none; cursor: default; }
+  .fd-pv--stage-desktop { border-radius: var(--fd-radius-2xl); background-color: var(--fd-color-bg-surface); overflow: clip; }
+  .fd-pv--stage-mobile { border-radius: var(--fd-radius-xl); background-color: var(--fd-color-bg-surface); overflow: clip; }
+</style>

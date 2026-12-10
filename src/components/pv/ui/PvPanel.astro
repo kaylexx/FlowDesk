@@ -1,0 +1,23 @@
+---
+/**
+ * Raised product panel (PV-01 frame `43:4`, PV cards): bg/raised, 1 px border/subtle, radius 16,
+ * Elevation/Raised (optional), clipped. Use inside PvFrame only.
+ */
+interface Props {
+  elevated?: boolean;
+  class?: string;
+}
+const { elevated = true, class: className } = Astro.props;
+---
+<div class:list={['fd-pv-panel', { 'fd-pv-panel--flat': !elevated }, className]}><slot /></div>
+
+<style is:global>
+  .fd-pv-panel {
+    border: 1px solid var(--fd-color-border-subtle);
+    border-radius: var(--fd-radius-lg);
+    background-color: var(--fd-color-bg-raised);
+    box-shadow: var(--fd-elevation-raised);
+    overflow: clip;
+  }
+  .fd-pv-panel--flat { box-shadow: none; }
+</style>

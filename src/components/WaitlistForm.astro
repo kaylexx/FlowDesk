@@ -1,0 +1,206 @@
+---
+/**
+ * Waitlist demo form (COMPONENT_SPECIFICATION §3.D.2, D.1; ACCESSIBILITY §11, §11.6 AX-12; DEVELOPER_HANDOFF §13).
+ * Figma `8:329` (32 variants), Email input `8:61`.
+ *
+ * FAIL-SAFE (D1 scope = static markup only; behaviour is D5):
+ *   - no <form> element, no `name` on the input, no action: nothing can be submitted or transmitted;
+ *   - the button is <button type="button" aria-disabled="true"> until the D5 module initialises;
+ *   - <noscript> notice (AD-03) and an init-failure notice (hidden; revealed by D5 if init fails);
+ *   - three live regions present and empty at load (validation, alert, status).
+ * Layout: Stacked < 768 (full width), Inline ≥ 768 (480 pill). Surface: light (hero) / dark (S09).
+ *
+ * `sim` renders a logical state statically for the development showcase only. The attributes it sets
+ * (aria-invalid, data-loading, aria-busy, readonly, hidden) are the ones the D5 state machine will set.
+ */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import TextLink from './TextLink.astro';
+
+export type FormSimState =
+  | 'default'
+  | 'focus'
+  | 'populated'
+  | 'error-empty'
+  | 'error-invalid'
+  | 'submitting'
+  | 'success'
+  | 'submit-error';
+
+interface Props {
+  /** Distinct per context: 'hero' or 's09' (ids must be unique in the page). */
+  idPrefix: string;
+  surface?: 'light' | 'dark';
+  /** Success heading level follows context: hero → 2, S09 → 3 (ACCESSIBILITY §4). */
+  successLevel?: 2 | 3;
+  sim?: FormSimState;
+}
+
+const { idPrefix, surface = 'light', successLevel = 2, sim } = Astro.props;
+
+const inputId = `${idPrefix}-email`;
+const errorId = `${inputId}-error`;
+const noteId = `${inputId}-note`;
+
+const COPY = {
+  label: 'Email address',
+  placeholder: 'you@example.com',
+  submit: 'Join the waitlist',
+  submitting: 'Joining…',
+  retry: 'Try again',
+  errorEmpty: 'Enter your email address.',
+  errorInvalid: 'Enter an email address like name@example.com.',
+  submitError: 'Something went wrong. Please try again.',
+  note: 'This is a demo waitlist. Your email won’t be submitted or stored.',
+  notice: 'The demo waitlist needs JavaScript to run. Nothing you enter is submitted or stored.',
+  successHeading: 'You’re all set.',
+  successBody: 'You’ve completed the FlowDesk waitlist demo. No email address has been submitted or stored.',
+} as const;
+
+// Static showcase states (fictional example values from Figma `8:329`).
+const value =
+  sim === 'populated' || sim === 'submitting' || sim === 'submit-error'
+    ? 'jules@arden.example'
+    : sim === 'error-invalid'
+      ? 'jules@arden'
+      : undefined;
+const fieldError = sim === 'error-empty' ? COPY.errorEmpty : sim === 'error-invalid' ? COPY.errorInvalid : undefined;
+const submitting = sim === 'submitting';
+const success = sim === 'success';
+const buttonLabel = submitting ? COPY.submitting : sim === 'submit-error' ? COPY.retry : COPY.submit;
+const H = `h${successLevel}` as 'h2' | 'h3';
+const tone = surface === 'dark' ? 'dark' : 'light';
+---
+<div
+  class:list={['fd-form', `fd-form--${surface}`, { 'fd-on-dark': surface === 'dark' }]}
+  data-state={sim ? `sim-${sim}` : 'static'}
+  aria-busy={submitting ? 'true' : undefined}
+>
+  <div class="fd-form__body" hidden={success}>
+    <label class="fd-form__label" for={inputId}>{COPY.label}</label>
+    <div class="fd-form__control" data-sim={sim === 'focus' ? 'focus' : undefined}>
+      <input
+        class="fd-form__input"
+        id={inputId}
+        type="email"
+        autocomplete="email"
+        placeholder={COPY.placeholder}
+        aria-required="true"
+        aria-describedby={`${errorId} ${noteId}`}
+        aria-invalid={fieldError ? 'true' : 'false'}
+        value={value}
+        readonly={submitting}
+      />
+      <Button variant="primary" spinner class="fd-form__submit" aria-disabled="true" sim={submitting ? 'loading' : undefined}>
+        {buttonLabel}
+      </Button>
+    </div>
+    <p class="fd-form__error" id={errorId}>
+      {fieldError && <><Icon name="alert-circle" size={16} /><span>{fieldError}</span></>}
+    </p>
+    <div class="fd-form__error fd-form__submit-error" role="alert">
+      {sim === 'submit-error' && <><Icon name="alert-circle" size={16} /><span>{COPY.submitError}</span></>}
+    </div>
+    <p class="fd-form__note" id={noteId}>
+      <span class="fd-form__note-text">{COPY.note}</span>
+      <TextLink href="/privacy" tone={tone}>Privacy notice</TextLink>
+    </p>
+    <noscript><p class="fd-form__notice">{COPY.notice}</p></noscript>
+    <p class="fd-form__notice" data-fd-init-notice hidden>{COPY.notice}</p>
+  </div>
+  <div class="fd-form__success" hidden={!success}>
+    <span class="fd-form__success-check"><Icon name="check" size={20} /></span>
+    <div class="fd-form__success-message">
+      <H class="fd-form__success-heading" tabindex="-1">{COPY.successHeading}</H>
+      <p class="fd-form__success-body">{COPY.successBody}</p>
+    </div>
+  </div>
+  <div class="fd-visually-hidden" aria-live="assertive" aria-atomic="true" data-fd-validation></div>
+  <div class="fd-visually-hidden" role="status" data-fd-status></div>
+</div>
+
+<style is:global>
+  .fd-form { --_text: var(--fd-color-text-primary); --_muted: var(--fd-color-text-muted); --_error: var(--fd-color-status-error-fg);
+    /* The field always sits on a light fill, so its error border is status/error/fg on both surfaces (Figma 8:174, 8:306) */
+    --_error-field: var(--fd-color-status-error-fg);
+    display: flex; flex-direction: column; width: 100%; }
+  .fd-form--dark { --_text: var(--fd-color-text-inverse); --_muted: var(--fd-color-text-inverse-muted); --_error: var(--fd-color-status-error-fg-inverse); }
+  .fd-form__body { display: flex; flex-direction: column; gap: var(--fd-space-8); }
+  .fd-form__label { color: var(--_text); font-size: 14px; font-weight: 500; line-height: 1.4; }
+
+  /*
+   * Field emphasis is composed from two shadow layers so error and focus can coexist:
+   *   --_err   error thickness cue: 1 px error border + 0.5 px inset = 1.5 px visual (Figma 1.5).
+   *            Browsers snap a 1.5 px border to 1 px at DPR 1 (measured: Chromium, Firefox, WebKit),
+   *            so the extra half pixel is drawn as an unsnapped inset shadow.
+   *   --_ring  Focus/Ring (light) or Focus/Ring on dark.
+   */
+  .fd-form__control, .fd-form__input { --_err: 0 0 transparent; --_ring: 0 0 transparent; }
+  .fd-form--dark { --_focus: var(--fd-focus-ring-on-dark); }
+  .fd-form--light { --_focus: var(--fd-focus-ring); }
+
+  /* ---- Stacked (< 768): Email input 48 + full-width button, gap 8 ---- */
+  .fd-form__control { display: flex; flex-direction: column; gap: var(--fd-space-8); border-radius: var(--fd-radius-full); }
+  .fd-form__input {
+    width: 100%;
+    min-width: 0;
+    height: var(--fd-size-control-lg);
+    padding: var(--fd-space-12) var(--fd-space-20);
+    border: 1px solid var(--fd-color-border-field);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-page);
+    color: var(--fd-color-text-primary);
+    font-size: 17px;
+    line-height: 1.55;
+    box-shadow: var(--_err), var(--_ring);
+    transition: border-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  .fd-form__input::placeholder { color: var(--fd-color-text-muted); opacity: 1; }
+  .fd-form--dark .fd-form__input { border-color: transparent; }
+  .fd-form__input[aria-invalid="true"] { border-color: var(--_error-field); --_err: inset 0 0 0 0.5px var(--_error-field); }
+  .fd-form__input:focus-visible, .fd-form__control[data-sim~="focus"] .fd-form__input { --_ring: var(--_focus); box-shadow: var(--_err), var(--_ring); }
+  .fd-form .fd-form__control[data-sim~="focus"] { box-shadow: none; }
+  .fd-form__submit { display: flex; width: 100%; }
+
+  /* ---- Inline (≥ 768): 480 Mist pill, padding 6/6/6/22, value fills, button hugs; ring on the pill ---- */
+  @media (min-width: 768px) {
+    .fd-form { max-width: 480px; }
+    .fd-form__control {
+      flex-direction: row;
+      align-items: center;
+      padding: var(--fd-space-6) var(--fd-space-6) var(--fd-space-6) 22px;
+      border: 1px solid var(--fd-color-border-field);
+      background-color: var(--fd-color-bg-surface);
+      box-shadow: var(--_err), var(--_ring);
+      transition: border-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+    }
+    .fd-form--dark .fd-form__control { border-width: 0; background-color: var(--fd-color-bg-page); }
+    .fd-form__input, .fd-form--dark .fd-form__input {
+      flex: 1 1 auto; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent;
+    }
+    .fd-form__input, .fd-form__input:focus-visible, .fd-form__control[data-sim~="focus"] .fd-form__input { box-shadow: none; }
+    .fd-form__control:has(.fd-form__input:focus-visible), .fd-form .fd-form__control[data-sim~="focus"] { --_ring: var(--_focus); box-shadow: var(--_err), var(--_ring); }
+    .fd-form__control:has(.fd-form__input[aria-invalid="true"]) { border: 1px solid var(--_error-field); --_err: inset 0 0 0 0.5px var(--_error-field); }
+    .fd-form__submit { display: inline-flex; width: auto; flex: none; }
+  }
+
+  /* ---- Messages ---- */
+  .fd-form__error { display: flex; align-items: center; gap: var(--fd-space-6); color: var(--_error); font-size: 13px; line-height: 1.45; }
+  .fd-form__error:empty { display: none; }
+  .fd-form__note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fd-space-4); color: var(--_muted); font-size: 13px; line-height: 1.45; }
+  .fd-form__note-text { flex: 1 1 200px; text-wrap: wrap; } /* matches the Figma 2-line break (base p uses pretty) */
+  .fd-form__note > .fd-text-link { flex: none; }
+  .fd-form__notice { color: var(--_text); font-size: 13px; line-height: 1.45; }
+
+  /* ---- Success: replaces the body in place ---- */
+  .fd-form__success { display: flex; align-items: flex-start; gap: var(--fd-space-12); }
+  .fd-form__success[hidden] { display: none; }
+  .fd-form__success-check {
+    display: inline-flex; flex: none; padding: var(--fd-space-8); border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-status-success-bg); color: var(--fd-color-status-success-fg);
+  }
+  .fd-form__success-message { display: flex; flex-direction: column; gap: var(--fd-space-4); }
+  .fd-form__success-heading { color: var(--_text); font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .fd-form__success-body { color: var(--fd-color-text-secondary); font-size: 15px; line-height: 1.5; }
+  .fd-form--dark .fd-form__success-body { color: var(--fd-color-text-inverse-muted); }
+</style>

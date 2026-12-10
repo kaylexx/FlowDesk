@@ -137,3 +137,13 @@ async function scrollbar(page: import('@playwright/test').Page, vw: number) {
   await page.goto('/');
   return page.evaluate(() => window.innerWidth - document.documentElement.clientWidth);
 }
+
+test.describe('D1: the component showcase is excluded from production', () => {
+  test('no /_dev route and no showcase-only attributes in the production build', async ({ page, request }) => {
+    expect((await request.get('/_dev/components')).status()).toBe(404);
+    expect((await request.get('/_dev/frame/header-top')).status()).toBe(404);
+    await page.goto('/');
+    expect(await page.locator('[data-sim], .dv, [class*="dv-"]').count()).toBe(0);
+    expect(await page.content()).not.toContain('/_dev/');
+  });
+});

@@ -1,0 +1,63 @@
+---
+/**
+ * Navigation list (COMPONENT_SPECIFICATION B.3, B.5; ACCESSIBILITY §3.2; AD-01). Figma Nav item `7:88`.
+ * The SAME <ul> serves the desktop bar (≥ 1024) and the menu panel rows (< 1024): no duplicate links.
+ * Current item: aria-current="location" + 2 px Ink indicator (MC-07, AX-07), set by scroll-spy in D5.
+ */
+import { MAIN_NAV, anchorHref, type PageKind } from './nav-items';
+
+interface Props {
+  page?: PageKind;
+  /** Anchor id of the current section (static for the showcase; scroll-spy sets it at runtime). */
+  current?: string;
+  /** Showcase only: per-item simulated state, keyed by anchor id. */
+  sim?: Record<string, 'hover' | 'focus'>;
+}
+const { page = 'home', current, sim = {} } = Astro.props;
+---
+<ul class="fd-nav-list" role="list">
+  {
+    MAIN_NAV.map((item) => (
+      <li class="fd-nav-list__row">
+        <a
+          class="fd-nav-item"
+          href={anchorHref(item.id, page)}
+          aria-current={current === item.id ? 'location' : undefined}
+          data-sim={sim[item.id]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style is:global>
+  .fd-nav-list { display: flex; align-items: center; gap: var(--fd-space-32); margin: 0; padding: 0; list-style: none; }
+  .fd-nav-item {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--fd-space-4);
+    padding: var(--fd-space-4);
+    border-radius: var(--fd-radius-xs);
+    color: var(--fd-color-text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* Indicator: 2 px bar under the label, label width */
+  .fd-nav-item::after {
+    content: '';
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background-color: transparent;
+    transition: background-color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  @media (hover: hover) { .fd-nav-item:hover::after { background-color: var(--fd-color-border-subtle); } }
+  .fd-nav-item[data-sim~="hover"]::after { background-color: var(--fd-color-border-subtle); }
+  .fd-nav-item[aria-current]::after { background-color: var(--fd-color-text-primary); }
+  @media (forced-colors: active) { .fd-nav-item[aria-current]::after { background-color: CanvasText; } }
+</style>

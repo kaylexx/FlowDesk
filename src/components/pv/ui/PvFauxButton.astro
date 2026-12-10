@@ -1,0 +1,36 @@
+---
+/**
+ * Product button, illustration only (Figma `17:281`; COMPONENT_SPECIFICATION §2.6, §4).
+ * A <span>, never <button>: it is a picture of a control. Sm 32 / Md 36; radius 8; Product/Button.
+ * The `plus` icon uses the E2 stroke exception (1.75 px at 16, ASSET §7.3).
+ */
+import Icon from '../../Icon.astro';
+import type { IconName } from '../../icon-names';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md';
+  icon?: IconName;
+}
+const { variant = 'primary', size = 'sm', icon } = Astro.props;
+---
+<span class:list={['fd-pv-btn', 'fd-p-button', `fd-pv-btn--${variant}`, `fd-pv-btn--${size}`]}>
+  {icon && <Icon name={icon} size={16} stroke={icon === 'plus' ? 'exception' : 'auto'} />}<slot />
+</span>
+
+<style is:global>
+  .fd-pv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fd-space-6);
+    height: var(--fd-size-control-sm);
+    padding: 0 var(--fd-space-12);
+    border-radius: var(--fd-radius-sm);
+    white-space: nowrap;
+    color: var(--fd-color-text-primary);
+  }
+  .fd-pv-btn--md { height: var(--fd-size-control-md); padding: 0 14px; }
+  .fd-pv-btn--primary { background-color: var(--fd-color-interactive-secondary); color: var(--fd-color-text-inverse); }
+  .fd-pv-btn--secondary { border: 1px solid var(--fd-color-border-field); background-color: var(--fd-color-bg-raised); }
+</style>

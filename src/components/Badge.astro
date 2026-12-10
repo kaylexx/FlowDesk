@@ -1,0 +1,25 @@
+---
+/**
+ * Badge, hero (COMPONENT_SPECIFICATION E.1; RS-04). Figma `14:156`. Not interactive.
+ * Hugs its label; wraps below a 360 viewport (max-width 100%).
+ */
+---
+<p class="fd-badge"><span class="fd-badge__dot" aria-hidden="true"></span><span><slot /></span></p>
+
+<style is:global>
+  .fd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fd-space-8);
+    max-width: 100%;
+    padding: var(--fd-space-6) var(--fd-space-12);
+    border: 1px solid var(--fd-color-border-subtle);
+    border-radius: var(--fd-radius-full);
+    background-color: var(--fd-color-bg-page);
+    color: var(--fd-color-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .fd-badge__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background-color: var(--fd-color-thread-marker); }
+</style>

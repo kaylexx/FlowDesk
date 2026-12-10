@@ -1,0 +1,43 @@
+---
+/**
+ * Text link (COMPONENT_SPECIFICATION C.2; AX-10; INT-HERO-03). Figma `7:68`.
+ * inline = persistent underline (privacy-notice microlines); standalone = no underline
+ * ("Skip the walkthrough"). Inherits the surrounding type size.
+ */
+interface Props {
+  href: string;
+  tone?: 'light' | 'dark';
+  variant?: 'inline' | 'standalone';
+  /** aria-current="page" when the link points at the current page (e.g. /privacy). */
+  current?: boolean;
+  class?: string;
+  sim?: 'hover' | 'focus';
+}
+const { href, tone = 'light', variant = 'inline', current = false, class: className, sim } = Astro.props;
+---
+<a
+  class:list={['fd-text-link', `fd-text-link--${variant}`, `fd-text-link--${tone}`, className]}
+  href={href}
+  aria-current={current ? 'page' : undefined}
+  data-sim={sim}><slot /></a>
+
+<style is:global>
+  .fd-text-link {
+    --_c: var(--fd-color-text-accent);
+    --_c-hover: var(--fd-color-text-primary);
+    color: var(--_c);
+    border-radius: var(--fd-radius-xs);
+    text-decoration: none;
+    transition: color var(--fd-motion-duration-fast) var(--fd-motion-ease-out);
+  }
+  .fd-text-link--dark { --_c: var(--fd-color-text-inverse-muted); --_c-hover: var(--fd-color-text-inverse); }
+  .fd-text-link--inline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  @media (hover: hover) { .fd-text-link:hover { color: var(--_c-hover); } }
+  .fd-text-link[data-sim~="hover"] { color: var(--_c-hover); }
+  .fd-text-link--dark:focus-visible { box-shadow: var(--fd-focus-ring-on-dark); background: var(--fd-color-bg-inverse); }
+  .fd-text-link--dark[data-sim~="focus"] { box-shadow: var(--fd-focus-ring-on-dark); background: var(--fd-color-bg-inverse); }
+</style>

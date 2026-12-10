@@ -1,0 +1,16 @@
+---
+/** Development-only iframe of a /_dev/frame/<name> page at a fixed CSS viewport width. */
+interface Props {
+  name: string;
+  width: 320 | 390 | 768 | 1024 | 1440;
+  height: string;
+  title: string;
+}
+const { name, width, height, title } = Astro.props;
+---
+<div class="dv-frame">
+  <p class="dv-spec__label">{title} · viewport {width} px</p>
+  <section class="dv-frame__scroller" tabindex="0" aria-label={`${title}, ${width} px`}>
+    <iframe class:list={[`dv-w-${width}`, height]} src={`/_dev/frame/${name}`} title={`${title}, ${width} px viewport`} loading="lazy"></iframe>
+  </section>
+</div>
