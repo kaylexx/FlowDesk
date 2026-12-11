@@ -4,8 +4,9 @@
  * page without JS (or after a module failure) is the complete static D2 page. Opacity/transform only.
  */
 
-/* ---- Scroll lock while the menu is open (INT-NAV-03); the gutter keeps the layout from shifting ---- */
-html.fd-scroll-locked { overflow: hidden; scrollbar-gutter: stable; }
+/* ---- Scroll lock while the menu is open (INT-NAV-03); nav.ts sets --fd-scrollbar-comp so the layout does not shift ---- */
+html.fd-scroll-locked { overflow: hidden; }
+html.fd-scroll-locked body { padding-right: var(--fd-scrollbar-comp, 0px); }
 .fd-scroll-sentinel { position: absolute; top: 24px; left: 0; width: 1px; height: 1px; pointer-events: none; visibility: hidden; }
 .fd-no-transition, .fd-no-transition * { transition: none !important; }
 

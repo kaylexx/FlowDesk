@@ -63,11 +63,16 @@ function initMenu(header: HTMLElement): void {
     setTrigger(true);
     header.setAttribute('data-menu-open', '');
     outside().forEach((el) => (el.inert = true));
+    // Classic scrollbars: replace the scrollbar's width with body padding so nothing underneath moves; the header
+    // bar and panel extend back over it (enhance.css / Header.astro). Overlay scrollbars measure 0: no change.
+    const scrollbar = Math.max(0, window.innerWidth - root.clientWidth);
+    root.style.setProperty('--fd-scrollbar-comp', `${scrollbar}px`);
     root.classList.add('fd-scroll-locked');
     await nextFrame();
     if (!open) return; // closed again during the frame: the latest request wins
     header.setAttribute('data-menu-shown', '');
-    panel.querySelector<HTMLElement>('a, button')?.focus();
+    // preventScroll: the header is sticky; without it Chromium/WebKit scroll the page to clear scroll-padding-top.
+    panel.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
   };
 
   const close = ({ returnFocus = true, instant = false } = {}) => {
@@ -77,11 +82,12 @@ function initMenu(header: HTMLElement): void {
     header.removeAttribute('data-menu-shown');
     outside().forEach((el) => (el.inert = false));
     root.classList.remove('fd-scroll-locked');
+    root.style.removeProperty('--fd-scrollbar-comp');
     const finish = () => header.removeAttribute('data-menu-open');
     clearTimeout(timer);
     if (instant || !motionOk()) finish();
     else timer = window.setTimeout(finish, token('--fd-motion-duration-fast'));
-    if (returnFocus) trigger.focus();
+    if (returnFocus) trigger.focus({ preventScroll: true });
   };
   closeMenuRef = close;
 

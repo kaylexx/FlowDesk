@@ -131,6 +131,10 @@ const waitlist = anchorHref('waitlist', page);
       opacity: var(--fd-opacity-scrim);
     }
     .fd-header[data-menu-open] .fd-header__bar { z-index: var(--fd-z-menu); }
+    /* Scroll lock with a classic scrollbar: the bar (and the panel positioned in it) span the full viewport again; their content stays put. */
+    .fd-scroll-locked .fd-header__bar { margin-right: calc(-1 * var(--fd-scrollbar-comp, 0px));
+      padding-right: calc(var(--fd-layout-page-margin) + var(--fd-scrollbar-comp, 0px)); }
+    .fd-scroll-locked .fd-header[data-menu-ready] .fd-menu { padding-right: calc(var(--fd-layout-page-margin) + var(--fd-scrollbar-comp, 0px)); }
     /* INT-NAV-02: panel drops 8 px and fades in (200 ms ease-out), closes in 160 ms ease-in; scrim fades. */
     .fd-header[data-menu-ready][data-menu-open] .fd-menu { opacity: 0; transform: translateY(calc(-1 * var(--fd-motion-distance-sm)));
       transition: opacity var(--fd-motion-duration-fast) var(--fd-motion-ease-in), transform var(--fd-motion-duration-fast) var(--fd-motion-ease-in); }

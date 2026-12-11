@@ -56,7 +56,14 @@ export function initWalkthrough(): void {
     const gap = parseFloat(getComputedStyle(col).rowGap) || 0;
     const stepsTop = intro.getBoundingClientRect().bottom - inner.getBoundingClientRect().top + gap;
     const pinTop = parseFloat(getComputedStyle(section).getPropertyValue('--fd-sticky-top')) || 112;
-    const shift = Math.max(0, (stage.offsetHeight - stepsList.offsetHeight) / 2);
+    // Centre the list on the stage using a height that does not depend on which step is active: the list with
+    // every description collapsed plus the tallest description. Using the live height made the markers move as
+    // descriptions expanded and collapsed, so the active step could oscillate at a segment boundary.
+    const descs = Array.from(stepsList.querySelectorAll<HTMLElement>('.fd-step__description'));
+    const rendered = descs.reduce((sum, d) => sum + d.getBoundingClientRect().height, 0);
+    const tallest = descs.reduce((max, d) => Math.max(max, d.scrollHeight), 0);
+    const listHeight = stepsList.getBoundingClientRect().height - rendered + tallest;
+    const shift = Math.max(0, (stage.offsetHeight - listHeight) / 2);
     const mid = window.innerHeight / 2;
     // Segment 1 starts when the list pins (its top at pinTop + shift reaches the 50 % line offset);
     // the section ends, and both columns release, as segment 5 ends.
@@ -96,8 +103,9 @@ export function initWalkthrough(): void {
     layout();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
+    // The step list is deliberately not observed: its height changes whenever the active description expands,
+    // and the track must not move with it (only resize, font load and mode changes recompute the geometry).
     ro = new ResizeObserver(() => layout());
-    ro.observe(stepsList);
     ro.observe(stage);
   }
 
