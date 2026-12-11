@@ -277,7 +277,7 @@ Nothing in this tree exists yet. Directories are created only when their first r
 | D0 Foundation | **Approved** | 2026-12-09 | §7; commit `4d84c50`; dependency correction §7.1, commit `11fc1ac` |
 | D1 Shared components | **Approved** | 2026-12-10 | §8; dev-only review at `/_dev/components`; evidence `exports/d1/` |
 | D2 Homepage · D3 Product visuals · D4 Privacy, 404, metadata | **Approved** | 2026-12-10 | §8A; evidence `exports/d2/` |
-| D5 Interaction · D6 Verification (one milestone, as instructed) | **Complete, awaiting approval** | 2026-12-10 | §8B; evidence `exports/d6/` |
+| D5 Interaction · D6 Verification (one milestone, as instructed) | **Approved** (local completion; HTML size deviation accepted) | 2026-12-10 | §8B; evidence `exports/d6/` |
 | D7 | Deferred | — | Hosting not authorised |
 
 ## 7. D0 record (2026-12-09)
@@ -475,3 +475,4 @@ Run as one milestone (instruction at D2–D4 approval). Progressive enhancement 
 | 2026-12-09 | Approved (D9-15); 9.9 scope and transition applied; D7 deferred; 404 added to D4; progress tracker §6 and D0 record §7. |
 | 2026-12-10 | 9.9 and D0 approved; D1 record §8 (complete, awaiting approval). |
 | 2026-12-10 | D2–D4 approved; D5 + D6 record §8B (complete, awaiting approval). |
+| 2026-12-10 | D5 + D6 approved for local completion; HTML size deviation accepted; advisories and manual verification remain open; D7 deferred. |
