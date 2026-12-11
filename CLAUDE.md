@@ -39,4 +39,5 @@ FlowDesk is a fictional freelance business-management SaaS used for a design exp
 - **Component review (dev only):** http://localhost:4321/_dev/components under `npm run dev`; component tests use the showcase build on port 4323 (started by Playwright).
 - **Commands:** `npm run dev` (http://localhost:4321), `npm run build`, `npm run preview`, `npm test` (Vitest), `npm run test:e2e` (Playwright), `npm run check` (astro check + html-validate).
 - **Status vocabulary:** design → specification → asset → browser verified. Record browser results only after running them against the built site.
-- **Never:** modify PRD.md; invent a domain, claims, data or features; transmit or store form input; add analytics or third-party requests; deploy, create a remote, buy hosting; change subscriptions or create Figma files.
+- **Git remote (user decision 2026-12-11, supersedes HD-03 "no remote"):** `origin` = https://github.com/kaylexx/FlowDesk (`main` tracks `origin/main`). **Push to `origin main` after every commit.** Never force-push. Pushing code is not deployment: hosting stays deferred.
+- **Never:** modify PRD.md; invent a domain, claims, data or features; transmit or store form input; add analytics or third-party requests; deploy, create another remote, buy hosting; change subscriptions or create Figma files.
