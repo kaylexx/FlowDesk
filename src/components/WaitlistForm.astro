@@ -116,6 +116,7 @@ const tone = surface === 'dark' ? 'dark' : 'light';
     </div>
   </div>
   <div class="fd-visually-hidden" aria-live="assertive" aria-atomic="true" data-fd-validation></div>
+  <template data-fd-icon-alert><Icon name="alert-circle" size={16} /></template>
   <div class="fd-visually-hidden" role="status" data-fd-status></div>
 </div>
 
@@ -187,6 +188,10 @@ const tone = surface === 'dark' ? 'dark' : 'light';
   /* ---- Messages ---- */
   .fd-form__error { display: flex; align-items: center; gap: var(--fd-space-6); color: var(--_error); font-size: 13px; line-height: 1.45; }
   .fd-form__error:empty { display: none; }
+  /* D5: error, alert and success messages fade in and rise 4 px (200 ms; ≤ 150 ms fade, no rise, under reduced motion) */
+  .fd-msg-in { animation: fd-msg-in var(--fd-motion-duration-base) var(--fd-motion-ease-out) both; }
+  @media (prefers-reduced-motion: reduce) { .fd-msg-in { animation-duration: var(--fd-motion-duration-reduced); } }
+  @keyframes fd-msg-in { from { opacity: 0; transform: translateY(var(--fd-motion-distance-xs)); } }
   .fd-form__note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fd-space-4); color: var(--_muted); font-size: 13px; line-height: 1.45; }
   .fd-form__note-text { flex: 1 1 200px; text-wrap: wrap; } /* matches the Figma 2-line break (base p uses pretty) */
   .fd-form__note > .fd-text-link { flex: none; }

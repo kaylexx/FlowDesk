@@ -276,8 +276,8 @@ Nothing in this tree exists yet. Directories are created only when their first r
 | 9.9 Pre-development QA | **Approved** | 2026-12-09 | CLAUDE.md phase log; DESIGN_AUDIT §8.8; `exports/references/BASELINE.json` |
 | D0 Foundation | **Approved** | 2026-12-09 | §7; commit `4d84c50`; dependency correction §7.1, commit `11fc1ac` |
 | D1 Shared components | **Approved** | 2026-12-10 | §8; dev-only review at `/_dev/components`; evidence `exports/d1/` |
-| D2 Homepage · D3 Product visuals · D4 Privacy, 404, metadata | **Complete, awaiting approval** | 2026-12-10 | §8A; evidence `exports/d2/` |
-| D5 – D6 | Not started | — | — |
+| D2 Homepage · D3 Product visuals · D4 Privacy, 404, metadata | **Approved** | 2026-12-10 | §8A; evidence `exports/d2/` |
+| D5 Interaction · D6 Verification (one milestone, as instructed) | **Complete, awaiting approval** | 2026-12-10 | §8B; evidence `exports/d6/` |
 | D7 | Deferred | — | Hosting not authorised |
 
 ## 7. D0 record (2026-12-09)
@@ -446,6 +446,27 @@ Built together as authorised at D1 approval. Static, no JavaScript shipped; wait
 - **Spec-driven differences from Figma (until D5):** S05 is stacked at ≥ 1440 (sticky needs `data-mode="sticky"` from JS; static sticky state verified in `/_dev/frame/s05-sticky`); FAQ fully expanded; header below 1024 shows the wrapped no-JS nav (menu trigger is D5); hero thread is static CSS.
 - **Verification:** `npm test` 52/52 (incl. 4 new); `astro check` 0/0/0; html-validate clean; Playwright 303 tests across Chromium/Firefox/WebKit: 292 passed, 4 skipped, 7 Firefox timeouts under load, all 7 passed on rerun. New `tests/e2e/site.spec.ts` covers D2–D4 acceptance (structure, no-JS content, PV inert/≥ 12 px/no scale, privacy/404, overflow 320–2560, axe on all pages at 390/1440). Not a conformance claim; full browser/AT verification is D6.
 
+## 8B. D5 – D6 record (2026-12-10)
+
+Run as one milestone (instruction at D2–D4 approval). Progressive enhancement throughout: without JS, with a module throwing, or without IntersectionObserver the page is the D2 page.
+
+**D5 – implemented** (`src/scripts/`, one bundled module + `public/fd-early.js` classic head script; CSP unchanged, no inline script/style):
+- `nav.ts`: scrolled state (24 px sentinel); menu < 1024 (open/close animation 200/160 ms, scrim, `inert` outside, scroll lock with stable gutter, focus first link / return to trigger; closes on Esc, scrim, link, resize ≥ 1024, height < 480, popstate); in-page anchors (offset 88 / 16, smooth unless reduced, focus target heading; `#waitlist` → email field or success heading); scroll-spy (`aria-current="location"`, line 88 + 40 %).
+- `faq.ts`: upgrades static Q/A to buttons; item 1 open; independent; grid-rows 240 ms; `hidden="until-found"` + `beforematch` where supported, else `hidden`; `role="region"` only when open.
+- `form.ts`: demo state machine (validate on submit; empty/invalid messages; live-region vs focus routing; busy 800 ms "Joining…" + spinner, readonly, `aria-busy`; `?demo=error` / `error@example.com` → alert + "Try again"; editing clears; success focuses heading). No request, no storage. F-9 init-failure notice via `fd-early.js`.
+- `motion.ts`: scroll reveals (threshold 0.2, once, stagger, above-fold instant, 3 s fail-safe); S02 preview reveal after fonts; hero thread SVG drawn 800 ms after it; S03 line fill ≥ 768.
+- `walkthrough.ts`: S05 sticky at ≥ 1440 × ≥ 760 with motion allowed — steps and stage pin at 112, 5 × max(80vh, 640) segments, active step = segment at the 50 % line (rAF-throttled scroll read; the IO zero-height root proved unreliable), one `aria-current="step"`, transform-based card stack 240 ms, descriptions collapse via grid rows (stay in the a11y tree); mode re-evaluated on media change (150 ms) keeping the current step.
+- Reduced motion: no reveal transforms, static thread, static spinner, S05 stacked, instant anchors.
+
+**D6 – verification and fixes**
+- Defects fixed: S05 track measured from the sticky list (page grew while scrolling) → measured from the static intro; anchor focus fallback fired mid-scroll on long jumps (600 → 2000 ms when `scrollend` exists); permanent `scrollbar-gutter` broke the fluid-margin test → only while locked; `[hidden]` reset blocked `until-found`.
+- HTML weight: inline icons replaced by one `<symbol>` sprite (`IconSprite.astro`; stroke rule unchanged, inherited non-scaling stroke): homepage 131.1 → 119.5 KB (gzip ≈ 21 KB). **Budget 100 KB not met** — the remainder is the product visuals, including S05's mobile + desktop variants required by the one-DOM sticky/stacked design. Decision needed only if the budget is strict.
+- Lab performance (Playwright Chromium, 390 × 844, 4× CPU, ~1.6 Mbps/150 ms; median of 3; **not Lighthouse**, which is not installed): FCP/LCP 1.94 s (≤ 2.5 ✓), CLS 0.06 (≤ 0.1 ✓), TBT 1.41 s (reported; almost entirely layout — same with JS off — mainly `text-wrap: balance/pretty` matching Figma line breaks; kept), DOM 1,710 (≤ 2,000 ✓), transfer 150 KB.
+- `npm audit`: unchanged 4 moderate (css-what via svgo → astro 7.4.14, build-time only). astro 7.5.0 still depends on svgo ^4 and svgo latest still on css-what ^7: no upstream fix; `--force` not used.
+- Tests: `npm test` 52/52; `npm run check` 0 errors/warnings, html-validate clean; Playwright 371 tests × Chromium/Firefox/WebKit (new `tests/e2e/interaction.spec.ts`, 23 per browser): 365 passed, 4 skipped first run; 1 Firefox launch timeout (passed on rerun), 2 WebKit test-side issues fixed (busy state read in the click task; WebKit Tab skips links by default → that test skipped in WebKit); final Chromium run 124/124, WebKit + Firefox rerun 47 passed / 1 skipped.
+- Visual: enhanced states captured in `exports/d6/` (hero, full pages 1440/768/390 with JS, menu open, S05 sticky steps 1/3/5, FAQ, form empty-error/busy/success/demo-error) and reviewed against the Figma references; static layout unchanged from the approved D2 comparison.
+- **Not run (cannot be completed here):** screen readers (NVDA/JAWS/VoiceOver/TalkBack), real mobile devices, Lighthouse, 200/400 % zoom and Windows forced-colours manual passes, field INP. No WCAG conformance is claimed; these items stay open for manual verification.
+
 ## 9. Change log
 
 | Date | Change |
@@ -453,3 +474,4 @@ Built together as authorised at D1 approval. Static, no JavaScript shipped; wait
 | 2026-12-09 | Created (Phase 9.8). |
 | 2026-12-09 | Approved (D9-15); 9.9 scope and transition applied; D7 deferred; 404 added to D4; progress tracker §6 and D0 record §7. |
 | 2026-12-10 | 9.9 and D0 approved; D1 record §8 (complete, awaiting approval). |
+| 2026-12-10 | D2–D4 approved; D5 + D6 record §8B (complete, awaiting approval). |

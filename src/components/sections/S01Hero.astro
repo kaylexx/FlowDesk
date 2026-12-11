@@ -64,6 +64,11 @@ import WaitlistForm from '../WaitlistForm.astro';
       border-top: 2px solid var(--fd-color-thread-line); border-right: 2px solid var(--fd-color-thread-line);
       border-top-right-radius: 17px;
     }
+    /* INT-S01-02: with JS the same path is an SVG drawn once (800 ms linear) after the preview reveal. */
+    .fd-s01__thread.fd-thread-ready { border-color: transparent; }
+    .fd-s01__thread-svg { position: absolute; top: -2px; left: 0; overflow: visible; pointer-events: none; }
+    .fd-s01__thread-svg path { fill: none; stroke: var(--fd-color-thread-line); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .fd-thread-drawing .fd-s01__thread-svg path, .fd-thread-drawn .fd-s01__thread-svg path { stroke-dashoffset: 0; }
   }
   @media (forced-colors: active) { .fd-s01__decor, .fd-s01__thread { display: none; } }
 </style>

@@ -10,6 +10,7 @@
  *   data-menu-ready  < 1024 the list moves into the collapsible panel and the trigger appears
  *   data-menu-open   panel + scrim shown; the bar takes the Scrolled look
  * Without JS (< 1024) the trigger is hidden and the list shows as a wrapped row (handoff §10).
+ * html.fd-nav-pending (public/fd-early.js) applies the menu-ready look before the module runs (no jump).
  */
 import Logo from './Logo.astro';
 import NavList from './NavList.astro';
@@ -84,9 +85,9 @@ const waitlist = anchorHref('waitlist', page);
 
   /* ---- No JS, < 1024: wrapped row of links under the bar; header not sticky (keeps anchors clear) ---- */
   @media (max-width: 1023.98px) {
-    .fd-header:not([data-menu-ready]) { position: relative; }
-    .fd-header:not([data-menu-ready]) .fd-header__nav { flex-basis: 100%; padding-block-end: var(--fd-space-12); }
-    .fd-header:not([data-menu-ready]) .fd-nav-list { flex-wrap: wrap; column-gap: var(--fd-space-24); row-gap: 0; }
+    .fd-header:not([data-menu-ready], .fd-nav-pending *) { position: relative; }
+    .fd-header:not([data-menu-ready], .fd-nav-pending *) .fd-header__nav { flex-basis: 100%; padding-block-end: var(--fd-space-12); }
+    .fd-header:not([data-menu-ready], .fd-nav-pending *) .fd-nav-list { flex-wrap: wrap; column-gap: var(--fd-space-24); row-gap: 0; }
   }
   @media (min-width: 768px) {
     .fd-header__cta { display: inline-flex; }
@@ -94,10 +95,10 @@ const waitlist = anchorHref('waitlist', page);
 
   /* ---- Menu mode (< 1024, module ready) ---- */
   @media (max-width: 1023.98px) {
-    .fd-header[data-menu-ready] .fd-header__bar { flex-wrap: nowrap; height: var(--fd-layout-header-height); }
-    .fd-header[data-menu-ready] .fd-menu-trigger { display: inline-grid; }
-    .fd-header[data-menu-ready] .fd-header__nav { position: absolute; top: 100%; left: 0; right: 0; z-index: var(--fd-z-menu); }
-    .fd-header[data-menu-ready]:not([data-menu-open]) .fd-menu { display: none; }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-header__bar { flex-wrap: nowrap; height: var(--fd-layout-header-height); }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-menu-trigger { display: inline-grid; }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-header__nav { position: absolute; top: 100%; left: 0; right: 0; z-index: var(--fd-z-menu); }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header):not([data-menu-open]) .fd-menu { display: none; }
     .fd-menu {
       display: flex;
       flex-direction: column;
@@ -109,18 +110,18 @@ const waitlist = anchorHref('waitlist', page);
       background-color: var(--fd-color-bg-raised);
       box-shadow: var(--fd-elevation-raised);
     }
-    .fd-header:not([data-menu-ready]) .fd-menu {
+    .fd-header:not([data-menu-ready], .fd-nav-pending *) .fd-menu {
       padding: 0; border-radius: 0; background: none; box-shadow: none; max-height: none; overflow: visible;
     }
-    .fd-header[data-menu-ready] .fd-nav-list { flex-direction: column; align-items: stretch; gap: 0; }
-    .fd-header[data-menu-ready] .fd-nav-list__row { border-bottom: 1px solid var(--fd-color-border-subtle); }
-    .fd-header[data-menu-ready] .fd-nav-item {
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-nav-list__row { border-bottom: 1px solid var(--fd-color-border-subtle); }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-nav-item {
       padding: var(--fd-space-12) var(--fd-space-4) var(--fd-space-12) 0;
       font-size: 17px;
       font-weight: 600;
       line-height: 1.4;
     }
-    .fd-header[data-menu-ready] .fd-menu__cta { display: flex; }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-menu__cta { display: flex; }
     .fd-header[data-menu-open] .fd-menu-scrim {
       display: block;
       position: fixed;
@@ -130,9 +131,22 @@ const waitlist = anchorHref('waitlist', page);
       opacity: var(--fd-opacity-scrim);
     }
     .fd-header[data-menu-open] .fd-header__bar { z-index: var(--fd-z-menu); }
+    /* INT-NAV-02: panel drops 8 px and fades in (200 ms ease-out), closes in 160 ms ease-in; scrim fades. */
+    .fd-header[data-menu-ready][data-menu-open] .fd-menu { opacity: 0; transform: translateY(calc(-1 * var(--fd-motion-distance-sm)));
+      transition: opacity var(--fd-motion-duration-fast) var(--fd-motion-ease-in), transform var(--fd-motion-duration-fast) var(--fd-motion-ease-in); }
+    .fd-header[data-menu-ready][data-menu-open] .fd-menu-scrim { opacity: 0; transition: opacity var(--fd-motion-duration-fast) var(--fd-motion-ease-in); }
+    .fd-header[data-menu-ready][data-menu-shown] .fd-menu { opacity: 1; transform: none;
+      transition: opacity var(--fd-motion-duration-base) var(--fd-motion-ease-out), transform var(--fd-motion-duration-base) var(--fd-motion-ease-out); }
+    .fd-header[data-menu-ready][data-menu-shown] .fd-menu-scrim { opacity: var(--fd-opacity-scrim);
+      transition: opacity var(--fd-motion-duration-base) var(--fd-motion-ease-out); }
+  }
+  @media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
+    .fd-header[data-menu-ready][data-menu-open] .fd-menu, .fd-header[data-menu-ready][data-menu-open] .fd-menu-scrim,
+    .fd-header[data-menu-ready][data-menu-shown] .fd-menu, .fd-header[data-menu-ready][data-menu-shown] .fd-menu-scrim {
+      transition-duration: var(--fd-motion-duration-reduced); }
   }
   @media (min-width: 768px) and (max-width: 1023.98px) {
-    .fd-header[data-menu-ready] .fd-menu__cta { display: none; }
+    :is(.fd-header[data-menu-ready], .fd-nav-pending .fd-header) .fd-menu__cta { display: none; }
   }
 
   /* ---- Desktop bar (≥ 1024): logo · links · CTA, space-between ---- */

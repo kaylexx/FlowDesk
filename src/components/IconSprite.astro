@@ -1,0 +1,23 @@
+---
+/**
+ * Page icon sprite (D6, DEVELOPER_HANDOFF §15 sprite decision). One <symbol> per approved master; Icon renders
+ * <use href="#fd-i-NAME">. Strokes are non-scaling and take their width from the referencing <svg> (stroke rule
+ * AS-07 / TK-06), so the master's own stroke-width attribute is removed here. Decorative: hidden from AT.
+ */
+import { ICON_NAMES } from './icon-names';
+
+const masters = import.meta.glob<string>('../../assets/icons/icon-*.svg', { query: '?raw', import: 'default', eager: true });
+const symbols = ICON_NAMES.map((name) => {
+  const raw = masters[`../../assets/icons/icon-${name}.svg`];
+  if (!raw) throw new Error(`IconSprite: missing master "${name}"`);
+  const inner = raw
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/\sstroke-width="[^"]*"/g, '')
+    .replace(/<(path|circle|rect|line|polyline|ellipse)\b(?=[^>]*\sstroke=)/g, '<$1 vector-effect="non-scaling-stroke"')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return `<symbol id="fd-i-${name}" viewBox="0 0 24 24">${inner}</symbol>`;
+}).join('');
+---
+<svg class="fd-icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" set:html={symbols} />

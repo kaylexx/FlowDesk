@@ -3,25 +3,28 @@
  * S08 FAQ (WEBSITE_COPY S08; Figma desktop `50:1484`, tablet `60:1327`, mobile `64:1958`; RESPONSIVE §8 S08).
  * Stacked below 1024; two columns from 1024 with a sticky intro (CSS only, height ≥ 400).
  * Items are rendered in the static, expanded mode: every answer is readable without JavaScript
- * (INT-FAQ-01). The disclosure behaviour (collapse, item 1 open) is added in D5.
+ * (INT-FAQ-01). src/scripts/faq.ts upgrades the questions to buttons and collapses items 2–9.
  */
 import HeadingGroup from '../HeadingGroup.astro';
 import Button from '../Button.astro';
 import FaqItem from '../FaqItem.astro';
+import Icon from '../Icon.astro';
 import { FAQ } from '../../content/home';
 ---
 <section class="fd-s08 fd-section-block" id="faq" aria-labelledby="faq-h">
   <div class="fd-container fd-s08__inner">
-    <div class="fd-s08__intro">
+    <div class="fd-s08__intro" data-fd-reveal>
       <HeadingGroup heading="Questions, answered." description="Still wondering about something? Here’s what we can say right now." id="faq-h" />
       <Button variant="secondary" href="#waitlist">Join the waitlist</Button>
     </div>
-    <div class="fd-s08__list">
+    <div class="fd-s08__list" data-fd-faq data-fd-reveal>
       {FAQ.map(([q, a], i) => (
         <FaqItem id={`faq-${i + 1}`} question={q}>{a}</FaqItem>
       ))}
     </div>
   </div>
+  <!-- Icons for the D5 FAQ module (inert template; not rendered) -->
+  <template id="fd-faq-icons"><span class="fd-faq__icons" aria-hidden="true"><Icon name="plus" size={24} class="fd-faq__icon fd-faq__icon--plus" /><Icon name="close" size={24} class="fd-faq__icon fd-faq__icon--close" /></span></template>
 </section>
 
 <style is:global>

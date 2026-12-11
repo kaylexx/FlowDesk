@@ -1,14 +1,16 @@
 ---
 /**
  * Icon (DEVELOPER_HANDOFF §7; ASSET_SPECIFICATION §7.3–7.4).
- * Inlines an approved master from assets/icons/ (24-unit viewBox, stroke="currentColor").
+ * References a symbol of the page sprite (IconSprite, built from the approved masters in assets/icons/,
+ * 24-unit viewBox, stroke="currentColor"). D6: one copy of each master per page instead of ~100 inline copies
+ * keeps the homepage HTML inside the 100 KB budget. The stroke width is inherited from this <svg>.
  * Every icon is decorative: meaning is always also in adjacent text (ASSET §7.4).
  *
  * Stroke rule (AS-07, TK-06): 1.5 px at ≤ 16 px, 1.75 px above 16 px (24 px masters), via
  * `vector-effect: non-scaling-stroke`. `stroke="exception"` is the 1.75 px weight for the five
  * product-chrome contexts E1–E5 only. `stroke="scale"` scales the master (S04 32 px icons: 2.33).
  */
-import type { IconName } from './icon-names';
+import { ICON_NAMES, type IconName } from './icon-names';
 
 interface Props {
   name: IconName;
@@ -21,14 +23,7 @@ interface Props {
 
 const { name, size = 24, stroke = 'auto', class: className } = Astro.props;
 
-const masters = import.meta.glob<string>('../../assets/icons/icon-*.svg', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-const raw = masters[`../../assets/icons/icon-${name}.svg`];
-if (!raw) throw new Error(`Icon: unknown icon "${name}"`);
-const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+if (!ICON_NAMES.includes(name)) throw new Error(`Icon: unknown icon "${name}"`);
 
 const weight =
   stroke === 'scale' ? 'scale' : stroke === 'exception' || size > 16 ? 'strong' : 'default';
@@ -41,12 +36,12 @@ const weight =
   fill="none"
   aria-hidden="true"
   focusable="false"
-  set:html={inner}
-/>
+><use href={`#fd-i-${name}`} stroke="currentColor" /></svg>
 
 <style is:global>
-  .fd-icon { flex: none; display: block; }
-  .fd-icon [stroke] { vector-effect: non-scaling-stroke; stroke-width: var(--fd-icon-stroke); }
-  .fd-icon--strong [stroke] { stroke-width: var(--fd-icon-stroke-strong); }
-  .fd-icon--scale [stroke] { vector-effect: none; stroke-width: 1.75; }
+  .fd-icon { flex: none; display: block; stroke-width: var(--fd-icon-stroke); }
+  .fd-icon--strong { stroke-width: var(--fd-icon-stroke-strong); }
+  /* The master scaled from 24 to 32 (S04): 1.75 × 32 / 24 = 2.33 px. Only used at 32 px. */
+  .fd-icon--scale { stroke-width: calc(var(--fd-icon-stroke-strong) * 4 / 3); }
+  .fd-icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 </style>

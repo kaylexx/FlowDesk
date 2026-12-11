@@ -5,11 +5,13 @@
  * Pages pass <Header slot="header" /> and <Footer slot="footer" /> (D1 components; D2 assembles them).
  */
 import SkipLink from '../components/SkipLink.astro';
+import IconSprite from '../components/IconSprite.astro';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/aliases.css';
 import '../styles/base.css';
 import '../styles/motion.css';
+import '../styles/enhance.css';
 
 interface Props {
   title: string;
@@ -84,13 +86,18 @@ const isProd = import.meta.env.PROD;
         </>
       )
     }
+    <script is:inline src="/fd-early.js"></script>
   </head>
   <body>
+    <IconSprite />
     <SkipLink />
     <slot name="header" />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <slot name="footer" />
+    <script>
+      import '../scripts/main.ts';
+    </script>
   </body>
 </html>

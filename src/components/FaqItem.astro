@@ -95,4 +95,14 @@ const aId = `${id}-a`;
     line-height: 1.55;
   }
   .fd-faq__a > p { max-width: var(--fd-measure-answer); }
+  /* D5 (INT-FAQ-03/04): grid-rows height + answer fade; the wrappers exist only after faq.ts has run. */
+  .fd-faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--fd-motion-duration-moderate) var(--fd-motion-ease-in-out); }
+  .fd-faq[data-open] > .fd-faq__panel { grid-template-rows: 1fr; }
+  .fd-faq__clip { min-height: 0; overflow: hidden; }
+  .fd-faq__panel .fd-faq__a { opacity: 0; transition: opacity var(--fd-motion-duration-moderate) var(--fd-motion-ease-in-out); }
+  .fd-faq[data-open] > .fd-faq__panel .fd-faq__a { opacity: 1; }
+  button.fd-faq__q { cursor: pointer; }
+  .fd-faq__q[aria-expanded] .fd-faq__icon--plus { transition: opacity var(--fd-motion-duration-base) var(--fd-motion-ease-in-out), transform var(--fd-motion-duration-base) var(--fd-motion-ease-in-out); }
+  .fd-faq__q[aria-expanded="true"] .fd-faq__icon--plus { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) { .fd-faq__q[aria-expanded="true"] .fd-faq__icon--plus { transform: none; } }
 </style>

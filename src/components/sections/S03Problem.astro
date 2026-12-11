@@ -32,6 +32,9 @@ import SectionLabel from '../SectionLabel.astro';
   /* Mobile is static in Figma (fragments secondary, payoff primary); from 768 the filled end state (all primary). */
   .fd-s03__fragment { color: var(--fd-color-text-secondary); }
   @media (min-width: 768px) { .fd-s03__fragment { color: var(--fd-color-text-primary); } }
+  /* INT-S03: with JS and motion (≥ 768), each fragment fills from secondary to primary as it crosses 60 % of the viewport. */
+  .fd-s03-fill .fd-s03__fragment { transition: color var(--fd-motion-duration-moderate) var(--fd-motion-ease-in-out); }
+  .fd-s03-fill .fd-s03__fragment:not(.is-filled) { color: var(--fd-color-text-secondary); }
   .fd-s03__payoff { color: var(--fd-color-text-primary); }
   .fd-s03__support { color: var(--fd-color-text-secondary); font-size: var(--fd-type-body-size); line-height: 1.55; }
 
